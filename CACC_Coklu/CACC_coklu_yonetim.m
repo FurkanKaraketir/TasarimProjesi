@@ -13,9 +13,9 @@ p.Kp    = 0.4;     % Oransal kazanç (1/s^2)
 p.kv    = [0.8 0 0];       % Hız farkı kazançları (1/s): [Kd, 2. öncül, 3. öncül]
 p.ka    = [0.5 0.2 0.1];   % İvme kazançları (-): [Kf, 2. öncül, 3. öncül]
 p.ff_u  = 1;       % V2V mesajı: 1 = öncülün istenen ivmesi u, 0 = ölçülen ivmesi a
-p.d0    = 5;       % Durma mesafesi (m)
-p.L     = 4.5;     % Araç uzunluğu (m)
-p.u_min = -5;      % En büyük frenleme (m/s^2)
+p.d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
+p.L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
+p.u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
 p.u_max = 3;       % En büyük hızlanma (m/s^2)
 p.v0    = 15;      % Başlangıç hızı, bütün araçlar (m/s)
 p.N     = 3;       % Takipçi sayısı

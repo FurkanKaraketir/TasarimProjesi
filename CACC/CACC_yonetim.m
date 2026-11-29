@@ -15,10 +15,10 @@ Kd    = 0.8;     % Türevsel kazanç (1/s)
 h     = 0.6;     % Zaman aralığı / time-headway (s)
 Kf    = 0.8;     % Feedforward kazancı (-); 0 = ACC
 ff_u  = 1;       % V2V mesajı: 1 = öncülün istenen ivmesi u, 0 = ölçülen ivmesi a
-d0    = 5;       % Durma mesafesi (m)
-L     = 4.5;     % Araç uzunluğu (m)
-u_min = -5;      % En büyük frenleme (m/s^2)
-u_max = 3;       % En büyük hızlanma (m/s^2)
+d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
+L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
+u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
+u_max = 3;       % En büyük hızlanma (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
 
 %% 2. V2V haberleşme gecikmesi
 tauc_mod   = 'sabit';   % 'sabit' veya 'degisken'

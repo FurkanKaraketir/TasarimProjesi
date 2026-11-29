@@ -11,10 +11,10 @@ tau   = 0.5;     % Aktüatör zaman sabiti (s)
 Kp    = 0.4;     % Oransal kazanç (1/s^2)
 Kd    = 0.8;     % Türevsel kazanç (1/s)
 h     = 1.2;     % Zaman aralığı / time-headway (s); ACC için h >= 2*tau gerekir
-d0    = 5;       % Durma mesafesi (m)
-L     = 4.5;     % Araç uzunluğu (m)
-u_min = -5;      % En büyük frenleme (m/s^2)
-u_max = 3;       % En büyük hızlanma (m/s^2)
+d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
+L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
+u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
+u_max = 3;       % En büyük hızlanma (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
 
 %% 2. Senaryo
 v0     = 15;     % Başlangıç hızı, bütün araçlar (m/s)

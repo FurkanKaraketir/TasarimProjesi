@@ -1,9 +1,11 @@
-function sekilleri_uret()
+function sekilleri_uret(secim)
 %SEKILLERI_URET  Notlarda ve raporda kullanılan şekilleri yeniden üretir.
 % Yönetim betiklerini varsayılan parametrelerle çalıştırır ve açılan her
 % şekli teknik/sekiller/ altına PNG olarak kaydeder.
 % Kullanım (teknik/kodlar içinde):  sekilleri_uret
-% Gerekenler: Simulink (ACC, CACC). Çok öncül betikleri yalnızca MATLAB ister.
+%   Yalnızca bazı betikler:  sekilleri_uret({'CACC_rapor_harita', 'rapor_diyagramlari'})
+% Gerekenler: Simulink (ACC, CACC). Çok öncül betikleri, CACC_rapor_harita ve
+% rapor_diyagramlari yalnızca MATLAB ister.
 
 kok   = fileparts(mfilename('fullpath'));
 hedef = fullfile(kok, '..', 'sekiller');
@@ -13,10 +15,16 @@ isler = {
     % klasör        betik                  ön komut                          şekil dosya adları (açılış sırasıyla)
     'ACC',          'ACC_yonetim',         '',                               {'acc_konvoy'}
     'CACC',         'CACC_yonetim',        '',                               {'cacc_konvoy', 'gecikme_headway_haritasi'}
+    'CACC',         'CACC_rapor_sekli',    '',                               {'rapor_mesafe_hatasi'}
     'CACC_Coklu',   'CACC_coklu_yonetim',  '',                               {'coklu_oncul'}
     'CACC_Coklu',   'CACC_coklu_olay',     'senaryo = ''arac_cikisi'';',     {'olay_arac_cikisi'}
     'CACC_Coklu',   'CACC_coklu_olay',     'senaryo = ''lider_ani_fren'';',  {'olay_lider_ani_fren'}
+    'CACC',         'CACC_rapor_harita',   '',                               {'rapor_gecikme_headway'}
+    '.',            'rapor_diyagramlari',  '',                               {'rapor_akis_semasi', 'rapor_blok_diyagrami', 'rapor_es_simulasyon'}
 };
+if nargin > 0 && ~isempty(secim)
+    isler = isler(ismember(isler(:, 2), cellstr(secim)), :);
+end
 
 for k = 1:size(isler, 1)
     calistir(fullfile(kok, isler{k, 1}), isler{k, 2}, isler{k, 3}, isler{k, 4}, hedef);
@@ -41,7 +49,9 @@ for i = 1:numel(sekiller)
     else
         ad = sprintf('%s_%d', adlar{end}, i);
     end
-    exportgraphics(sekiller(i), fullfile(hedef, [ad '.png']), 'Resolution', 130);
+    cozunurluk = 130;
+    if startsWith(ad, 'rapor_'), cozunurluk = 300; end   % Word raporu için baskı kalitesi
+    exportgraphics(sekiller(i), fullfile(hedef, [ad '.png']), 'Resolution', cozunurluk);
     fprintf('  %s.png  <- %s\n', ad, sekiller(i).Name);
 end
 close all force

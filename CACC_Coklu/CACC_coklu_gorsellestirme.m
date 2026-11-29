@@ -10,8 +10,8 @@ if ~exist('oynat', 'var'), oynat = true; end             % false -> Şekil 4 oyn
 if ~exist('png_klasor', 'var'), png_klasor = ''; end     % dolu ise şekiller PNG kaydedilir
 
 %% 1. Parametreler
-b.tau = 0.5;  b.Kp = 0.4;  b.ff_u = 1;  b.d0 = 5;  b.L = 4.5;
-b.u_min = -5;  b.u_max = 3;  b.v0 = 15;  b.N = 3;
+b.tau = 0.5;  b.Kp = 0.4;  b.ff_u = 1;  b.d0 = 2;  b.L = 5;
+b.u_min = -4;  b.u_max = 3;  b.v0 = 15;  b.N = 3;
 b.lider_lag = 1;   % 1 = lider de tau gecikmeli, 0 = liderde a = u (CACC_konvoy.slx gibi)
 
 h    = 0.6;        % Zaman aralığı (s)
