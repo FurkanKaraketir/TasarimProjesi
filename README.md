@@ -5,8 +5,9 @@
 | Klasör | İçerik | Gereken |
 |--------|--------|---------|
 | `ACC/` | `ACC_yonetim.m` (parametre + simülasyon + metrik), `ACC_konvoy.slx`, `ACC_gorsellestirme.m` | Simulink |
-| `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx`, `CACC_gorsellestirme.m` | Simulink |
+| `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx` (lider aktüatör gecikmesi `lider_lag`, en yeni mesaj kuralı `en_yeni_mesaj`), `cacc_dogrulama.m` (İP2/İP4 kabul testleri), `CACC_gorsellestirme.m` | Simulink (R2026b) |
 | `CACC_Coklu/` | Simulink gerektirmeyen çok öncül modeli ve olay senaryoları | Yalnızca MATLAB |
+| `Gecikme/` | `gecikme_deneyi.m`: Aşama A (sabit `tauc` = 0–200 ms) ve Aşama B (S5, 10 tohum) sayısal sonuçları, tablolar `Gecikme/sonuclar/` altına CSV/MAT; `gecikme_sekilleri.m`: bu sonuçlardan dört rapor şekli (`rapor_gecikme_*.png`) | Yalnızca MATLAB |
 
 Çalıştırma: ilgili klasöre geç, yönetim dosyasını çalıştır (F5).
 
@@ -16,6 +17,9 @@ CACC_yonetim
 
 cd ../CACC_Coklu
 senaryo = 'arac_cikisi';  CACC_coklu_olay
+
+cd ../Gecikme
+gecikme_deneyi
 ```
 
 `sekilleri_uret` bütün yönetim betiklerini koşturur ve şekilleri bu deponun bir üst klasörüne, `../sekiller/` altına PNG olarak yazar (proje notları oradan okur).

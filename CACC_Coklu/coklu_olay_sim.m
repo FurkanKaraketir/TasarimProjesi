@@ -12,6 +12,8 @@ function o = coklu_olay_sim(p, h, ol, lider_ivme, T_stop, dt)
 %   ol.kesinti       [t1 t2; ...] (s): bu aralıkta gönderilen hiçbir paket ulaşmaz
 %   ol.zaman_asimi   (s): bundan eski mesaj kullanılmaz, araç o terim için ACC'ye düşer
 %                    (Inf = son gelen mesaj sonsuza kadar tutulur)
+%   ol.en_yeni_mesaj true: değişken gecikmede alıcı yalnızca şimdiye kadar aldığı en yeni
+%                    mesajı kullanır, gönderim zamanı sigma(t) hiç geri gitmez (rapor Denk. 13)
 % Konvoy
 %   ol.cikis         [arac t; ...]: araç t anında bir anda çıkar, arkası yeni öncülünü izler
 %   ol.giris         struct(once, t, dv, oran): V2V'siz bir araç, 'once' takipçisinin önüne
@@ -21,9 +23,16 @@ function o = coklu_olay_sim(p, h, ol, lider_ivme, T_stop, dt)
 %   ol.gurultu_tutma gürültü örnekleme aralığı (s)
 %   ol.ariza         [arac t tau_kat; ...]: t anından sonra aracın tau'su tau_kat katına çıkar
 %   ol.ani_fren      [arac t1 t2 u; ...]: bu aralıkta aracın komutu u olur (kontrolör devre dışı)
+%   ol.dur_korumasi  true: araçlar geri gitmez (v >= 0); durmuş araçta frenleme komutu ivme üretmez
 %   ol.tohum         rastgele sayı tohumu
 %
-% Çıktılar coklu_sim ile aynı, ek olarak x_log, tauc_log, v2v_log (geçerli V2V mesaj oranı).
+% Feedforward süzgeci (Ploeg et al. 2011 [13] yapısı)
+%   p.ff_filtre      tau_f (s) > 0 ise V2V mesajı H(s) = 1/(tau_f*s + 1) ile süzülür. Süzgeç
+%                    gönderende uygulanır; sabit gecikmede alıcıda uygulamakla aynıdır.
+%
+% Çıktılar coklu_sim ile aynı, ek olarak x_log, u_log (istenen ivme), tauc_log (alıcı 1'in
+% çekilen gecikmesi), tauc_etkin_log (alıcı 1'in kullandığı mesajın yaşı t - sigma(t)),
+% v2v_log (geçerli V2V mesaj oranı).
 % Devre dışı araçların x, v, a, d, e değerleri NaN'dır. Araya giren araç son sütundadır.
 
 ol = varsayilan(ol);
@@ -35,13 +44,15 @@ end
 if ~isempty(ol.giris) && ol.giris.oran <= 0, error('ol.giris.oran 0 ile 1 arasında olmalı.'); end
 
 lider_lag = isfield(p, 'lider_lag') && p.lider_lag;
+tau_f = 0;  if isfield(p, 'ff_filtre'), tau_f = p.ff_filtre; end
+filtreli = tau_f > 0;
 N = p.N;  M = numel(p.kv);
 giren_var = ~isempty(ol.giris);
 nv = N + 1 + giren_var;                     % toplam araç sayısı
 t = (0:dt:T_stop)';  n = numel(t);
 d_ss = p.d0 + h*p.v0;
 
-x = zeros(3*nv, 1);                         % [p; v; a], 1 = lider
+x = zeros((3 + filtreli)*nv, 1);            % [p; v; a; (z)], 1 = lider; z = süzülmüş mesaj
 x(1:N + 1) = -(0:N)' * (d_ss + p.L);
 x(nv + 1:nv + N + 1) = p.v0;
 i_v = nv;  i_a = 2*nv;
@@ -54,6 +65,13 @@ if ~isempty(ol.tauc_rastgele)
     n_t = ceil(T_stop/ol.tutma) + 2;
     tab_tauc = ol.tauc_rastgele(1) + diff(ol.tauc_rastgele)*rand(akis, n_t, nv);
     if ~ol.arac_bazli, tab_tauc = repmat(tab_tauc(:, 1), 1, nv); end
+end
+% En yeni mesaj kuralı: j. tutma aralığından önce ulaşılmış en geç gönderim zamanı.
+% Bir aralık içinde t - tauc artan olduğundan önceki aralıkların en büyüğü sonlarında oluşur.
+tab_onceki = [];
+if ol.en_yeni_mesaj && ~isempty(tab_tauc)
+    son = (1:size(tab_tauc, 1))'*ol.tutma - tab_tauc;
+    tab_onceki = [-Inf(1, nv); cummax(son(1:end - 1, :), 1)];
 end
 
 % Paket kayıp tablosu (paket, alıcı, gönderici)
@@ -76,10 +94,11 @@ if any(ol.gurultu ~= 0)
 end
 
 hV = zeros(n, nv);  hU = zeros(n, nv);
+z_simdi = zeros(nv, 1);
 o.tout = t;
-o.x_log = NaN(n, nv);  o.v_log = NaN(n, nv);  o.a_log = NaN(n, nv);
+o.x_log = NaN(n, nv);  o.v_log = NaN(n, nv);  o.a_log = NaN(n, nv);  o.u_log = NaN(n, nv);
 o.d_log = NaN(n, nv - 1);  o.e_log = NaN(n, nv - 1);
-o.tauc_log = zeros(n, 1);  o.v2v_log = ones(n, 1);
+o.tauc_log = zeros(n, 1);  o.tauc_etkin_log = zeros(n, 1);  o.v2v_log = ones(n, 1);
 ta = lider_ivme(:, 1);  aa = lider_ivme(:, 2);
 
 zincir = 1:N + 1;                           % o anda şeritte sırayla giden araçlar
@@ -109,15 +128,18 @@ for k = 1:n
     if ~lider_lag, a(1) = u(1); end
     hV(k, :) = v';  hU(k, :) = u';
     if p.ff_u == 0, hU(k, :) = a'; end
+    if filtreli, hU(k, :) = x(3*nv + 1:4*nv)'; end
 
     akt = zincir;
     o.x_log(k, akt) = x(akt)';  o.v_log(k, akt) = v(akt)';  o.a_log(k, akt) = a(akt)';
+    o.u_log(k, akt) = u(akt)';
     for s = 2:numel(akt)
         d_s = x(akt(s - 1)) - x(akt(s)) - p.L;
         o.d_log(k, akt(s) - 1) = d_s;
         o.e_log(k, akt(s) - 1) = d_s - p.d0 - h*v(akt(s));
     end
     o.tauc_log(k) = tauc_k;  o.v2v_log(k) = gecerli;
+    if tauc_k > 0, o.tauc_etkin_log(k) = t(k) - gonderim_zamani(t(k), 2); end
     if k == n, break; end
 
     k1 = turev(t(k), x, k);
@@ -125,10 +147,16 @@ for k = 1:n
     k3 = turev(t(k) + dt/2, x + dt/2*k2, k);
     k4 = turev(t(k) + dt, x + dt*k3, k);
     x = x + dt/6*(k1 + 2*k2 + 2*k3 + k4);
+    if ol.dur_korumasi                      % RK4 adımı sıfırın altına taşımasın
+        durdu = x(i_v + 1:i_v + nv) <= 0;
+        x(i_v + find(durdu)) = 0;
+        x(i_a + find(durdu)) = max(x(i_a + find(durdu)), 0);
+    end
 end
 
     function [dx, u, gecerli, tauc_k] = turev(ts, xs, ks)
         pos = xs(1:nv);  vs = xs(i_v + 1:i_v + nv);  as = xs(i_a + 1:i_a + nv);
+        if filtreli, z_simdi = xs(3*nv + 1:4*nv); end
         u = zeros(nv, 1);
         u(1) = fren_uygula(lider(ts), 1, ts);
         n_top = 0;  n_iyi = 0;  tauc_k = tauc_oku(ts, 2);
@@ -156,7 +184,24 @@ end
         da = (u - as)./tau_oku(ts);
         dv = as;
         if ~lider_lag, da(1) = 0;  dv(1) = u(1); end
+        if ol.dur_korumasi
+            durdu = vs <= 0;
+            dv(durdu) = max(dv(durdu), 0);
+        end
         dx = [vs; dv; da];
+        if filtreli                         % tau_f*z' + z = mesaj (u veya a)
+            m = u;  if p.ff_u == 0, m = as; end
+            if ~lider_lag, m(1) = u(1); end
+            dx = [dx; (m - z_simdi)/tau_f];
+        end
+    end
+
+    function tg = gonderim_zamani(ts, alici)
+        % Kullanılan mesajın gönderim zamanı sigma(t)
+        tg = ts - tauc_oku(ts, alici);
+        if ~isempty(tab_onceki)
+            tg = max(tg, tab_onceki(floor(ts/ol.tutma) + 1, alici));
+        end
     end
 
     function ta_v = tau_oku(ts)
@@ -183,7 +228,7 @@ end
         iyi = true;
         tc = tauc_oku(ts, alici);
         if paketli
-            tg = ts - tc;
+            tg = gonderim_zamani(ts, alici);
             pk = floor(tg*ol.f_mesaj + 1e-9);
             if pk < 0
                 vg = p.v0;  ug = 0;  return
@@ -202,9 +247,10 @@ end
         if tc == 0
             vg = vs(no);
             if p.ff_u == 1 || no == 1, ug = u(no); else, ug = as(no); end
+            if filtreli, ug = z_simdi(no); end
             return
         end
-        tg = ts - tc;
+        tg = gonderim_zamani(ts, alici);
         if tg <= 0
             vg = p.v0;  ug = 0;  return       % t < 0: seyir hâli
         end
@@ -225,7 +271,8 @@ end
 function ol = varsayilan(ol)
 v = struct('tauc', 0.1, 'tauc_rastgele', [], 'tutma', 0.5, 'arac_bazli', true, 'f_mesaj', 0, ...
     'kayip', 0, 'kesinti', [], 'zaman_asimi', Inf, 'cikis', [], 'giris', [], 'gurultu', [0 0], ...
-    'gurultu_tutma', 0.05, 'ariza', [], 'ani_fren', [], 'tohum', 1);
+    'gurultu_tutma', 0.05, 'ariza', [], 'ani_fren', [], 'tohum', 1, ...
+    'en_yeni_mesaj', false, 'dur_korumasi', false);
 for f = fieldnames(v)'
     if ~isfield(ol, f{1}), ol.(f{1}) = v.(f{1}); end
 end

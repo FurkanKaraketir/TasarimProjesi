@@ -19,6 +19,7 @@ d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
 L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
 u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
 u_max = 3;       % En büyük hızlanma (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
+lider_lag = 1;   % 1 = lider de tau*a0' + a0 = u0 (homojen konvoy, rapor 2.2), 0 = a0 = u0
 
 %% 2. V2V haberleşme gecikmesi
 tauc_mod   = 'sabit';   % 'sabit' veya 'degisken'
@@ -29,6 +30,8 @@ tauc_alt     = 0.050;   % (s)
 tauc_ust     = 0.150;   % (s)
 tutma_suresi = 0.5;     % Gecikmenin sabit kaldığı süre (s)
 tohum        = 1;       % Rastgele sayı tohumu (tekrarlanabilir sonuç için)
+en_yeni_mesaj = 1;      % 1 = alıcı yalnızca en yeni mesajı kullanır, sigma(t) geri gitmez
+                        % (rapor Denk. 13); sabit gecikmede etkisizdir
 
 %% 3. Senaryo
 v0     = 15;     % Başlangıç hızı, bütün araçlar (m/s)

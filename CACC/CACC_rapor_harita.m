@@ -1,7 +1,8 @@
 %% CACC RAPOR ŞEKLİ - İngilizce gecikme-headway haritası
 % Analitik sup|Gamma(jw)| haritası (homojen konvoy, V2V mesajı istenen ivme u).
 % Gri bölge: Kf = 0.8 için string-unstable. Siyah çizgi Kf = 0.8, mavi
-% kesikli çizgi Kf = 0.5 sınırı; kırmızı noktalı çizgi ACC sınırı (Kf = 0).
+% kesikli çizgi Kf = 0.5 sınırı; kırmızı noktalı çizgi ACC sınırı (Kf = 0);
+% koyu gri kesikli dikey çizgiler Stage A sabit gecikmeleri (25-200 ms).
 % Simulink gerekmez. Başlık yoktur; açıklama Word'deki şekil altyazısındadır.
 % Kullanım: sekilleri_uret içinden (rapor_gecikme_headway.png).
 
@@ -31,11 +32,13 @@ colormap(gca, [1 1 1; 0.45 0.45 0.45]); clim([0 1]);
 [~, c1] = contour(x, h_iz, G08, [1 + 1e-3, 1 + 1e-3], 'k-',  'LineWidth', 1.8);
 [~, c2] = contour(x, h_iz, G05, [1 + 1e-3, 1 + 1e-3], 'b--', 'LineWidth', 1.4);
 c3 = yline(h_acc, 'r:', 'LineWidth', 1.6);
-xline([0 25 50 100 150 200], '-', 'Color', [0.75 0.75 0.75], 'HandleVisibility', 'off');
+c5 = xline([25 50 100 150 200], '--', 'Color', [0.35 0.35 0.35], 'LineWidth', 0.9);   % Stage A gecikmeleri
+c5 = c5(1);
 c4 = plot(1e3*tauc_op, h_op, 'kp', 'MarkerSize', 11, 'MarkerFaceColor', 'y');
 axis xy; xlim([0 300]); ylim([0.1 2.0]);
 xlabel('V2V communication delay \tau_c (ms)'); ylabel('Time headway h (s)');
-legend([c1 c2 c3 c4], {'CACC boundary, K_f = 0.8', 'CACC boundary, K_f = 0.5', ...
-    sprintf('ACC boundary (K_f = 0), h = %.2f s', h_acc), 'Operating point of Figure 1'}, ...
+legend([c1 c2 c3 c5 c4], {'CACC boundary, K_f = 0.8', 'CACC boundary, K_f = 0.5', ...
+    sprintf('ACC boundary (K_f = 0), h = %.2f s', h_acc), 'Stage A constant delays', ...
+    'Operating point of Figure 1'}, ...
     'Location', 'northwest');
 set(gca, 'FontName', 'Times New Roman', 'FontSize', 10, 'Layer', 'top');

@@ -20,7 +20,9 @@ isler = {
     'CACC_Coklu',   'CACC_coklu_olay',     'senaryo = ''arac_cikisi'';',     {'olay_arac_cikisi'}
     'CACC_Coklu',   'CACC_coklu_olay',     'senaryo = ''lider_ani_fren'';',  {'olay_lider_ani_fren'}
     'CACC',         'CACC_rapor_harita',   '',                               {'rapor_gecikme_headway'}
+    'CACC',         'CACC_rapor_simulink', '',                               {}   % PNG'yi kendisi yazar (Simulink print)
     '.',            'rapor_diyagramlari',  '',                               {'rapor_akis_semasi', 'rapor_blok_diyagrami', 'rapor_es_simulasyon'}
+    'Gecikme',      'gecikme_sekilleri',   '',                               {'rapor_gecikme_asamaA', 'rapor_gecikme_zaman', 'rapor_gecikme_S3', 'rapor_gecikme_asamaB', 'rapor_gecikme_sinir', 'rapor_gecikme_suzgec'}
 };
 if nargin > 0 && ~isempty(secim)
     isler = isler(ismember(isler(:, 2), cellstr(secim)), :);
@@ -41,6 +43,7 @@ if ~isempty(on_komut), evalin('base', on_komut); end
 evalin('base', betik);          % betikler base çalışma alanında koşar (içlerinde clear var)
 
 sekiller = findall(groot, 'Type', 'figure');
+if isempty(sekiller), return; end      % PNG'yi kendisi yazan betikler (CACC_rapor_simulink)
 [~, sira] = sort([sekiller.Number]);
 sekiller  = sekiller(sira);
 for i = 1:numel(sekiller)
