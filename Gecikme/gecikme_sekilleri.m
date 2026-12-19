@@ -8,23 +8,28 @@
 %   4 rapor_gecikme_asamaB  - değişken gecikme örneği ve S5 RMSE dağılımı (nominal nokta)
 %   5 rapor_gecikme_sinir   - S5, kararlılık sınırına yakın iki noktada
 %   6 rapor_gecikme_suzgec  - Aşama C: feedforward süzgecinin jerk, RMSE ve sup|Gamma| etkisi
+%   7 rapor_kazanc_taramasi - İP3: 378 setin tauc = 100 ms'deki h_min değeri, seçilen set
+%   8 rapor_gecikme_harita_sim - İP6: simülasyon haritası (S3, S2) ve analitik sınır
 % Başlık yoktur; açıklama Word'deki şekil altyazısındadır.
+% Sonuç dosyası yoksa ya da ../kazanclar.m'deki kazançlarla üretilmemişse ilgili betik
+% (gecikme_deneyi, kazanc_taramasi, harita_simulasyon) önce koşturulur; bu birkaç dakika sürer.
 % Kullanım: sekilleri_uret içinden veya doğrudan (teknik/kodlar/Gecikme içinde).
 
+% Betikler 'clear' içerdiği için her adımdan sonra yollar yeniden kurulur.
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+if ~sonuc_guncel('gecikme_sonuclari.mat', 'ozetC'), run(fullfile(fileparts(mfilename('fullpath')), 'gecikme_deneyi.m')); end
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+if ~sonuc_guncel('kazanc_taramasi.mat', 'secilen', false), run(fullfile(fileparts(mfilename('fullpath')), 'kazanc_taramasi.m')); end
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+if ~sonuc_guncel('harita_simulasyon.mat', 'basari_tol'), run(fullfile(fileparts(mfilename('fullpath')), 'harita_simulasyon.m')); end
 kok_g = fileparts(mfilename('fullpath'));
 dosya = fullfile(kok_g, 'sonuclar', 'gecikme_sonuclari.mat');
-if ~isfile(dosya) || isempty(whos('-file', dosya, 'ozetC'))
-    run(fullfile(kok_g, 'gecikme_deneyi.m'));     % içinde clear var
-    kok_g = fileparts(mfilename('fullpath'));
-    dosya = fullfile(kok_g, 'sonuclar', 'gecikme_sonuclari.mat');
-end
-addpath(fullfile(kok_g, '..', 'CACC_Coklu'));
+addpath(fullfile(kok_g, '..'), fullfile(kok_g, '..', 'CACC_Coklu'));
 R = load(dosya);
 A = R.asamaA;  p = R.p;  dt = R.dt;
 renk = lines(5);
 gri  = [0.45 0.45 0.45];
-kostur = @(pp, h, s, ol) coklu_olay_sim(setfield(pp, 'v0', s.v0), h, ...
-    setfield(ol, 'dur_korumasi', true), s.profil, s.T, dt); %#ok<SFLD>
+kostur = @(pp, h, s, ol) konvoy_kostur(pp, h, s, ol, dt);
 bicim = @(ax) set(ax, 'FontName', 'Times New Roman', 'FontSize', 9, 'Layer', 'top', ...
     'TitleHorizontalAlignment', 'left', 'TitleFontWeight', 'normal');
 
@@ -99,7 +104,7 @@ ax = axes(f3);  hold(ax, 'on');  grid(ax, 'on');  box(ax, 'on');
 l = gobjects(1, size(egri, 1));
 for k = 1:size(egri, 1)
     [pp, hh, tc] = egri{k, 1:3};
-    l(k) = plot(ax, w, abs(gamma_w(pp, hh, tc, w)), egri{k, 5}, 'Color', egri{k, 4}, 'LineWidth', 1.4);
+    l(k) = plot(ax, w, abs(gamma_homojen(pp, hh, tc, w)), egri{k, 5}, 'Color', egri{k, 4}, 'LineWidth', 1.4);
     yapi = 'CACC';  if pp.ka == 0, yapi = 'ACC'; end
     sec = strcmp(S3.yapi, yapi) & abs(S3.h_s - hh) < 1e-9 & abs(S3.tauc_ms - 1e3*tc) < 1e-6;
     plot(ax, S3.w_rad_s(sec), S3.oran_3(sec), 'o', 'Color', egri{k, 4}, ...
@@ -209,7 +214,7 @@ end
 ax = nexttile(tl);  hold(ax, 'on');  grid(ax, 'on');  box(ax, 'on');
 tf_iz = 0:0.01:0.6;  tcs = [0 0.1 0.2];  rS = renk([1 2 5], :);  lS = gobjects(1, 3);
 for j = 1:3
-    g = arrayfun(@(tf) max(abs(gamma_w(setfield(p, 'ff_filtre', tf), R.h_cacc, tcs(j), logspace(-3, 2, 3000)))), tf_iz); %#ok<SFLD>
+    g = arrayfun(@(tf) max(abs(gamma_homojen(setfield(p, 'ff_filtre', tf), R.h_cacc, tcs(j), logspace(-3, 2, 3000)))), tf_iz); %#ok<SFLD>
     lS(j) = plot(ax, tf_iz, g, 'Color', rS(j, :), 'LineWidth', 1.4);
 end
 yline(ax, 1, 'k-', 'LineWidth', 0.8);
@@ -231,11 +236,64 @@ bicim(ax);
 lg = legend(nexttile(tl, 1), lC, adC, 'NumColumns', 3);
 lg.Layout.Tile = 'south';  set(lg, 'FontName', 'Times New Roman', 'FontSize', 9);
 
-%% Yerel fonksiyonlar
-function G = gamma_w(p, h, tauc, w)
-% Homojen konvoy, u mesajı: Gamma(s) = V_i/V_{i-1} (rapor Denk. 7), gecikme_deneyi.m ile aynı
-s = 1j*w;
-ff = p.ka*(p.tau*s + 1).*s.^2.*exp(-tauc*s);
-if isfield(p, 'ff_filtre') && p.ff_filtre > 0, ff = ff ./ (p.ff_filtre*s + 1); end
-G = (ff + p.kv*s + p.Kp) ./ (p.tau*s.^3 + s.^2 + (p.kv + p.Kp*h)*s + p.Kp);
+%% Şekil 7: İP3 kazanç taraması, tauc = 100 ms'de h_min
+KT = load(fullfile(kok_g, 'sonuclar', 'kazanc_taramasi.mat'));
+kz = kazanclar();
+f7 = figure('Name', 'Gain grid search', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 10.5]);
+tl = tiledlayout(f7, 2, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+hm = KT.sonuc.hmin_100ms;
+c_lim = [min(hm(~isnan(hm))) max(hm(~isnan(hm)))];
+for kf = KT.Kf_iz
+    ax = nexttile(tl);  hold(ax, 'on');  box(ax, 'on');
+    sec = abs(KT.sonuc.Kf - kf) < 1e-9;
+    H = NaN(numel(KT.Kd_iz), numel(KT.Kp_iz));
+    for r = find(sec)'
+        H(abs(KT.Kd_iz - KT.sonuc.Kd(r)) < 1e-9, abs(KT.Kp_iz - KT.sonuc.Kp(r)) < 1e-9) = KT.sonuc.hmin_100ms(r);
+    end
+    imagesc(ax, KT.Kp_iz, KT.Kd_iz, H, 'AlphaData', ~isnan(H));
+    set(ax, 'Color', [0.82 0.82 0.82]);  clim(ax, c_lim);  axis(ax, 'xy', 'tight');
+    if abs(kz.Kf - kf) < 1e-9
+        plot(ax, kz.Kp, kz.Kd, 'kp', 'MarkerSize', 11, 'MarkerFaceColor', 'w');
+    end
+    if abs(KT.secilen.Kf - kf) < 1e-9 && ~(abs(KT.secilen.Kp - kz.Kp) + abs(KT.secilen.Kd - kz.Kd) + abs(KT.secilen.Kf - kz.Kf) < 1e-9)
+        plot(ax, KT.secilen.Kp, KT.secilen.Kd, 'ko', 'MarkerSize', 9, 'LineWidth', 1.4);
+    end
+    title(ax, sprintf('K_f = %.1f  (%d of %d sets pass)', kf, nnz(sec & ~isnan(hm)), nnz(sec)));
+    xlabel(ax, 'K_p (1/s^2)');  ylabel(ax, 'K_d (1/s)');
+    bicim(ax);
 end
+cb = colorbar(ax);  cb.Layout.Tile = 'east';  cb.Label.String = 'h_{min} at \tau_c = 100 ms (s)';
+set(cb, 'FontName', 'Times New Roman', 'FontSize', 9);
+
+%% Şekil 8: İP6 simülasyon haritası ve analitik sınır
+HS = load(fullfile(kok_g, 'sonuclar', 'harita_simulasyon.mat'));
+f8 = figure('Name', 'Simulated map', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 8.5]);
+tl = tiledlayout(f8, 1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+panel = {HS.kararli_S3, '(a) S3 sinusoidal disturbance: max |V_i|/|V_{i-1}| \leq 1.01'
+         HS.kararli_S2, '(b) S2 braking: max_i ||e_i||_\infty/||e_{i-1}||_\infty \leq 1.01'};
+[TT, HH] = meshgrid(1e3*HS.tc_sim, HS.h_sim);
+l3 = gobjects(0);
+for k = 1:2
+    ax = nexttile(tl);  hold(ax, 'on');  box(ax, 'on');
+    kararsiz = double(HS.G_an > 1 + 1e-6);
+    imagesc(ax, 1e3*HS.tc_an, HS.h_an, kararsiz, 'AlphaData', 0.3*kararsiz);
+    colormap(ax, [1 1 1; 0.45 0.45 0.45]);  clim(ax, [0 1]);
+    [~, l0] = contour(ax, 1e3*HS.tc_an, HS.h_an, HS.G_an, [1 + 1e-6, 1 + 1e-6], 'k-', 'LineWidth', 1.6);
+    [~, l5] = contour(ax, 1e3*HS.tc_an, HS.h_an, HS.G_an, [HS.tol_zaman, HS.tol_zaman], 'k--', 'LineWidth', 1.0);
+    st = panel{k, 1};
+    l1 = plot(ax, TT(st), HH(st), 'o', 'Color', renk(1, :), 'MarkerSize', 4, 'LineWidth', 1);
+    l2 = plot(ax, TT(~st), HH(~st), 'x', 'Color', [0.8 0.1 0.1], 'MarkerSize', 5, 'LineWidth', 1.1);
+    if k == 2 && any(HS.S2_doyma(:))
+        l3 = plot(ax, TT(HS.S2_doyma), HH(HS.S2_doyma), 's', 'Color', 'k', 'MarkerSize', 7);
+    end
+    l4 = plot(ax, 100, R.h_cacc, 'kp', 'MarkerSize', 10, 'MarkerFaceColor', 'y');
+    axis(ax, 'xy');  xlim(ax, [0 300]);  ylim(ax, [0.05 1.65]);
+    xlabel(ax, 'V2V delay \tau_c (ms)');  ylabel(ax, 'Time headway h (s)');  title(ax, panel{k, 2});
+    bicim(ax);
+end
+ogeler = [l0 l5 l1 l2 l4];  adlar = {'analytical boundary, sup|\Gamma| = 1', 'sup|\Gamma| = 1.01 (simulation tolerance)', ...
+    'simulation: string stable', ...
+    'simulation: amplifying', 'operating point'};
+if ~isempty(l3), ogeler = [ogeler l3];  adlar{end+1} = 'input limit reached (S2)'; end
+lg = legend(ax, ogeler, adlar, 'NumColumns', 3);
+lg.Layout.Tile = 'south';  set(lg, 'FontName', 'Times New Roman', 'FontSize', 9);

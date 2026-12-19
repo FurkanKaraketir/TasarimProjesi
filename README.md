@@ -2,26 +2,30 @@
 
 1 lider + 3 takipçili konvoy için ACC ve CACC modelleri, V2V gecikmesi, çok öncül CACC ve olay senaryoları. MATLAB R2026b ile denendi.
 
-| Klasör | İçerik | Gereken |
-|--------|--------|---------|
-| `ACC/` | `ACC_yonetim.m` (parametre + simülasyon + metrik), `ACC_konvoy.slx`, `ACC_gorsellestirme.m` | Simulink |
-| `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx` (lider aktüatör gecikmesi `lider_lag`, en yeni mesaj kuralı `en_yeni_mesaj`), `cacc_dogrulama.m` (İP2/İP4 kabul testleri), `CACC_gorsellestirme.m` | Simulink (R2026b) |
-| `CACC_Coklu/` | Simulink gerektirmeyen çok öncül modeli ve olay senaryoları | Yalnızca MATLAB |
-| `Gecikme/` | `gecikme_deneyi.m`: Aşama A (sabit `tauc` = 0–200 ms) ve Aşama B (S5, 10 tohum) sayısal sonuçları, tablolar `Gecikme/sonuclar/` altına CSV/MAT; `gecikme_sekilleri.m`: bu sonuçlardan dört rapor şekli (`rapor_gecikme_*.png`) | Yalnızca MATLAB |
+| Yer | İçerik | Gereken |
+|-----|--------|---------|
+| `kazanclar.m` | Projenin tek kazanç kaynağı (Kp, Kd, Kf); İP3 taramasıyla donduruldu. ACC aynı Kp, Kd ile Kf = 0 | — |
+| `konvoy_model_olustur.m` | `ACC_konvoy.slx` ve `CACC_konvoy.slx` modellerini sıfırdan kurar | Simulink |
+| `ACC/` | `ACC_yonetim.m` (parametre + simülasyon + metrik), `ACC_konvoy.slx` (lider gecikmeli), `acc_model_olustur.m`, `ACC_gorsellestirme.m` | Simulink |
+| `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx` (lider aktüatör gecikmesi `lider_lag`, en yeni mesaj kuralı `en_yeni_mesaj`), `cacc_model_olustur.m`, `cacc_dogrulama.m` (İP2/İP4 kabul testleri ve kurulum betiklerinin denetimi), `CACC_gorsellestirme.m` | Simulink (R2026b) |
+| `CACC_Coklu/` | Simulink gerektirmeyen çok öncül modeli ve olay senaryoları; `coklu_olay_sim.m` toplu koşuların modelidir (Simulink ile 1e-15 m içinde aynı). Çok öncül betikleri kendi kazançlarını kullanır (ek çalışma) | Yalnızca MATLAB |
+| `Gecikme/` | `kazanc_taramasi.m` (İP3, 378 set), `gecikme_deneyi.m` (Aşama A sabit `tauc` = 0–200 ms, Aşama B S5 10 tohum ve sınıra yakın noktalar, Aşama C feedforward süzgeci), `harita_simulasyon.m` (İP6, 208 noktalı simülasyon haritası ve analitik sınırla karşılaştırma), `d0_marj_incelemesi.m`, `gecikme_sekilleri.m` (sekiz rapor şekli). Ortak fonksiyonlar `konvoy_*.m`, `gamma_homojen.m`, `h_sinirlari.m`. Tablolar `Gecikme/sonuclar/` altına CSV/MAT | Yalnızca MATLAB |
 
 Çalıştırma: ilgili klasöre geç, yönetim dosyasını çalıştır (F5).
 
 ```matlab
 cd CACC
 CACC_yonetim
-
-cd ../CACC_Coklu
-senaryo = 'arac_cikisi';  CACC_coklu_olay
+cacc_dogrulama          % kabul testleri
 
 cd ../Gecikme
-gecikme_deneyi
+kazanc_taramasi         % ~1 dk
+gecikme_deneyi          % ~5 dk
+harita_simulasyon       % ~6 dk
 ```
 
-`sekilleri_uret` bütün yönetim betiklerini koşturur ve şekilleri bu deponun bir üst klasörüne, `../sekiller/` altına PNG olarak yazar (proje notları oradan okur).
+`sekilleri_uret` bütün yönetim betiklerini koşturur ve şekilleri bu deponun bir üst klasörüne, `../sekiller/` altına PNG olarak yazar (proje notları oradan okur). `gecikme_sekilleri`, sonuç dosyaları yoksa ya da `kazanclar.m` değiştiyse ilgili betikleri kendisi yeniden koşturur.
 
-Denklemler, parametre seçimleri ve sonuçların açıklaması depo dışındaki proje notlarındadır (`teknik/1D_Arac_Dinamigi_Denklemler.html`). `*.mp4` videoları ve Simulink önbelleği Git'e girmez; betiklerle yeniden üretilir.
+Kazanç değiştirmek için yalnız `kazanclar.m` düzenlenir; ardından `sekilleri_uret` bütün tabloları ve şekilleri yeniler.
+
+Denklemler, parametre seçimleri ve sonuçların açıklaması depo dışındaki proje notlarındadır (`teknik/1D_Arac_Dinamigi_Denklemler.html`, `teknik/Gecikme_Deneyi_Sonuclari.html`). `*.mp4` videoları ve Simulink önbelleği Git'e girmez; betiklerle yeniden üretilir.

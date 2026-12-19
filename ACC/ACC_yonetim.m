@@ -5,12 +5,15 @@
 % Denklemler: teknik/1D_Arac_Dinamigi_Denklemler.html
 
 clear; clc;
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % kazanclar.m, konvoy_model_olustur.m
 
 %% 1. Araç ve kontrol parametreleri
+kz    = kazanclar();   % ACC, CACC ile aynı Kp ve Kd'yi kullanır (rapor 2.3)
 tau   = 0.5;     % Aktüatör zaman sabiti (s)
-Kp    = 0.4;     % Oransal kazanç (1/s^2)
-Kd    = 0.8;     % Türevsel kazanç (1/s)
-h     = 1.2;     % Zaman aralığı / time-headway (s); ACC için h >= 2*tau gerekir
+Kp    = kz.Kp;   % Oransal kazanç (1/s^2)
+Kd    = kz.Kd;   % Türevsel kazanç (1/s)
+h     = 1.2;     % Zaman aralığı / time-headway (s); ACC string stability sınırının üstünde olmalı
+lider_lag = 1;   % 1 = lider de tau*a0' + a0 = u0 (homojen konvoy), 0 = a0 = u0
 d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
 L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
 u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1

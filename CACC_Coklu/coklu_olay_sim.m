@@ -263,8 +263,14 @@ end
     end
 
     function a = lider(ts)
-        i = find(ta <= ts, 1, 'last');
-        if isempty(i), a = 0; else, a = aa(i); end
+        % ta <= ts koşulunu sağlayan son satır (ikili arama; ta artmayan değil, eşit değerler olabilir)
+        if isempty(ta) || ta(1) > ts, a = 0; return; end
+        lo = 1;  hi = numel(ta);
+        while lo < hi
+            mid = ceil((lo + hi)/2);
+            if ta(mid) <= ts, lo = mid; else, hi = mid - 1; end
+        end
+        a = aa(lo);
     end
 end
 

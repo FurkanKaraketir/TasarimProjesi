@@ -7,13 +7,15 @@
 % Denklemler: teknik/1D_Arac_Dinamigi_Denklemler.html
 
 clear; clc;
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % kazanclar.m, konvoy_model_olustur.m
 
 %% 1. Araç ve kontrol parametreleri
+kz    = kazanclar();   % İP3 taramasıyla seçilen kazançlar (tek kaynak: ../kazanclar.m)
 tau   = 0.5;     % Aktüatör zaman sabiti (s)
-Kp    = 0.4;     % Oransal kazanç (1/s^2)
-Kd    = 0.8;     % Türevsel kazanç (1/s)
+Kp    = kz.Kp;   % Oransal kazanç (1/s^2)
+Kd    = kz.Kd;   % Türevsel kazanç (1/s)
 h     = 0.6;     % Zaman aralığı / time-headway (s)
-Kf    = 0.8;     % Feedforward kazancı (-); 0 = ACC
+Kf    = kz.Kf;   % Feedforward kazancı (-); 0 = ACC
 ff_u  = 1;       % V2V mesajı: 1 = öncülün istenen ivmesi u, 0 = ölçülen ivmesi a
 d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
 L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
@@ -160,7 +162,7 @@ if harita_ciz
     imagesc(1e3*harita_tauc, harita_h, harita); axis xy; colorbar;
     clim([1 max(1.3, max(harita(:)))]);
     hold on;
-    contour(1e3*harita_tauc, harita_h, harita, [1.001 1.001], 'k', 'LineWidth', 2);
+    contour(1e3*harita_tauc, harita_h, harita, [1 + 1e-6, 1 + 1e-6], 'k', 'LineWidth', 2);
     plot(1e3*tauc_ort, h, 'wp', 'MarkerSize', 14, 'MarkerFaceColor', 'w');
     xlabel('\tau_c (ms)'); ylabel('h (s)');
     title(sprintf('sup|\\Gamma(j\\omega)| (siyah çizgi = sınır, yıldız = seçilen nokta), Kf = %.2f', Kf));
@@ -188,5 +190,5 @@ m.doyma  = any(a(:, 2:end) >= 0.99*u_max | a(:, 2:end) <= 0.99*u_min, 'all');
 end
 
 function s = durum(g)
-if g <= 1 + 1e-3, s = 'string-stable'; else, s = 'string-UNSTABLE'; end
+if g <= 1 + 1e-6, s = 'string-stable'; else, s = 'string-UNSTABLE'; end
 end

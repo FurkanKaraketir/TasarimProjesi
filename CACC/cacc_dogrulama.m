@@ -4,18 +4,22 @@
 % 2. Lider aktüatörü: basamak komutta ivme t = tau anında son değerin %63'ü (+-%2).
 % 3. Simulink modeli ile MATLAB kopyası (CACC_Coklu/coklu_olay_sim.m): sabit gecikmede
 %    fark < 1e-6 m; değişken gecikmede fark raporlanır.
+% 4. Model kurulum betikleri (cacc_model_olustur, acc_model_olustur): geçici klasöre kurulan
+%    modeller kayıtlı .slx ile aynı sonucu verir; ACC_konvoy.slx MATLAB kopyasıyla uyumlu.
+% Kazançlar ../kazanclar.m dosyasından gelir.
 % Kullanım (teknik/kodlar/CACC içinde):  cacc_dogrulama
-% Gerekenler: Simulink. Model değiştirilmez; test için geçici bir model açılıp kapatılır.
+% Gerekenler: Simulink. Modeller değiştirilmez; testler geçici modellerle yapılır.
 
 clear; clc;
 kok = fileparts(mfilename('fullpath'));
-addpath(fullfile(kok, '..', 'CACC_Coklu'));
+addpath(fullfile(kok, '..'), fullfile(kok, '..', 'CACC_Coklu'), fullfile(kok, '..', 'ACC'));
 md = 'CACC_konvoy';
 load_system(fullfile(kok, [md '.slx']));
 gecti = true;
 
 %% Ortak parametreler (CACC_yonetim.m ile aynı)
-tau = 0.5;  Kp = 0.4;  Kd = 0.8;  h = 0.6;  Kf = 0.8;  ff_u = 1;
+kz = kazanclar();
+tau = 0.5;  Kp = kz.Kp;  Kd = kz.Kd;  h = 0.6;  Kf = kz.Kf;  ff_u = 1;
 d0 = 2;  L = 5;  u_min = -4;  u_max = 3;  lider_lag = 1;  en_yeni_mesaj = 1;
 v0 = 15;  T_stop = 40;  dt = 0.01;  N = 3;
 p0 = -(1:N) * (d0 + h*v0 + L);
@@ -79,7 +83,7 @@ clear temizle
 fprintf('\n=== 2. Lider aktüatörü (kabul: a(tau) = %%63 +- %%2) ===\n');
 lider_ivme = [0 0; 1 0; 1 1; T_stop 1];
 tauc_profil = [0 0.1; T_stop 0.1];
-Kf = 0.8;
+Kf = kz.Kf;
 out = sim(md);
 a0 = out.a_log(:, 1);
 oran = interp1(out.tout, a0, 1 + tau) / a0(end);
@@ -92,9 +96,9 @@ fprintf('\n=== 3. Simulink - MATLAB kopyası (kabul: sabit gecikmede < 1e-6 m) =
 lider_ivme = profil(lider_profil, T_stop);
 p = struct('tau', tau, 'Kp', Kp, 'kv', Kd, 'ka', Kf, 'ff_u', ff_u, 'd0', d0, 'L', L, ...
     'u_min', u_min, 'u_max', u_max, 'v0', v0, 'N', N, 'lider_lag', lider_lag);
-kosular = {'CACC, sabit 100 ms', 0.8, [0 0.1; T_stop 0.1], struct('tauc', 0.1)
+kosular = {'CACC, sabit 100 ms', kz.Kf, [0 0.1; T_stop 0.1], struct('tauc', 0.1)
            'ACC (Kf = 0)',       0,   [0 0.1; T_stop 0.1], struct('tauc', 0.1)
-           'CACC, değişken, en yeni mesaj', 0.8, tauc_degisken, ...
+           'CACC, değişken, en yeni mesaj', kz.Kf, tauc_degisken, ...
                struct('tauc', 0, 'tauc_rastgele', [tauc_alt tauc_ust], 'tutma', tutma, ...
                       'arac_bazli', false, 'en_yeni_mesaj', true, 'tohum', tohum)};
 for k = 1:size(kosular, 1)
@@ -114,6 +118,38 @@ for k = 1:size(kosular, 1)
         fprintf('%-30s max|fark e| = %.2e m, max|fark v| = %.2e m/s  -> %s\n', kosular{k, 1}, fark_e, fark_v, tamam(ok));
     end
 end
+
+%% 4. Model kurulum betikleri
+fprintf('\n=== 4. Kurulum betikleri ve ACC modeli (kabul: < 1e-6 m) ===\n');
+gk = fullfile(tempdir, 'konvoy_dogrulama');
+if ~exist(gk, 'dir'), mkdir(gk); end
+delete(fullfile(gk, '*.slx'));
+addpath(gk);
+temizle4 = onCleanup(@() rmpath(gk));
+cacc_model_olustur('CACC_kurulan', gk);
+acc_model_olustur('ACC_kurulan', gk);
+load_system(fullfile(gk, 'CACC_kurulan.slx'));
+load_system(fullfile(gk, 'ACC_kurulan.slx'));
+md_acc = 'ACC_konvoy';
+load_system(fullfile(kok, '..', 'ACC', [md_acc '.slx']));
+Kf = kz.Kf;  tauc_profil = tauc_degisken;  lider_lag = 1;
+a = sim(md);  b = sim('CACC_kurulan');
+fark = max(abs(a.e_log - b.e_log), [], 'all') + max(abs(a.v_log - b.v_log), [], 'all');
+ok = fark < 1e-6;  gecti = gecti && ok;
+fprintf('%-50s fark = %.2e m  -> %s\n', 'cacc_model_olustur ile CACC_konvoy.slx', fark, tamam(ok));
+lider_lag = 0;                                 % lider_lag = 0 eski (gecikmesiz lider) ACC modelidir
+a = sim(md_acc);  b = sim('ACC_kurulan');
+fark = max(abs(a.e_log - b.e_log), [], 'all') + max(abs(a.v_log - b.v_log), [], 'all');
+ok = fark < 1e-6;  gecti = gecti && ok;
+fprintf('%-50s fark = %.2e m  -> %s\n', 'acc_model_olustur ile ACC_konvoy.slx (lider_lag = 0)', fark, tamam(ok));
+lider_lag = 1;
+a = sim(md_acc);
+pk = p;  pk.ka = 0;  pk.lider_lag = 1;
+o = coklu_olay_sim(pk, h, struct('tauc', 0), lider_ivme, T_stop, dt);
+fark = max(abs(a.e_log - o.e_log), [], 'all');
+ok = fark < 1e-6;  gecti = gecti && ok;
+fprintf('%-50s fark = %.2e m  -> %s\n', 'ACC_konvoy.slx (lider gecikmeli) - MATLAB kopyası', fark, tamam(ok));
+close_system('CACC_kurulan', 0);  close_system('ACC_kurulan', 0);
 
 fprintf('\nSONUÇ: %s\n', tamam(gecti));
 
