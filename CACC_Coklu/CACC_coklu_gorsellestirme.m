@@ -9,6 +9,8 @@
 if ~exist('oynat', 'var'), oynat = true; end             % false -> Şekil 4 oynatılmaz
 if ~exist('png_klasor', 'var'), png_klasor = ''; end     % dolu ise şekiller PNG kaydedilir
 
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % lider_ivme_olustur.m
+
 %% 1. Parametreler
 b.tau = 0.5;  b.Kp = 0.4;  b.ff_u = 1;  b.d0 = 2;  b.L = 5;
 b.u_min = -4;  b.u_max = 3;  b.v0 = 15;  b.N = 3;
@@ -27,12 +29,7 @@ renk = [0.45 0.45 0.45; 0.00 0.45 0.74; 0.85 0.33 0.10];
 hiz_carpani = 2;   fps = 25;
 
 %% 2. Simülasyon ve frekans analizi
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); u1 = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 u1; t2 u1; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_stop 0];
+lider_ivme = lider_ivme_olustur(lider_profil, T_stop);
 
 n_yapi = numel(ad);
 o = cell(1, n_yapi);  r = cell(1, n_yapi);  par = cell(1, n_yapi);

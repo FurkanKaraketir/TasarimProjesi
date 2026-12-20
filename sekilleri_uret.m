@@ -4,6 +4,7 @@ function sekilleri_uret(secim)
 % şekli teknik/sekiller/ altına PNG olarak kaydeder.
 % Kullanım (teknik/kodlar içinde):  sekilleri_uret
 %   Yalnızca bazı betikler:  sekilleri_uret({'CACC_rapor_harita', 'rapor_diyagramlari'})
+% Şekiller, bilgisayar koyu temada olsa da her zaman açık temayla üretilir.
 % Gerekenler: Simulink (ACC, CACC). Çok öncül betikleri, CACC_rapor_harita ve
 % rapor_diyagramlari yalnızca MATLAB ister.
 
@@ -28,10 +29,27 @@ if nargin > 0 && ~isempty(secim)
     isler = isler(ismember(isler(:, 2), cellstr(secim)), :);
 end
 
+tema_geri = acik_tema(); %#ok<NASGU>  % fonksiyon bitince (hata olsa da) eski tema döner
 for k = 1:size(isler, 1)
     calistir(fullfile(kok, isler{k, 1}), isler{k, 2}, isler{k, 3}, isler{k, 4}, hedef);
 end
 fprintf('Şekiller kaydedildi: %s\n', hedef);
+end
+
+function geri = acik_tema()
+% Şekil temasını yalnız bu MATLAB oturumu için açık yapar; geri silinince eski ayar döner.
+tema = settings().matlab.appearance.figure.GraphicsTheme;
+if hasTemporaryValue(tema)
+    eski = tema.TemporaryValue;
+    geri = onCleanup(@() set_tema(tema, eski));
+else
+    geri = onCleanup(@() clearTemporaryValue(tema));
+end
+set_tema(tema, "light");
+end
+
+function set_tema(tema, deger)
+tema.TemporaryValue = deger;
 end
 
 function calistir(klasor, betik, on_komut, adlar, hedef)

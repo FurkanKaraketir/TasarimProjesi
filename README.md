@@ -5,11 +5,14 @@
 | Yer | İçerik | Gereken |
 |-----|--------|---------|
 | `kazanclar.m` | Projenin tek kazanç kaynağı (Kp, Kd, Kf); İP3 taramasıyla donduruldu. ACC aynı Kp, Kd ile Kf = 0 | — |
+| `konvoy_parametreleri.m` | Araç, sınır ve kazanç parametreleri (tek kaynak; kazançları `kazanclar.m`'den okur). ACC/CACC yönetim dosyaları, `cacc_dogrulama` ve `Gecikme/` betikleri buradan okur | — |
+| `gamma_homojen.m`, `sup_gamma_homojen.m` | Analitik string stability: Gamma(jw) ve tepe değeri (rapor Denk. 7, 9) | — |
+| `lider_ivme_olustur.m` | Lider ivme profilini `[t a]` tablosuna çevirir | — |
 | `konvoy_model_olustur.m` | `ACC_konvoy.slx` ve `CACC_konvoy.slx` modellerini sıfırdan kurar | Simulink |
 | `ACC/` | `ACC_yonetim.m` (parametre + simülasyon + metrik), `ACC_konvoy.slx` (lider gecikmeli), `acc_model_olustur.m`, `ACC_gorsellestirme.m` | Simulink |
 | `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx` (lider aktüatör gecikmesi `lider_lag`, en yeni mesaj kuralı `en_yeni_mesaj`), `cacc_model_olustur.m`, `cacc_dogrulama.m` (İP2/İP4 kabul testleri ve kurulum betiklerinin denetimi), `CACC_gorsellestirme.m` | Simulink (R2026b) |
 | `CACC_Coklu/` | Simulink gerektirmeyen çok öncül modeli ve olay senaryoları; `coklu_olay_sim.m` toplu koşuların modelidir (Simulink ile 1e-15 m içinde aynı). Çok öncül betikleri kendi kazançlarını kullanır (ek çalışma) | Yalnızca MATLAB |
-| `Gecikme/` | `kazanc_taramasi.m` (İP3, 378 set), `gecikme_deneyi.m` (Aşama A sabit `tauc` = 0–200 ms, Aşama B S5 10 tohum ve sınıra yakın noktalar, Aşama C feedforward süzgeci), `harita_simulasyon.m` (İP6, 208 noktalı simülasyon haritası ve analitik sınırla karşılaştırma), `d0_marj_incelemesi.m`, `gecikme_sekilleri.m` (sekiz rapor şekli). Ortak fonksiyonlar `konvoy_*.m`, `gamma_homojen.m`, `h_sinirlari.m`. Tablolar `Gecikme/sonuclar/` altına CSV/MAT | Yalnızca MATLAB |
+| `Gecikme/` | `kazanc_taramasi.m` (İP3, 378 set), `gecikme_deneyi.m` (Aşama A sabit `tauc` = 0–200 ms, Aşama B S5 10 tohum ve sınıra yakın noktalar, Aşama C feedforward süzgeci), `harita_simulasyon.m` (İP6, 208 noktalı simülasyon haritası ve analitik sınırla karşılaştırma), `d0_marj_incelemesi.m`, `gecikme_sekilleri.m` (sekiz rapor şekli). Ortak fonksiyonlar `konvoy_*.m`, `h_sinirlari.m`. Tablolar `Gecikme/sonuclar/` altına CSV/MAT | Yalnızca MATLAB |
 
 Çalıştırma: ilgili klasöre geç, yönetim dosyasını çalıştır (F5).
 

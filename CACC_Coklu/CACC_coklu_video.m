@@ -10,6 +10,8 @@
 if ~exist('kare_klasor', 'var'), kare_klasor = ''; end     % dolu ise örnek kareler JPG kaydedilir
 if ~exist('senaryo', 'var'), senaryo = 'normal'; end       % olay senaryosu
 
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % lider_ivme_olustur.m
+
 %% 1. Parametreler
 b.tau = 0.5;  b.Kp = 0.4;  b.ff_u = 1;  b.d0 = 2;  b.L = 5;
 b.u_min = -4;  b.u_max = 3;  b.v0 = 15;  b.N = 3;
@@ -42,12 +44,7 @@ kamera = [ 0   -62   1.8  13.0  -0.20   0
           30     0  -15   72.0  -1.35   pi/2 ];
 
 %% 2. Simülasyon
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); u1 = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 u1; t2 u1; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_video 0];
+lider_ivme = lider_ivme_olustur(lider_profil, T_video);
 
 n_yapi = numel(ad);
 t_v = (0:1/fps:T_video)';

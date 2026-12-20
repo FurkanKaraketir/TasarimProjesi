@@ -149,34 +149,15 @@ for d = B_durum
                 konvoy_metrikleri(o, p, s), NaN);
             r.durum = d.ad;
             satirlar{end+1} = r; %#ok<SAGROW>
-            % Gecikme bloğu kontrolleri (rapor 2.4): sigma(t) azalmaz, etkin gecikme sınırı aşmaz
-            sigma = o.tout - o.tauc_etkin_log;
-            gecerli = o.tout > tc_ust;
-            kontrol = [kontrol; table({d.ad}, ad, tohum, all(diff(sigma(gecerli)) >= -1e-9), ...
-                1e3*max(o.tauc_etkin_log), 1e3*mean(o.tauc_log(gecerli)), 1e3*mean(o.tauc_etkin_log(gecerli)), ...
-                'VariableNames', {'durum', 'senaryo', 'tohum', 'sigma_azalmaz', 'etkin_max_ms', ...
-                                  'cekilen_ort_ms', 'etkin_ort_ms'})]; %#ok<AGROW>
+            kontrol = [kontrol; kontrol_satiri(d.ad, ad, tohum, o, tc_ust)]; %#ok<AGROW>
         end
         m_ort = konvoy_metrikleri(konvoy_kostur(p, d.h, s, struct('tauc', tc_ort), dt), p, s);
         m_ust = konvoy_metrikleri(konvoy_kostur(p, d.h, s, struct('tauc', tc_ust), dt), p, s);
         b = struct2table([satirlar{cellfun(@(x) strcmp(x.durum, d.ad) && strcmp(x.senaryo, ad{1}), satirlar)}]);
+        g_ort = sup_gamma_homojen(p, d.h, tc_ort);  g_ust = sup_gamma_homojen(p, d.h, tc_ust);
         for k = 1:numel(olcutler)
-            x = b.(olcutler{k});
-            ort = mean(x);  yari = t_975*std(x)/sqrt(numel(x));
-            c_ort = m_ort.(olcutler{k});  c_ust = m_ust.(olcutler{k});
-            fark = (ort - c_ort)/abs(c_ort);
-            anlamli = (c_ort < ort - yari || c_ort > ort + yari) && abs(fark) > esik_B;
-            % Rapor 2.4: S5 ortalama ile üst sınır arasındaysa ortalama iyimser, üst sınır güvenli
-            if ort >= min(c_ort, c_ust) && ort <= max(c_ort, c_ust), konum = 'arada';
-            elseif abs(ort - c_ort) < abs(ort - c_ust), konum = 'ortalama tarafinda disarida';
-            else, konum = 'ust sinir tarafinda disarida';
-            end
-            ozetB = [ozetB; table({d.ad}, d.h, 1e3*d.aralik(1), 1e3*d.aralik(2), sup_gamma_homojen(p, d.h, tc_ort), ...
-                sup_gamma_homojen(p, d.h, tc_ust), ad, olcutler(k), ort, ort - yari, ort + yari, c_ort, c_ust, ...
-                100*fark, 100*(ort - c_ust)/abs(c_ust), anlamli, {konum}, ...
-                'VariableNames', {'durum', 'h_s', 'tauc_alt_ms', 'tauc_ust_ms', 'supGamma_ort', 'supGamma_ust', ...
-                                  'senaryo', 'olcut', 'ortalama', 'GA95_alt', 'GA95_ust', 'sabit_ort', ...
-                                  'sabit_ust', 'fark_ort_yuzde', 'fark_ust_yuzde', 'anlamli', 'konum'})]; %#ok<AGROW>
+            ozetB = [ozetB; ozet_satiri(d, ad, olcutler{k}, b.(olcutler{k}), ...
+                m_ort.(olcutler{k}), m_ust.(olcutler{k}), g_ort, g_ust, t_975, esik_B)]; %#ok<AGROW>
         end
         fprintf('.');
     end
@@ -262,6 +243,38 @@ save(fullfile(hedef, 'gecikme_sonuclari.mat'), 'kazanc', 'p', 'p_acc', 'h_cacc',
 fprintf('Sonuçlar kaydedildi: %s\n', hedef);
 
 %% Yerel fonksiyonlar
+function z = ozet_satiri(d, senaryo, olcut, x, c_ort, c_ust, g_ort, g_ust, t_975, esik_B)
+% Aşama B özet satırı: bir ölçütün tohumlar üzerindeki ortalaması ve %95 GA, sabit ortalama
+% (c_ort) ve sabit üst sınır (c_ust) gecikmeyle karşılaştırma. g_ort, g_ust: sup|Gamma|.
+ort = mean(x);  yari = t_975*std(x)/sqrt(numel(x));
+fark = (ort - c_ort)/abs(c_ort);
+anlamli = (c_ort < ort - yari || c_ort > ort + yari) && abs(fark) > esik_B;
+z = table({d.ad}, d.h, 1e3*d.aralik(1), 1e3*d.aralik(2), g_ort, g_ust, senaryo, {olcut}, ...
+    ort, ort - yari, ort + yari, c_ort, c_ust, 100*fark, 100*(ort - c_ust)/abs(c_ust), anlamli, ...
+    {konum_bul(ort, c_ort, c_ust)}, ...
+    'VariableNames', {'durum', 'h_s', 'tauc_alt_ms', 'tauc_ust_ms', 'supGamma_ort', 'supGamma_ust', ...
+                      'senaryo', 'olcut', 'ortalama', 'GA95_alt', 'GA95_ust', 'sabit_ort', ...
+                      'sabit_ust', 'fark_ort_yuzde', 'fark_ust_yuzde', 'anlamli', 'konum'});
+end
+
+function konum = konum_bul(ort, c_ort, c_ust)
+% Rapor 2.4: S5 ortalama ile üst sınır arasındaysa ortalama iyimser, üst sınır güvenli
+if ort >= min(c_ort, c_ust) && ort <= max(c_ort, c_ust), konum = 'arada';
+elseif abs(ort - c_ort) < abs(ort - c_ust), konum = 'ortalama tarafinda disarida';
+else, konum = 'ust sinir tarafinda disarida';
+end
+end
+
+function k = kontrol_satiri(durum, senaryo, tohum, o, tc_ust)
+% Gecikme bloğu kontrolleri (rapor 2.4): sigma(t) azalmaz, etkin gecikme sınırı aşmaz
+sigma = o.tout - o.tauc_etkin_log;
+gecerli = o.tout > tc_ust;
+k = table({durum}, senaryo, tohum, all(diff(sigma(gecerli)) >= -1e-9), ...
+    1e3*max(o.tauc_etkin_log), 1e3*mean(o.tauc_log(gecerli)), 1e3*mean(o.tauc_etkin_log(gecerli)), ...
+    'VariableNames', {'durum', 'senaryo', 'tohum', 'sigma_azalmaz', 'etkin_max_ms', ...
+                      'cekilen_ort_ms', 'etkin_ort_ms'});
+end
+
 function r = satir(s, yapi, h, tc, tur, tohum, m, g)
 r.senaryo = s.ad;  r.yapi = yapi;  r.h_s = h;  r.tauc_ms = 1e3*tc;
 r.gecikme = tur;   r.tohum = tohum;  r.supGamma = g;

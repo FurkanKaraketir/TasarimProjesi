@@ -7,21 +7,18 @@
 % Denklemler: teknik/1D_Arac_Dinamigi_Denklemler.html
 
 clear; clc;
-addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % kazanclar.m, konvoy_model_olustur.m
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % konvoy_parametreleri.m, konvoy_model_olustur.m, ...
 
 %% 1. Araç ve kontrol parametreleri
-kz    = kazanclar();   % İP3 taramasıyla seçilen kazançlar (tek kaynak: ../kazanclar.m)
-tau   = 0.5;     % Aktüatör zaman sabiti (s)
-Kp    = kz.Kp;   % Oransal kazanç (1/s^2)
-Kd    = kz.Kd;   % Türevsel kazanç (1/s)
-h     = 0.6;     % Zaman aralığı / time-headway (s)
-Kf    = kz.Kf;   % Feedforward kazancı (-); 0 = ACC
-ff_u  = 1;       % V2V mesajı: 1 = öncülün istenen ivmesi u, 0 = ölçülen ivmesi a
-d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
-L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
-u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
-u_max = 3;       % En büyük hızlanma (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
-lider_lag = 1;   % 1 = lider de tau*a0' + a0 = u0 (homojen konvoy, rapor 2.2), 0 = a0 = u0
+% Araç, sınır ve kazanç değerleri tek kaynaktan gelir: ../konvoy_parametreleri.m
+% (kazançlar ../kazanclar.m). Yalnız bu koşu için değiştirmek istersen p'yi burada değiştir,
+% örneğin p.ff_u = 0 (V2V mesajı ölçülen ivme a olur).
+p = konvoy_parametreleri();
+h = 0.6;         % Zaman aralığı / time-headway (s)
+
+% Simulink modeli aşağıdaki adları çalışma alanından okur
+tau = p.tau;  Kp = p.Kp;  Kd = p.kv;  Kf = p.ka;  ff_u = p.ff_u;  lider_lag = p.lider_lag;
+d0 = p.d0;  L = p.L;  u_min = p.u_min;  u_max = p.u_max;
 
 %% 2. V2V haberleşme gecikmesi
 tauc_mod   = 'sabit';   % 'sabit' veya 'degisken'
@@ -54,13 +51,8 @@ N     = 3;                                   % takipçi sayısı
 d_ss  = d0 + h*v0;                           % başlangıçtaki istenen mesafe (m)
 p0    = -(1:N) * (d_ss + L);                 % sıfır hatayla başlangıç konumları (m)
 
-% Lider profili -> From Workspace matrisi [t a]
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); a = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 a; t2 a; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_stop 0];
+% Lider profili -> From Workspace matrisi [t a] (../lider_ivme_olustur.m)
+lider_ivme = lider_ivme_olustur(lider_profil, T_stop);
 
 % Gecikme profili -> From Workspace matrisi [t tauc] (basamaklı, enterpolasyonsuz)
 switch tauc_mod
@@ -80,8 +72,9 @@ tauc_max = max(tauc_profil(:, 2)) + dt;     % gecikme bloğunun tampon sınırı
 if Kd + Kp*h <= tau*Kp
     warning('Tek araç kararsız: Kd + Kp*h = %.2f <= tau*Kp = %.2f', Kd + Kp*h, tau*Kp);
 end
-sup_cacc = sup_gamma(tau, Kp, Kd, h, Kf, ff_u, tauc_ort);
-sup_acc  = sup_gamma(tau, Kp, Kd, h, 0, ff_u, 0);
+p_acc = p;  p_acc.ka = 0;                  % ACC = aynı kazançlar, Kf = 0
+sup_cacc = sup_gamma_homojen(p, h, tauc_ort);
+sup_acc  = sup_gamma_homojen(p_acc, h, 0);
 
 %% 6. Simülasyon: önce ACC (Kf = 0), sonra CACC
 klasor = fileparts(mfilename('fullpath'));
@@ -152,12 +145,8 @@ ylim([0, 1e3*tauc_max*1.2 + 1]);
 
 %% 9. Gecikme - headway haritası (analitik, sabit gecikme)
 if harita_ciz
-    harita = zeros(numel(harita_h), numel(harita_tauc));
-    for i = 1:numel(harita_h)
-        for j = 1:numel(harita_tauc)
-            harita(i, j) = sup_gamma(tau, Kp, Kd, harita_h(i), Kf, ff_u, harita_tauc(j));
-        end
-    end
+    [TC, HH] = meshgrid(harita_tauc, harita_h);   % satır = h, sütun = tauc
+    harita = sup_gamma_homojen(p, HH, TC);
     figure('Name', 'Gecikme-headway haritası', 'Color', 'w');
     imagesc(1e3*harita_tauc, harita_h, harita); axis xy; colorbar;
     clim([1 max(1.3, max(harita(:)))]);
@@ -169,16 +158,6 @@ if harita_ciz
 end
 
 %% Yerel fonksiyonlar
-function g = sup_gamma(tau, Kp, Kd, h, Kf, ff_u, tauc)
-% Homojen konvoyda Gamma(s) = V_i/V_{i-1} tepe değeri.
-% V2V terimi: a mesajı -> Kf*s^2,  u mesajı -> Kf*(tau*s + 1)*s^2  (u = (tau*s+1)*a)
-w = logspace(-3, 2, 5000);
-s = 1j*w;
-ff = Kf * ((1 - ff_u) + ff_u*(tau*s + 1)) .* s.^2 .* exp(-tauc*s);
-G = (ff + Kd*s + Kp) ./ (tau*s.^3 + s.^2 + (Kd + Kp*h)*s + Kp);
-g = max(abs(G));
-end
-
 function m = metrikler(out, u_min, u_max)
 a = out.a_log;  e = out.e_log;  d = out.d_log;
 a_max    = max(abs(a));

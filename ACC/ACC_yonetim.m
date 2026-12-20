@@ -5,19 +5,17 @@
 % Denklemler: teknik/1D_Arac_Dinamigi_Denklemler.html
 
 clear; clc;
-addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % kazanclar.m, konvoy_model_olustur.m
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % konvoy_parametreleri.m, konvoy_model_olustur.m, ...
 
 %% 1. Araç ve kontrol parametreleri
-kz    = kazanclar();   % ACC, CACC ile aynı Kp ve Kd'yi kullanır (rapor 2.3)
-tau   = 0.5;     % Aktüatör zaman sabiti (s)
-Kp    = kz.Kp;   % Oransal kazanç (1/s^2)
-Kd    = kz.Kd;   % Türevsel kazanç (1/s)
-h     = 1.2;     % Zaman aralığı / time-headway (s); ACC string stability sınırının üstünde olmalı
-lider_lag = 1;   % 1 = lider de tau*a0' + a0 = u0 (homojen konvoy), 0 = a0 = u0
-d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
-L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
-u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
-u_max = 3;       % En büyük hızlanma (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
+% Araç, sınır ve kazanç değerleri tek kaynaktan gelir: ../konvoy_parametreleri.m.
+% ACC, CACC ile aynı Kp ve Kd'yi kullanır, Kf = 0 (rapor 2.3).
+p = konvoy_parametreleri();  p.ka = 0;
+h = 1.2;         % Zaman aralığı / time-headway (s); ACC string stability sınırının üstünde olmalı
+
+% Simulink modeli aşağıdaki adları çalışma alanından okur
+tau = p.tau;  Kp = p.Kp;  Kd = p.kv;  lider_lag = p.lider_lag;
+d0 = p.d0;  L = p.L;  u_min = p.u_min;  u_max = p.u_max;
 
 %% 2. Senaryo
 v0     = 15;     % Başlangıç hızı, bütün araçlar (m/s)
@@ -34,24 +32,17 @@ N     = 3;                                   % takipçi sayısı
 d_ss  = d0 + h*v0;                           % başlangıçtaki istenen mesafe (m)
 p0    = -(1:N) * (d_ss + L);                 % sıfır hatayla başlangıç konumları (m)
 
-% Profil -> From Workspace matrisi [t a]; aynı zamanda iki nokta = basamak
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); a = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 a; t2 a; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_stop 0];
+% Profil -> From Workspace matrisi [t a] (../lider_ivme_olustur.m)
+lider_ivme = lider_ivme_olustur(lider_profil, T_stop);
 
 %% 4. Ön kontroller (analitik)
 % Tek araç kararlılığı (Routh): Kd + Kp*h > tau*Kp
 if Kd + Kp*h <= tau*Kp
     warning('Tek araç kararsız: Kd + Kp*h = %.2f <= tau*Kp = %.2f', Kd + Kp*h, tau*Kp);
 end
-% String stability: Gamma(s) = (Kd*s + Kp) / (tau*s^3 + s^2 + (Kd + Kp*h)*s + Kp)
+% String stability: Kf = 0 için Gamma(s) = (Kd*s + Kp) / (tau*s^3 + s^2 + (Kd + Kp*h)*s + Kp)
 w = logspace(-3, 2, 5000);
-s = 1j*w;
-Gamma = (Kd*s + Kp) ./ (tau*s.^3 + s.^2 + (Kd + Kp*h)*s + Kp);
-[sup_Gamma, k_tepe] = max(abs(Gamma));
+[sup_Gamma, k_tepe] = max(abs(gamma_homojen(p, h, 0, w)));
 string_stable = sup_Gamma <= 1 + 1e-6;
 
 %% 5. Simülasyon

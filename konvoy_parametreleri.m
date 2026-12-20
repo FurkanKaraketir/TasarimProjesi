@@ -1,6 +1,9 @@
 function p = konvoy_parametreleri()
-%KONVOY_PARAMETRELERI  MATLAB kopyası (coklu_olay_sim) için ortak parametre yapısı.
-% Araç ve sınırlar ara rapor Tablo 3 ile aynı; kazançlar ../kazanclar.m dosyasından gelir.
+%KONVOY_PARAMETRELERI  Araç, sınır ve kazanç parametreleri (tek kaynak).
+% Araç ve sınırlar ara rapor Tablo 3 ile aynı; kazançlar kazanclar.m dosyasından gelir.
+% Kullananlar: ACC/CACC yönetim dosyaları ve cacc_dogrulama (Simulink), Gecikme/ betikleri
+% (coklu_olay_sim). Alan adları coklu_olay_sim ile uyumludur: kv = Kd, ka = Kf.
+% Çok öncül betikleri (CACC_Coklu/CACC_coklu_*) ek çalışma olduğu için kendi değerlerini kullanır.
 k = kazanclar();
 p.tau   = 0.5;     % Aktüatör zaman sabiti (s)
 p.Kp    = k.Kp;    % Oransal kazanç (1/s^2)

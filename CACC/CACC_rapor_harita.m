@@ -8,16 +8,14 @@
 % Kullanım: sekilleri_uret içinden (rapor_gecikme_headway.png).
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
-kz = kazanclar();
-tau = 0.5;  Kp = kz.Kp;  Kd = kz.Kd;       % CACC_yonetim.m ile aynı
-Kf_sec = kz.Kf;  Kf_karsi = 0.5;           % seçilen ve karşılaştırma feedforward kazancı
+p = konvoy_parametreleri();                % CACC_yonetim.m ile aynı
+Kf_sec = p.ka;  Kf_karsi = 0.5;            % seçilen ve karşılaştırma feedforward kazancı
 h_op = 0.6;  tauc_op = 0.100;              % seçilen çalışma noktası
 h_iz    = 0.10:0.01:2.00;                  % (s)
 tauc_iz = 0:0.005:0.300;                   % (s)
-w = logspace(-3, 2, 3000);  s = 1j*w;
+w = logspace(-3, 2, 3000);
 
-sup_g = @(h, Kf, tauc) max(abs((Kf*(tau*s + 1).*s.^2.*exp(-tauc*s) + Kd*s + Kp) ./ ...
-                               (tau*s.^3 + s.^2 + (Kd + Kp*h)*s + Kp)));
+sup_g = @(h, Kf, tauc) max(abs(gamma_homojen(setfield(p, 'ka', Kf), h, tauc, w))); %#ok<SFLD>
 harita = @(Kf) arrayfun(@(i) sup_g(h_iz(1 + mod(i-1, numel(h_iz))), Kf, ...
                 tauc_iz(1 + floor((i-1)/numel(h_iz)))), 1:numel(h_iz)*numel(tauc_iz));
 G08 = reshape(harita(Kf_sec), numel(h_iz), numel(tauc_iz));

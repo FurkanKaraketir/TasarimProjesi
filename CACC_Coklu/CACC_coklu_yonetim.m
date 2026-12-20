@@ -6,6 +6,7 @@
 % Toolbox gerekmez; model coklu_sim.m, analiz coklu_frekans.m içindedir.
 
 clear; clc;
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % lider_ivme_olustur.m
 
 %% 1. Araç ve kontrol parametreleri
 p.tau   = 0.5;     % Aktüatör zaman sabiti (s)
@@ -35,12 +36,7 @@ lider_profil = [ 5   8   1     % 5-8 s: hızlanma
 p1 = p;  p1.kv = p.kv(1);  p1.ka = sum(p.ka);
 
 %% 4. Türetilen değerler
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); a = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 a; t2 a; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_stop 0];
+lider_ivme = lider_ivme_olustur(lider_profil, T_stop);
 
 %% 5. Frekans analizi
 r  = coklu_frekans(p, h, tauc);

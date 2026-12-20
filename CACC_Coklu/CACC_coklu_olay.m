@@ -9,6 +9,8 @@
 
 if ~exist('senaryo', 'var'), senaryo = 'arac_cikisi'; end
 
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % lider_ivme_olustur.m
+
 %% 1. Parametreler
 t_olay  = 18;      % Olayın zamanı (s)
 n_tohum = 10;      % Rastgele senaryolarda tekrar sayısı
@@ -27,12 +29,7 @@ ad   = {'ACC', 'Tek öncül', 'Çok öncül'};
 yapi = {[0.8], [0]; [0.8], [0.8]; [0.8 0 0], [0.5 0.2 0.1]};   % {kv, ka}
 
 %% 2. Türetilen değerler
-lider_ivme = [0 0];
-for k = 1:size(lider_profil, 1)
-    t1 = lider_profil(k, 1); t2 = lider_profil(k, 2); u1 = lider_profil(k, 3);
-    lider_ivme = [lider_ivme; t1 0; t1 u1; t2 u1; t2 0]; %#ok<AGROW>
-end
-lider_ivme = [lider_ivme; T_stop 0];
+lider_ivme = lider_ivme_olustur(lider_profil, T_stop);
 
 ol0 = coklu_olay_hazirla(senaryo, t_olay);
 rastgele = isfield(ol0, 'tauc_rastgele') || isfield(ol0, 'kayip') || isfield(ol0, 'gurultu');
