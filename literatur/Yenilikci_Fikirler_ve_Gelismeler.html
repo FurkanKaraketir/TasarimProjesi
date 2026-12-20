@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACC Projesi: Yenilikçi Fikirler ve Önemli Gelişmeler · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="../plan/Is_Paketleri.html">İş paketleri</a>
+<a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
+<a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="Yenilikci_Fikirler_ve_Gelismeler.html" aria-current="page">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>CACC Projesi: Yenilikçi Fikirler ve Önemli Gelişmeler</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 23 Ekim 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> literatur</li></ul>
+</header>
+
+<h2 id="daha-once-yapilan-onemli-gelismeler">📚 DAHA ÖNCE YAPILAN ÖNEMLİ GELİŞMELER<a class="capa" href="#daha-once-yapilan-onemli-gelismeler" aria-label="Bağlantı">#</a></h2>
+<h3 id="temel-kilometre-taslari-tarihsel">🏆 Temel Kilometre Taşları (Tarihsel)<a class="capa" href="#temel-kilometre-taslari-tarihsel" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>1. <strong>ACC'den CACC'ye Evrim (2000'ler - 2010'lar)</strong></h4>
+<ul>
+<li><strong>ACC (Adaptive Cruise Control):</strong> <ul>
+<li>Radar/lidar ile mesafe ve bağıl hız ölçümü</li>
+<li>Tek araç odaklı, sürücü konforu amaçlı</li>
+<li>Tipik zaman aralığı: yaklaşık 1.0-2.0 saniye (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li>Sınırlama: Yalnızca algılanan bilgi, haberleşme yok</li>
+<li>Aktüatör gecikmesi τ olan araçta string stability için kabaca <code>h ≥ 2τ</code> gerekir (Rajamani, 2012)</li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li><strong>CACC (Cooperative ACC):</strong><ul>
+<li>V2V/V2X haberleşme entegrasyonu</li>
+<li>Konvoy koordinasyonu</li>
+<li>Daha kısa zaman aralıkları; deneysel çalışmalarda 1 s'nin altına inildiği raporlanır (Ploeg et al., 2011; değer <mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li>Avantaj: Öncül aracın niyetini (istenen ivme) erken öğrenme, daha hızlı tepki</li>
+</ul>
+</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>2. <strong>String Stability Kavramı</strong></h4>
+<ul>
+<li><strong>Sorun:</strong> Lider aracın bir manevrasının (frenleme, hızlanma) konvoy boyunca büyüyerek yayılması</li>
+<li><strong>Keşif:</strong> Basit PD kontrolcüler bazı durumlarda string-unstable olabiliyor</li>
+<li><strong>Önem:</strong> Gerçek dünya güvenliği için kritik - son araç çok sert frenleme yapmak zorunda kalabilir</li>
+<li><strong>Metrik:</strong> Frekans alanında <code>sup_ω |Vᵢ(jω)/Vᵢ₋₁(jω)| ≤ 1</code> kriteri; CACC'de frekans alanı tasarımı Naus et al. (2010), genel Lp tanımı Ploeg et al. (2014)</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>3. <strong>İletişim Gecikmesinin Etkisi</strong></h4>
+<ul>
+<li><strong>Bulgu:</strong> Haberleşme gecikmesi platoon güvenliğini ve kararlılığını olumsuz etkiler; Khattak et al. (2023) <a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a> bunu saha verisiyle gösterir. Gerçek V2V gecikme aralığının sayısal değeri <a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a>'ten alınmalıdır (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li><strong>Etki:</strong> Gecikme arttıkça CACC'nin avantajı azalır; yeterince büyük gecikmede ACC'ye yaklaşır veya string stability kaybolur</li>
+<li><strong>Kritik eşik:</strong> Sabit bir eşik yoktur; tolere edilebilir gecikme h, τ ve kazançlara bağlıdır. Köroğlu (2024) <a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a> bu ilişkiyi minimum h üzerinden kurar. Projedeki gecikme-headway haritası bu eşiği sayısal olarak çıkaracak</li>
+<li><strong>Çözüm arayışları:</strong> Gecikmeye dayanıklı kontrol <a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>, <a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a>, predictor/gözlemci tabanlı yöntemler <a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a></li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>4. <strong>Time-Headway İlişkisi (2020-2024)</strong></h4>
+<ul>
+<li><strong>Köroğlu (2024) gibi çalışmalar:</strong> Gecikme arttıkça minimum güvenli headway de artmalı</li>
+<li><strong>Ödünleşim (Trade-off):</strong><ul>
+<li>Küçük h → Yüksek kapasite, yakıt tasarrufu ama düşük gecikme toleransı</li>
+<li>Büyük h → Güvenli ama ACC'ye yaklaşan performans</li>
+</ul>
+</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>5. <strong>Gerçek Araçta CACC Uygulaması: Cantas et al. (2019) - SAE Technical Paper <a class="atif" href="#k11" title="Cantas et al. (2019) - SAE Tech. Paper 2019-01-0496">[11]</a></strong></h4>
+<p><strong>Başlık:</strong> "Cooperative Adaptive Cruise Control Design and Implementation" <strong>Yazarlar:</strong> M. R. Cantas, S. Y. Gelbal, L. Guvenc, B. Aksun Guvenc <strong>Venue:</strong> SAE WCX World Congress Experience, Detroit, Nisan 2019 (SAE Tech. Paper 2019-01-0496) <strong>Katkı:</strong> CACC'nin simülasyondan gerçek test aracına taşınması</p>
+<ul>
+<li>2017 Ford Fusion otonom test aracında uygulama; simülasyon ve deney düzeneği birlikte</li>
+<li>Araçlar arası mesafe, ileri beslemeli (feedforward) PD kontrolcüyle düzenlenir; feedforward sinyali öncül aracın DSRC ile gelen ivmesidir</li>
+<li>Virajlı yolda öncül aracın algılanamadığı durumlar için bir yöntem önerilir</li>
+<li>Klasik ACC'ye göre daha iyi araç takibi raporlanır; sayısal değerler makaleden kontrol edilecek (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li><strong>Not:</strong> 2019 tarihli; 2021-2025 aralığındaki <a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>-<a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a> listesine değil, uygulama dayanağı olarak buraya konur</li>
+<li><strong>Projede kullanım:</strong> Ara raporun 1. bölümünde üretilebilirlik savı (CACC mevcut ACC donanımı ve bir V2V modemiyle çalışabilir) ve kontrolcü yapısının (PD + öncül ivmesi feedforward) gerçek araçta denenmiş olduğunu göstermek için</li>
+</ul>
+
+</article>
+<h3 id="son-5-yildaki-onemli-gelismeler-2021-2025">🔬 Son 5 Yıldaki Önemli Gelişmeler (2021-2025)<a class="capa" href="#son-5-yildaki-onemli-gelismeler-2021-2025" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4><strong>Zhang et al. (2021) - IEEE T-ITS <a href="https://doi.org/10.1109/TITS.2020.2987746" target="_blank" rel="noopener"><a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Cooperative Adaptive Cruise Control With Robustness Against Communication Delay: An Approach in the Space Domain" <strong>Katkı:</strong> İletişim gecikmesine dayanıklı CACC</p>
+<ul>
+<li>Üçüncü mertebe araç modeli (aktüatör dinamiği dahil)</li>
+<li>Zaman yerine uzay (konum) domeninde formülasyon</li>
+<li>Yerel ve string stability analizi</li>
+<li><strong>Yenilik:</strong> Sadece noktasal kütle değil, gerçekçi araç dinamiği</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>Razzaghpour et al. (2023) - IEEE OJITS <a href="https://doi.org/10.1109/OJITS.2023.3259283" target="_blank" rel="noopener"><a class="atif" href="#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Predictive Model-Based and Control-Aware Communication Strategies for Cooperative Adaptive Cruise Control" <strong>Katkı:</strong> Model tabanlı ve kontrol farkındalıklı V2X haberleşme</p>
+<ul>
+<li>Sürekli değil, gerektiğinde mesaj gönderme</li>
+<li>Haberleşme yükünü azaltma; azalma oranı makaleden alınacak (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li>Kapalı çevrim performansı koruma</li>
+<li><strong>Yenilik:</strong> Bant genişliği tasarrufu + güvenlik dengesi</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>Khattak et al. (2023) - IEEE Access <a href="https://doi.org/10.1109/ACCESS.2023.3324056" target="_blank" rel="noopener"><a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Impact of Communications Delay on Safety and Stability of Connected and Automated Vehicle Platoons: Empirical Evidence From Experimental Data" <strong>Katkı:</strong> Gerçek saha verisi (5 araçlı test)</p>
+<ul>
+<li>Ampirik olarak gecikmenin olumsuz etkisini doğrulama</li>
+<li>Güvenlik, volatilite ve kararlılık metrikleri</li>
+<li><strong>Yenilik:</strong> Simülasyon değil, gerçek dünya verileriyle doğrulama</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>Bouadi et al. (2024) - IEEE T-ITS <a href="https://doi.org/10.1109/TITS.2024.3371426" target="_blank" rel="noopener"><a class="atif" href="#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "String Stability Analysis of Cooperative Adaptive Cruise Control Vehicles Considering Multi-Anticipation and Communication Delay" <strong>Katkı:</strong> Multi-anticipation CACC</p>
+<ul>
+<li>Sadece bir önceki değil, birden fazla öncül aracın bilgisini kullanma</li>
+<li>Lyapunov tabanlı gecikme ele alımı</li>
+<li>Hangi topolojilerin karşılaştırıldığı makaleden kontrol edilecek (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li><strong>Yenilik:</strong> Daha zengin bilgi akışı → daha güçlü kararlılık</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>Köroğlu (2024) - IEEE L-CSS <a href="https://doi.org/10.1109/LCSYS.2024.3392716" target="_blank" rel="noopener"><a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "String-Stable Cooperative Adaptive Cruise Control With Minimized Time Headway in the Face of Delayed Communication" <strong>Katkı:</strong> Gecikme-headway ilişkisi</p>
+<ul>
+<li>Bilinmeyen fakat sınırlı gecikme altında minimum h seçimi</li>
+<li>String-stable CACC için teorik sınırlar</li>
+<li><strong>Yenilik:</strong> Pratik tasarım kuralları - "Bu gecikmeyle en az şu headway kullan"</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>Ruan et al. (2025) - Transportation Research C <a href="https://doi.org/10.1016/j.trc.2024.104913" target="_blank" rel="noopener"><a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Stability analysis and controller design of the Cooperative Adaptive Cruise Control platoon considering a rate-free time-varying communication delay and uncertainties" <strong>Katkı:</strong> Zamanla değişen gecikme</p>
+<ul>
+<li>Rate-free (değişim hızına sınır konmayan) gecikme altında kararlılık</li>
+<li>H∞ kontrol yaklaşımı ile robust tasarım</li>
+<li>Ölçüm belirsizlikleri de dahil</li>
+<li><strong>Yenilik:</strong> Sabit gecikme varsayımından kurtulma, gerçekçi ağ koşulları</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>de Haan et al. (2025) - IEEE TCST <a href="https://doi.org/10.1109/TCST.2024.3478475" target="_blank" rel="noopener"><a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Cooperative Adaptive Cruise Control for Heterogeneous Platoons With Delays: Controller Design and Experiments" <strong>Katkı:</strong> Heterojen konvoylar</p>
+<ul>
+<li>Farklı araç dinamikleri (τᵢ farklı)</li>
+<li>Aktüatör + haberleşme gecikmesi birlikte</li>
+<li>İki araçlı deneysel doğrulama</li>
+<li><strong>Yenilik:</strong> Dinamiği farklı araçlardan oluşan konvoy için denetleyici tasarımı</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4><strong>de Haan et al. (2023) - IEEE ITSC <a href="https://doi.org/10.1109/ITSC57777.2023.10421997" target="_blank" rel="noopener"><a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a></a></strong></h4>
+<p><strong>Başlık:</strong> "Observer Based Cooperative Adaptive Cruise Control for Heterogeneous Vehicle Platoons with Actuator Delay" <strong>Katkı:</strong> Gözlemci tabanlı CACC</p>
+<ul>
+<li>Heterojen konvoyda aktüatör gecikmesi</li>
+<li>Gözlemci ile durum tahmini; gözlemci tipi ve ölçüm gürültüsünün nasıl ele alındığı makaleden kontrol edilecek (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+<li><strong>Yenilik:</strong> Gözlemci + aktüatör gecikmesi + heterojenlik birlikte</li>
+</ul>
+
+</article>
+<h2 id="yenilikci-fikirler-projeye-eklenebilir">💡 YENİLİKÇİ FİKİRLER (Projeye Eklenebilir)<a class="capa" href="#yenilikci-fikirler-projeye-eklenebilir" aria-label="Bağlantı">#</a></h2>
+<h3 id="bu-dosyada-yenilik-ne-demek">Bu dosyada "yenilik" ne demek?<a class="capa" href="#bu-dosyada-yenilik-ne-demek" aria-label="Bağlantı">#</a></h3>
+<p>Aşağıdaki fikirlerin çoğu literatürde bir biçimde var. Bu dönem projesinde yenilik "kimse yapmadı" değil, şu üç türden biridir:</p>
+<div class="tablo"><table>
+<thead><tr><th>Tür</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><strong>Yeni kombinasyon</strong></td><td>Ayrı çalışılmış etkileri (örn. aktüatör gecikmesi + zamanla değişen haberleşme gecikmesi + çok araç) tek modelde birlikte incelemek</td></tr>
+<tr><td><strong>Gevşetilmiş varsayım</strong></td><td>Kaynakta sabit/basit alınan bir şeyi (sabit gecikme, iki araç, aynı araç tipi) daha gerçekçi yapmak</td></tr>
+<tr><td><strong>Yeni çıktı</strong></td><td>Analitik sonucu sayısal tasarım aracına çevirmek (harita, tablo, metrik)</td></tr>
+</tbody>
+</table></div>
+<p>Her fikirde kaynakta zaten yapılan ve bizim farkımız ayrı yazılmıştır. Kaynakla desteklenmeyen iddialar <mark class="dogrulanacak">doğrulanacak</mark> diye işaretlidir.</p>
+<h3 id="yuksek-oncelikli-hizli-uygulanabilir-bu-donem">🔥 Yüksek Öncelikli - Hızlı Uygulanabilir <span class="etiket bu-donem">bu dönem</span><a class="capa" href="#yuksek-oncelikli-hizli-uygulanabilir-bu-donem" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>1. <strong>Gecikme-Headway Haritası (Delay-Headway Map)</strong></h4>
+<p><strong>Ne:</strong> h ve τc parametrelerini 2D ızgara şeklinde tarayıp her kombinasyon için string stability durumu. Aşağıdaki tablo yalnızca <strong>biçim örneğidir</strong>, sonuç değildir; gerçek değerler simülasyondan gelecek.</p>
+<pre class="denklem"><code>    τc (ms)
+      0   50  100  150  200
+h=0.5 [✓] [✓] [✗] [✗] [✗]
+h=0.8 [✓] [✓] [✓] [✗] [✗]
+h=1.0 [✓] [✓] [✓] [✓] [✗]
+h=1.5 [✓] [✓] [✓] [✓] [✓]</code></pre>
+<p><strong>Kaynakta yapılan:</strong> Köroğlu (2024) <a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a> sabit ama bilinmeyen gecikme için analitik bir minimum h alt sınırı verir; çok araçlı sayısal haritası yoktur. <strong>Bizim fark (yeni çıktı):</strong> Üçüncü mertebe araç modeli ve çok araçlı zincirde sayısal tarama ile tek grafikte tasarım kılavuzu; analitik sınırla karşılaştırma. <strong>Literatür bağlantısı:</strong> Köroğlu (2024) <a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a> <strong>Proje çıktısı:</strong> Güvenli çalışma bölgesi haritası. İlk analitik sürüm üretildi: <a href="../teknik/1D_Arac_Dinamigi_Denklemler.html"><code>teknik/1D_Arac_Dinamigi_Denklemler.html</code></a> (String Stability bölümü).</p>
+</article>
+<article class="kart">
+<h4>2. <strong>Sabit vs. Zamanla Değişen Gecikme Karşılaştırması</strong></h4>
+<p><strong>Ne:</strong> Aynı ortalama gecikmeye sahip iki senaryo:</p>
+<ul>
+<li>Sabit τc = 100ms</li>
+<li>Değişken τc(t) ~ Uniform(50, 150) ms, ortalama 100ms</li>
+</ul>
+
+<p><strong>Soru:</strong> Performans farkı var mı? Hangi metrikler en çok etkileniyor? <strong>Kaynakta yapılan:</strong> Ruan et al. (2025) <a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a> zamanla değişen, rate-free gecikme ve belirsizlikler için kararlılık koşulları ve H∞ tabanlı kontrolcü önerir. Sabit gecikmeyle doğrudan performans karşılaştırması yapıp yapmadığı <mark class="dogrulanacak">doğrulanacak</mark>. <strong>Bizim fark (yeni kombinasyon):</strong> Aynı ortalamalı sabit ve değişken gecikmeyi, aktüatör dinamiğiyle birlikte h taramasının içinde karşılaştırmak; Simulink/RoadRunner ortamında doğrulamak. <strong>Beklenti (hipotez):</strong> Değişken gecikme, aynı ortalamaya rağmen daha kötü performans gösterebilir; kendi modelimizde <mark class="dogrulanacak">doğrulanacak</mark>. <strong>Uygulama notu:</strong> Simulink Variable Time Delay bloğunda gecikme her adımda rastgele çekilirse paket sırası bozulabilir (sonraki örnek öncekinden eski olabilir). Gecikmenin parça-parça sabit tutulması veya yavaş değişen bir süreçle üretilmesi daha gerçekçidir.</p>
+</article>
+<article class="kart">
+<h4>3. <strong>Farklı Topolojiler - Predecessor vs. Bidirectional</strong></h4>
+<p><strong>Ne:</strong></p>
+<ul>
+<li><strong>Predecessor-following:</strong> Her araç yalnızca bir öncekini dinler</li>
+<li><strong>Bidirectional:</strong> Araç hem önündekini hem arkasındakini dinler (iki yönlü V2V)</li>
+<li><strong>Leader-following:</strong> Herkes lideri dinler (broadcast)</li>
+</ul>
+
+<p><strong>Kaynakta yapılan:</strong> Bouadi et al. (2024) <a class="atif" href="#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a> çoklu öngörülü (multi-anticipative) yapıda gecikmeyle string stability koşullarını inceler. <strong>Bizim fark (yeni kombinasyon):</strong> Aynı araç modeli ve aynı gecikme senaryolarıyla 4 araçlı zincirde topolojileri yan yana karşılaştırmak. <strong>Literatür:</strong> Bouadi et al. (2024) <a class="atif" href="#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a> multi-anticipation'dan ilham; bilgi topolojisinin kararlılık ve ölçeklenebilirliğe etkisi için Zheng et al. (2016), IEEE T-ITS 17(1), <a href="https://doi.org/10.1109/TITS.2015.2402153" target="_blank" rel="noopener">10.1109/TITS.2015.2402153</a> <strong>Beklenen sonuç (hipotez, <mark class="dogrulanacak">doğrulanacak</mark>):</strong> Leader-following veya multi-anticipation bilgisi bozucu yayılımını azaltır. Bidirectional yapının etkisi belirsizdir: Zheng et al. (2016) çift yönlü topolojilerde ölçeklenebilirlik sınırlarını inceler, sonuç doğrudan "daha iyi" olmayabilir.</p>
+</article>
+<article class="kart">
+<h4>4. <strong>Güvenlik Metriklerinin Görselleştirilmesi</strong></h4>
+<p><strong>Ne:</strong></p>
+<ul>
+<li>TTC (Time To Collision) hesaplama</li>
+<li>Minimum mesafe ihlali sayısı</li>
+<li>"Near-crash" olayları tanımlama (örn: mesafe &lt; 5m)</li>
+<li>Renk kodlu animasyon (yeşil=güvenli, sarı=kritik, kırmızı=tehlikeli)</li>
+</ul>
+
+<p><strong>Yenilik:</strong> RoadRunner görselleştirmesi + nicel metrikler <strong>Önem:</strong> Hocanın ve jüri üyelerinin dikkatini çeker <strong>Khattak et al. (2023) <a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a> stil ampirik doğrulama</strong></p>
+</article>
+<h3 id="orta-oncelikli-zaman-varsa-eklenebilir-zaman">🚀 Orta Öncelikli - Zaman Varsa Eklenebilir <span class="etiket zaman-kalirsa">zaman kalırsa</span><a class="capa" href="#orta-oncelikli-zaman-varsa-eklenebilir-zaman" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>5. <strong>Heterojen Konvoy Senaryosu</strong></h4>
+<p><strong>Ne:</strong> Araçlara farklı τ değerleri atama</p>
+<ul>
+<li>Araç 1 (spor): τ = 0.3s (hızlı tepki)</li>
+<li>Araç 2 (sedan): τ = 0.5s (orta)</li>
+<li>Araç 3 (kamyon): τ = 0.8s (yavaş tepki; ACC modunda h ≥ 1.6 s gerektirir)</li>
+</ul>
+
+<p><strong>Soru:</strong> Heterojenlik string stability'yi nasıl etkiliyor? Yavaş araç (kamyon) başta, ortada veya sonda olunca sonuç değişiyor mu? <strong>Kaynakta yapılan:</strong> de Haan et al. (2025) <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a> heterojen konvoy için denetleyici tasarlar, aktüatör ve haberleşme gecikmesini birlikte analiz eder ve iki araçla deney yapar. Heterojenlik tek başına yeni değildir. <strong>Bizim fark (yeni kombinasyon):</strong> 4 araçlı zincirde, zamanla değişen haberleşme gecikmesi (<a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a>) ve h taraması ile birlikte; araç sırası etkisinin sayısal karşılaştırması. Sıralama etkisinin başka çalışmada sistematik incelenip incelenmediği <mark class="dogrulanacak">doğrulanacak</mark>. <strong>Konumlandırma:</strong> Bağımsız bir yenilik değil, <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a>'yi çok araçlı ve değişken gecikmeli senaryoya taşıyan uzantı. <strong>Literatür:</strong> de Haan et al. (2025) <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a>, Köroğlu (2024) <a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a>, Ruan et al. (2025) <a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a> <strong>Zorluk:</strong> Kazanç ayarı daha karmaşık hale gelir</p>
+</article>
+<article class="kart">
+<h4>6. <strong>Adaptif Headway Ayarı</strong></h4>
+<p><strong>Ne:</strong> Sabit h yerine, gecikme ölçümüne göre h'yi dinamik ayarla</p>
+<pre class="denklem"><code>if τc_measured &gt; 100ms:
+    h = h + 0.1s  // Güvenlik için arttır
+else:
+    h = max(h - 0.05s, h_min)  // Kapasite için azalt</code></pre>
+<p><strong>Yenilik:</strong> Gerçek zamanlı optimizasyon <strong>Zorluk:</strong> Stabilite kanıtı gerekir <strong>Potansiyel:</strong> Bitirme projesine güzel bir uzantı</p>
+</article>
+<article class="kart">
+<h4>7. <strong>Event-Triggered İletişim Simülasyonu</strong></h4>
+<p><strong>Ne:</strong> Sürekli V2V yerine, yalnızca ivme değişimi &gt; eşik olduğunda mesaj gönder <strong>Avantaj:</strong> Bant genişliği tasarrufu <strong>Metrik:</strong> Haberleşme sayısı vs. performans kaybı <strong>Literatür:</strong> Razzaghpour et al. (2023) <a class="atif" href="#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a> <strong>Uygulanış:</strong></p>
+<ul>
+<li>Baseline: Her 50ms'de mesaj (20 Hz)</li>
+<li>Event-triggered: Sadece |Δa| &gt; 0.5 m/s² olduğunda</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>8. <strong>Paket Kaybı Modelleme</strong></h4>
+<p><strong>Ne:</strong> %5-10 rastlantısal paket kaybı ekle <strong>Soru:</strong> CACC, paket kaybına ne kadar dayanıklı? <strong>Çözüm yaklaşımları:</strong></p>
+<ul>
+<li>Son bilinen değeri kullan (hold)</li>
+<li>Tahmin edici kullan (predictor)</li>
+<li>ACC moduna geçici geçiş</li>
+</ul>
+
+</article>
+<h3 id="ileri-seviye-bitirme-projesine-birakilabilir-bitirme">🔮 İleri Seviye - Bitirme Projesine Bırakılabilir <span class="etiket bitirme">bitirme</span><a class="capa" href="#ileri-seviye-bitirme-projesine-birakilabilir-bitirme" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>9. <strong>Model Predictive Control (MPC) Tabanlı CACC</strong></h4>
+<p><strong>Ne:</strong> PD yerine MPC kontrolcü <strong>Avantaj:</strong></p>
+<ul>
+<li>Constraint handling (max hız, max ivme sınırları)</li>
+<li>Multi-step optimization</li>
+<li>Gecikmeyi modele dahil etme imkanı</li>
+</ul>
+
+<p><strong>Zorluk:</strong> Hesaplama yükü, real-time uygulanabilirlik <strong>Literatür:</strong> MPC tabanlı CACC için ayrı tarama yapılacak (<mark class="dogrulanacak">doğrulanacak</mark>); MathWorks'ün MPC ile ACC örneği başlangıç noktası olabilir</p>
+</article>
+<article class="kart">
+<h4>10. <strong>H∞ Robust Kontrolcü</strong></h4>
+<p><strong>Ne:</strong> Belirsizliklere (gecikme, model hatası) karşı robust tasarım <strong>Avantaj:</strong> Garantili performans sınırları <strong>Literatür:</strong> Ruan et al. (2025) <a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a> <strong>Zorluk:</strong> Teorik ağırlıklı, kazanç sentezi karmaşık</p>
+</article>
+<article class="kart">
+<h4>11. <strong>Machine Learning Destekli Kazanç Ayarı</strong></h4>
+<p><strong>Ne:</strong></p>
+<ul>
+<li>Reinforcement Learning ile optimal Kp, Kd bulma</li>
+<li>Neural network ile gecikmeyi tahmin etme</li>
+<li>Veri güdümlü CACC</li>
+</ul>
+
+<p><strong>Trend:</strong> Veri güdümlü / öğrenme tabanlı CACC çalışmalarının arttığı izlenimi var (<mark class="dogrulanacak">doğrulanacak</mark>) <strong>Dikkat:</strong> "YZ ile geliştirme" maddesinde hafif bir deneme yapılabilir <strong>Tam uygulama:</strong> Bitirme projesi seviyesi</p>
+</article>
+<article class="kart">
+<h4>12. <strong>Gerçek Dünya Doğrulama</strong></h4>
+<p><strong>Ne:</strong></p>
+<ul>
+<li>Otonom araç modelleri/RC arabalar ile test</li>
+<li>Raspberry Pi + V2V modülleri</li>
+<li>Kampüste küçük ölçekli deney</li>
+</ul>
+
+<p><strong>Önem:</strong> Khattak et al. (2023) <a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a> gibi ampirik doğrulama <strong>Zorluk:</strong> Donanım maliyeti, zaman, güvenlik <strong>Beklenti:</strong> Gelecek dönem pratik uygulama için uygun</p>
+</article>
+<h2 id="projenin-farki-durust-konumlandirma">🎯 PROJENİN FARKI (Dürüst Konumlandırma)<a class="capa" href="#projenin-farki-durust-konumlandirma" aria-label="Bağlantı">#</a></h2>
+<p>Aşağıdaki öğelerin hiçbiri tek başına "ilk kez yapılıyor" iddiası taşımaz. Projenin değeri, bunların <strong>tek çalışmada birleşmesi</strong> ve <strong>tasarım aracına dönüşmesidir</strong>.</p>
+<div class="tablo"><table>
+<thead><tr><th>Öğe</th><th>Kaynakta zaten var</th><th>Projenin farkı</th><th>Tür</th></tr></thead>
+<tbody>
+<tr><td>Gecikme-headway taraması</td><td>Analitik h alt sınırı <a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a></td><td>Üçüncü mertebe modelle çok araçlı sayısal 2D harita, analitik sınırla karşılaştırma</td><td>Yeni çıktı</td></tr>
+<tr><td>Zamanla değişen gecikme</td><td>Rate-free gecikme, H∞ <a class="atif" href="#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a></td><td>Aynı ortalamalı sabit/değişken karşılaştırması, h taramasının içinde</td><td>Yeni kombinasyon</td></tr>
+<tr><td>Üçüncü mertebe araç modeli</td><td>Aktüatör dinamiği <a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>, <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a></td><td>Yeni değil; modelleme tabanı olarak kullanılır</td><td>Dayanak</td></tr>
+<tr><td>Heterojenlik</td><td>Heterojen konvoy, iki araçlı deney <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a></td><td>4 araç, araç sırası, değişken gecikme birlikte</td><td>Yeni kombinasyon</td></tr>
+<tr><td>RoadRunner görselleştirme</td><td>—</td><td>Sayısal sonuçları görsel demoya çevirmek (literatürdeki durum <mark class="dogrulanacak">doğrulanacak</mark>)</td><td>Sunum katkısı</td></tr>
+<tr><td>Çoklu senaryo (S1-S5)</td><td>Çoğu çalışma birkaç senaryo kullanır (<mark class="dogrulanacak">doğrulanacak</mark>)</td><td>Aynı metriklerle tutarlı senaryo seti</td><td>Kapsam</td></tr>
+</tbody>
+</table></div>
+<p><strong>Jüriye söylenecek cümle:</strong> "Mevcut çalışmaları <a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>-<a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a> temel aldık. Aktüatör dinamiği, zamanla değişen haberleşme gecikmesi ve h taramasını tek simülasyon çerçevesinde birleştirip tasarım haritasına çevirdik."</p>
+<h2 id="onerilen-yenilik-paketleri">📊 ÖNERİLEN YENİLİK PAKETLERİ<a class="capa" href="#onerilen-yenilik-paketleri" aria-label="Bağlantı">#</a></h2>
+<p>Hoca buluşmasında sunulabilecek <strong>üç alternatif genişletme paketi:</strong></p>
+<h3 id="paket-a-guvenlik-odakli-onerilen">🥇 Paket A: "Güvenlik Odaklı" (Önerilen)<a class="capa" href="#paket-a-guvenlik-odakli-onerilen" aria-label="Bağlantı">#</a></h3>
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="gecikme-headway-haritasi-temel" checked><span>Gecikme-headway haritası (temel)</span></li>
+<li><input type="checkbox" data-id="zamanla-degisen-gecikme-temel" checked><span>Zamanla değişen gecikme (temel)</span></li>
+<li><input type="checkbox" data-id="ekle-ttc-ve-near-crash-metrikleri"><span><strong>Ekle:</strong> TTC ve near-crash metrikleri</span></li>
+<li><input type="checkbox" data-id="ekle-farkli-topolojiler-predecessor-vs-bidirecti"><span><strong>Ekle:</strong> Farklı topolojiler (predecessor vs bidirectional)</span></li>
+<li><strong>Vurgu:</strong> Gerçek dünya güvenliği, ampirik Khattak <a class="atif" href="#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a> tarzı</li>
+</ul>
+
+<h3 id="paket-b-bant-genisligi-optimizasyonu">🥈 Paket B: "Bant Genişliği Optimizasyonu"<a class="capa" href="#paket-b-bant-genisligi-optimizasyonu" aria-label="Bağlantı">#</a></h3>
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="temel-acc-cacc-karsilastirmasi" checked><span>Temel ACC-CACC karşılaştırması</span></li>
+<li><input type="checkbox" data-id="ekle-event-triggered-iletisim-2"><span><strong>Ekle:</strong> Event-triggered iletişim <a class="atif" href="#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></span></li>
+<li><input type="checkbox" data-id="ekle-paket-kaybi-senaryolari"><span><strong>Ekle:</strong> Paket kaybı senaryoları</span></li>
+<li><input type="checkbox" data-id="ekle-haberlesme-yuku-vs-performans-trade-off-ana"><span><strong>Ekle:</strong> Haberleşme yükü vs. performans trade-off analizi</span></li>
+<li><strong>Vurgu:</strong> Pratik uygulanabilirlik, ağ kaynaklarını verimli kullanım</li>
+</ul>
+
+<h3 id="paket-c-heterojenlik-ve-gercekcilik">🥉 Paket C: "Heterojenlik ve Gerçekçilik"<a class="capa" href="#paket-c-heterojenlik-ve-gercekcilik" aria-label="Bağlantı">#</a></h3>
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="ucuncu-mertebe-model-temel" checked><span>Üçüncü mertebe model (temel)</span></li>
+<li><input type="checkbox" data-id="ekle-heterojen-arac-parametreleri-ve-arac-sirasi"><span><strong>Ekle:</strong> Heterojen araç parametreleri ve araç sırası etkisi (<a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a>'nin çok araçlı uzantısı)</span></li>
+<li><input type="checkbox" data-id="ekle-olcum-gurultusu-ekleme-8-ile-baglanti"><span><strong>Ekle:</strong> Ölçüm gürültüsü ekleme (<a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a> ile bağlantı)</span></li>
+<li><input type="checkbox" data-id="ekle-adaptif-headway-ayari-deneyi"><span><strong>Ekle:</strong> Adaptif headway ayarı deneyi</span></li>
+<li><strong>Vurgu:</strong> Gerçek dünyada karışık araç tipleri; <a class="atif" href="#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a> ve <a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a> üzerine uzantı olarak sunulur</li>
+</ul>
+
+<h2 id="hocaya-sorulmasi-gereken-sorular">🔍 HOCAYA SORULMASI GEREKEN SORULAR<a class="capa" href="#hocaya-sorulmasi-gereken-sorular" aria-label="Bağlantı">#</a></h2>
+<p>Yenilikler bağlamında:</p>
+<ol>
+<li><strong>Kapsam sorusu:</strong> "Gecikme-headway haritası yanında başka hangi genişletme size daha ilginç gelir: topoloji karşılaştırması mı, event-triggered iletişim mi, yoksa heterojen konvoy mu?"</li>
+</ol>
+
+<ol>
+<li><strong>Önceliklendirme:</strong> "Bu dönem simülasyon/teorik çalışma bekleniyor. Sizce pratik uygulamaya geçmeden önce hangi senaryoların mutlaka simülasyonda test edilmesi gerekir?"</li>
+</ol>
+
+<ol>
+<li><strong>Literatür açığı:</strong> "Bulduğumuz çalışmalarda şu konu eksik gibi görünüyor: [X]. Bunu bizim projemize katmak mantıklı olur mu?"</li>
+</ol>
+
+<ol>
+<li><strong>Yayın potansiyeli:</strong> "Eğer sonuçlar başarılı olursa, bunları bir konferans bildirisi veya dergi makalesine dönüştürme imkanı var mıdır?"</li>
+</ol>
+
+<h2 id="basari-kriterleri-yenilikler-acisindan">📈 BAŞARI KRİTERLERİ (Yenilikler Açısından)<a class="capa" href="#basari-kriterleri-yenilikler-acisindan" aria-label="Bağlantı">#</a></h2>
+<p>Proje şu durumlarda <strong>yenilikçi</strong> sayılır:</p>
+<p>✅ Analitik sonuçları (<a class="atif" href="#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a> gibi) çok araçlı sayısal parametrik taramaya çeviriyorsa<br>
+✅ En az <strong>bir uzantı</strong> (time-varying, topoloji, heterojenlik, event-triggered vb.) ekleyip kaynakta yapılanla farkını açıkça yazıyorsa<br>
+✅ Sonuçlarınız <strong>tasarım kılavuzu</strong> niteliğinde pratik çıkarımlar sunuyorsa<br>
+✅ <strong>Görsel demo</strong> ile teorik bulguları somutlaştırıyorsa<br>
+✅ Mevcut çalışmaların <strong>varsayımlarını gevşetiyorsa</strong> (örn: sabit gecikme → değişken gecikme)</p>
+<h2 id="sonuc-ve-tavsiyeler">🎓 SONUÇ VE TAVSİYELER<a class="capa" href="#sonuc-ve-tavsiyeler" aria-label="Bağlantı">#</a></h2>
+<h3 id="hizli-kazanclar-bu-donem-tamamlanabilir">Hızlı Kazançlar (Bu Dönem Tamamlanabilir):<a class="capa" href="#hizli-kazanclar-bu-donem-tamamlanabilir" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li>✅ Gecikme-headway haritası (mutlaka yapılmalı; analitik sürüm hazır)</li>
+<li>✅ Zamanla değişen gecikme testi (zaten planda)</li>
+<li>⭐ TTC ve güvenlik metrikleri (kolay, etkili)</li>
+<li>⭐ Topoloji karşılaştırması (predecessor / leader / bidirectional; orta zorluk). Çok öncül modeli hazır: <a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html"><code>teknik/Coklu_Oncul_ve_Olay_Senaryolari.html</code></a></li>
+</ol>
+
+<h3 id="orta-vadeli-zaman-kalirsa">Orta Vadeli (Zaman Kalırsa):<a class="capa" href="#orta-vadeli-zaman-kalirsa" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li>Event-triggered iletişim simülasyonu</li>
+<li>Heterojen konvoy senaryosu</li>
+<li>Paket kaybı modelleme</li>
+</ol>
+
+<h3 id="uzun-vadeli-bitirme-projesi">Uzun Vadeli (Bitirme Projesi):<a class="capa" href="#uzun-vadeli-bitirme-projesi" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li>MPC veya H∞ kontrolcü</li>
+<li>Machine learning destekli optimizasyon</li>
+<li>Gerçek donanımla validasyon</li>
+</ol>
+
+<h2 id="kaynakca-doi-baglantilari">🔗 KAYNAKÇA (DOI BAĞLANTILARI)<a class="capa" href="#kaynakca-doi-baglantilari" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>No</th><th>Çalışma</th><th>Venue</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr id="k1"><td><strong>[1]</strong></td><td>Zhang, Bai, Wang, Hu (2021) - Space domain CACC</td><td>IEEE T-ITS, 22(9)</td><td><a href="https://doi.org/10.1109/TITS.2020.2987746" target="_blank" rel="noopener">10.1109/TITS.2020.2987746</a></td></tr>
+<tr id="k2"><td><strong>[2]</strong></td><td>Razzaghpour, Valiente, Zaman, Fallah (2023) - Model tabanlı ve control-aware iletişim</td><td>IEEE OJITS, 4</td><td><a href="https://doi.org/10.1109/OJITS.2023.3259283" target="_blank" rel="noopener">10.1109/OJITS.2023.3259283</a></td></tr>
+<tr id="k3"><td><strong>[3]</strong></td><td>Khattak, Rios-Torres, Fontaine (2023) - Gecikmenin etkisi, saha verisi</td><td>IEEE Access, 11</td><td><a href="https://doi.org/10.1109/ACCESS.2023.3324056" target="_blank" rel="noopener">10.1109/ACCESS.2023.3324056</a></td></tr>
+<tr id="k4"><td><strong>[4]</strong></td><td>Bouadi, Jiang, Jia, Zheng (2024) - Multi-anticipation ve iletişim gecikmesi</td><td>IEEE T-ITS, 25(9)</td><td><a href="https://doi.org/10.1109/TITS.2024.3371426" target="_blank" rel="noopener">10.1109/TITS.2024.3371426</a></td></tr>
+<tr id="k5"><td><strong>[5]</strong></td><td>Köroğlu (2024) - Minimum time headway, gecikmeli iletişim</td><td>IEEE L-CSS, 8</td><td><a href="https://doi.org/10.1109/LCSYS.2024.3392716" target="_blank" rel="noopener">10.1109/LCSYS.2024.3392716</a></td></tr>
+<tr id="k6"><td><strong>[6]</strong></td><td>Ruan et al. (2025) - Rate-free zamanla değişen gecikme</td><td>Transp. Research C, 170</td><td><a href="https://doi.org/10.1016/j.trc.2024.104913" target="_blank" rel="noopener">10.1016/j.trc.2024.104913</a></td></tr>
+<tr id="k7"><td><strong>[7]</strong></td><td>de Haan, van der Sande, Lefeber, Besselink (2025) - Heterojen konvoy, gecikmeler, deney</td><td>IEEE TCST, 33(4)</td><td><a href="https://doi.org/10.1109/TCST.2024.3478475" target="_blank" rel="noopener">10.1109/TCST.2024.3478475</a></td></tr>
+<tr id="k8"><td><strong>[8]</strong></td><td>de Haan, van der Sande, Lefeber (2023) - Gözlemci tabanlı CACC</td><td>IEEE ITSC 2023</td><td><a href="https://doi.org/10.1109/ITSC57777.2023.10421997" target="_blank" rel="noopener">10.1109/ITSC57777.2023.10421997</a></td></tr>
+<tr id="k9"><td><strong>[9]</strong></td><td>MathWorks - Truck Platooning with RoadRunner Scenario</td><td>Resmî örnek ve dokümantasyon</td><td>—</td></tr>
+<tr id="k10"><td><strong>[10]</strong></td><td>MathWorks - RoadRunner Scenario</td><td>Dokümantasyon</td><td>—</td></tr>
+<tr id="k11"><td><strong>[11]</strong></td><td>Cantas, Gelbal, Guvenc, Aksun Guvenc (2019) - CACC tasarımı ve gerçek araçta uygulama</td><td>SAE Tech. Paper 2019-01-0496</td><td><a href="https://doi.org/10.4271/2019-01-0496" target="_blank" rel="noopener">10.4271/2019-01-0496</a></td></tr>
+</tbody>
+</table></div>
+<p><a class="atif" href="#k9" title="MathWorks - Truck Platooning with RoadRunner Scenario">[9]</a> ve <a class="atif" href="#k10" title="MathWorks - RoadRunner Scenario dokümantasyonu">[10]</a> proje önerisindeki platform kaynaklarıdır. <a class="atif" href="#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>-<a class="atif" href="#k8" title="de Haan et al. (ITSC 2023)">[8]</a> künyeleri (başlık, yazar, cilt/sayı, yıl) 26 Ekim 2026'da Crossref üzerinden kontrol edildi. <a class="atif" href="#k11" title="Cantas et al. (2019) - SAE Tech. Paper 2019-01-0496">[11]</a> künyesi 26 Kasım 2026'da SAE Mobilus sayfasından kontrol edildi; ara rapordaki kaynakçayla aynı numaradadır. Makale içeriğine dair ayrıntılar (oranlar, topolojiler, deney değerleri) ayrıca makaleden doğrulanmalıdır.</p>
+<h3 id="ek-temel-kaynaklar-numarasiz">Ek temel kaynaklar (numarasız)<a class="capa" href="#ek-temel-kaynaklar-numarasiz" aria-label="Bağlantı">#</a></h3>
+<div class="tablo"><table>
+<thead><tr><th>Çalışma</th><th>Venue</th><th>Bağlantı</th></tr></thead>
+<tbody>
+<tr><td>Naus et al. (2010) - Frekans alanında string-stable CACC, deney</td><td>IEEE T-VT, 59(9)</td><td><a href="https://doi.org/10.1109/TVT.2010.2076320" target="_blank" rel="noopener">10.1109/TVT.2010.2076320</a></td></tr>
+<tr><td>Ploeg et al. (2011) - CACC tasarımı ve deneysel değerlendirme</td><td>IEEE ITSC 2011</td><td><a href="https://doi.org/10.1109/ITSC.2011.6082981" target="_blank" rel="noopener">10.1109/ITSC.2011.6082981</a></td></tr>
+<tr><td>Ploeg, van de Wouw, Nijmeijer (2014) - Lp string stability</td><td>IEEE TCST, 22(2)</td><td><a href="https://doi.org/10.1109/TCST.2013.2258346" target="_blank" rel="noopener">10.1109/TCST.2013.2258346</a></td></tr>
+<tr><td>Zheng et al. (2016) - Bilgi topolojisi, kararlılık ve ölçeklenebilirlik</td><td>IEEE T-ITS, 17(1)</td><td><a href="https://doi.org/10.1109/TITS.2015.2402153" target="_blank" rel="noopener">10.1109/TITS.2015.2402153</a></td></tr>
+<tr><td>Rajamani (2012) - Vehicle Dynamics and Control, 2. baskı</td><td>Springer (kitap)</td><td>—</td></tr>
+</tbody>
+</table></div>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

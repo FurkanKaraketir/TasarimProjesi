@@ -1,0 +1,261 @@
+YILDIZ TEKNİK ÜNİVERSİTESİ
+KONTROL VE OTOMASYON MÜHENDİSLİĞİ BÖLÜMÜ
+KOM4321 TASARIM PROJESİ
+Haberleşen Araç Konvoyları İçin Kooperatif Adaptif Hız Kontrolü (CACC) Tasarımı ve
+V2V Haberleşme Gecikmelerinin Konvoy Kararlılığına Etkisinin İncelenmesi
+Ders: KOM4321 Tasarım Projesi
+Grup Üyeleri: Ceren Turğut / Furkan Karaketir / Sultan Ahmet Güzel
+
+1. Projenin Konusu ve Amacı
+Adaptif Hız Kontrolü (ACC), aracın öndeki taşıta olan mesafe ve bağıl hız bilgisini kullanarak güvenli takip mesafesini korur.
+Kooperatif Adaptif Hız Kontrolü (CACC) ise bu geri besleme yapısına V2V üzerinden iletilen öncül araç hız/ivme bilgisini
+ekleyerek daha küçük zaman aralıklarında daha hızlı ve koordineli tepki vermeyi amaçlar. Güncel çalışmalar, CACC
+performansının haberleşme gecikmesi, aktüatör gecikmesi, bilgi topolojisi ve seçilen zaman aralığı ile doğrudan ilişkili olduğunu
+göstermektedir [1-8].
+Bu projenin amacı, bir lider ve üç takipçi araçtan oluşan bir konvoy için ACC ve CACC kontrol yapılarının
+MATLAB/Simulink ortamında tasarlanması; yol, araç aktörleri ve senaryo akışının RoadRunner Scenario üzerinden
+oluşturulması; V2V haberleşme gecikmelerinin takip performansı ve string stability üzerindeki etkisinin nicel olarak
+incelenmesidir. Sabit gecikme taramasına ek olarak en az bir zamanla değişen gecikme senaryosu kullanılarak sistemin daha
+gerçekçi haberleşme koşullarındaki dayanımı da test edilecektir.
+Araştırma soruları:
+• ACC ile karşılaştırıldığında CACC, aynı zaman aralığı ve lider manevrası altında takip hatasını ve bozucu yayılımını ne
+ölçüde azaltmaktadır?
+• V2V gecikmesi arttıkça CACC sisteminin string stability sınırı, minimum güvenli zaman aralığı ve geçici rejim performansı
+nasıl değişmektedir?
+• Sabit gecikme ile zamanla değişen gecikme aynı ortalama gecikmeye sahip olduğunda konvoy performansında anlamlı bir
+fark oluşmakta mıdır?
+
+2. Literatür Dayanağı
+Kaynak seçim yaklaşımı: ana akademik dayanak 2021-2025 dönemindeki IEEE ve benzeri yüksek etkili dergilerden seçilmiştir.
+2024 SJR verilerinde IEEE Transactions on Intelligent Transportation Systems, IEEE Control Systems Letters, IEEE
+Transactions on Control Systems Technology, IEEE Open Journal of Intelligent Transportation Systems ve Transportation
+Research Part C ilgili alanlarda Q1 görünmektedir; konferanslar quartile ile sınıflandırılmadığı için IEEE ITSC çalışması ayrıca
+güncel konferans kaynağı olarak eklenmiştir. Quartile değeri kategori ve yıla göre değişebileceğinden nihai raporda kullanılan yıl
+ayrıca belirtilecektir.
+Çalışma
+
+Güncel katkı
+
+Bu projede kullanım
+
+Zhang et al. (2021)
+IEEE T-ITS [1]
+
+İletişim gecikmesine dayanıklı, uzay-domeninde optimal CACC
+yaklaşımı; üçüncü mertebe araç dinamiği ile yerel ve string stability
+analizi.
+
+Üçüncü mertebe araç modeline
+geçiş ve gecikme-dayanıklılık
+bakışı.
+
+Razzaghpour et al. (2023)
+IEEE OJITS [2]
+
+Model tabanlı ve event-triggered V2X haberleşme ile haberleşme
+yükünü azaltırken kapalı çevrim performansını korumayı inceler.
+
+Gelecekte packet/event-triggered
+iletişim uzantısı için dayanak;
+haberleşme kanalını salt sabit
+gecikme bloğundan öte düşünmek.
+
+Khattak et al. (2023)
+IEEE Access [3]
+
+Beş araçlı gerçek saha verisi ile haberleşme gecikmesinin platoon
+güvenliği, volatilite ve kararlılık üzerindeki olumsuz etkisini ampirik
+olarak gösterir.
+
+Gecikme taramasının fiziksel
+önemini ve güvenlik metriklerini
+gerekçelendirmek.
+
+Bouadi et al. (2024)
+IEEE T-ITS [4]
+
+Multi-anticipation CACC yapısında V2V gecikmesini Lyapunov tabanlı
+yöntemlerle ele alır ve string stability koşullarını inceler.
+
+Ana analizde predecessorfollowing yapı; ek senaryoda
+çoklu öngörü/topoloji fikri için
+güncel dayanak.
+
+Köroğlu (2024)
+IEEE L-CSS [5]
+
+Bilinmeyen fakat sınırlı haberleşme gecikmesi altında minimum timeheadway seçimi ile string-stable CACC ilişkisini ortaya koyar.
+
+Gecikme-zaman aralığı ilişkisini
+proje çıktısı olarak haritalamak.
+
+KOM4321 Tasarım Projesi | Sayfa 1
+
+Çalışma
+
+Güncel katkı
+
+Bu projede kullanım
+
+Ruan et al. (2025)
+Transp. Research C [6]
+
+Zamanla değişen, rate-free haberleşme gecikmesi ve ölçüm
+belirsizlikleri altında kararlılık koşulları ve H∞ kontrol yaklaşımı önerir.
+
+En az bir time-varying delay
+dayanıklılık testi eklemek; ileri
+kontrol yöntemi için referans.
+
+de Haan et al. (2025)
+IEEE TCST [7]
+
+Heterojen araç konvoylarında aktüatör ve haberleşme gecikmelerini
+birlikte ele alır ve iki araçlı deneyle doğrular.
+
+Aktüatör dinamiğini modele
+eklemek ve salt noktasal kütle
+modelinden uzaklaşmak.
+
+de Haan et al. (ITSC
+2023) [8]
+
+Heterojen konvoylar için aktüatör gecikmesini ve ölçüm gürültüsünü
+gözlemci tabanlı CACC ile ele alan güncel IEEE ITSC çalışması.
+
+Konferans literatürü ve olası
+gözlemci/filtreleme uzantısı.
+
+3. Simülasyon Platformu Seçimi: RoadRunner Scenario + MATLAB/Simulink
+Seçilen platform: RoadRunner Scenario, MATLAB/Simulink ile eş-simülasyon. RoadRunner Scenario; yol geometrisini, araç
+aktörlerini, rotaları ve senaryo mantığını oluşturmak için; Simulink ise araç boyuna dinamiği, ACC/CACC kontrolcüsü, V2V
+gecikme modeli ve performans analizleri için kullanılacaktır. MathWorks’ün güncel RoadRunner örnekleri doğrudan V2V
+haberleşmesi, araç dinamikleri ve platooning kontrolünü Simulink ile birlikte çalıştırmaktadır [9-10].
+Eş-simülasyon mimarisi:
+RoadRunner Scenario
+
+Simulink Araç + Kontrol
+
+V2V Kanal Modeli
+
+MATLAB Analiz
+
+Yol/şerit, lider ve takipçi
+aktörler, başlangıç konumları,
+lider hız profili, senaryo
+oynatımı.
+
+3. mertebe boyuna dinamik,
+ACC/CACC kontrolcüsü, sabit
+zaman aralığı politikası,
+throttle/brake veya ivme komutu.
+
+Transport Delay / Variable Time
+Delay ile τc; isteğe bağlı paket
+kaybı ve örnekleme etkisi.
+
+RMSE, maksimum hata, jerk,
+yerleşme süresi, min. mesafe
+ve string-stability oranları;
+otomatik grafik/tablolar.
+
+4. Yöntem ve Sistem Tasarımı
+4.1. Araç modeli
+Konvoy yapısı: 1 lider + 3 takipçi araç. Takipçi araçlar için saf noktasal kütle modeli yerine aktüatör dinamiğini de içeren
+üçüncü mertebe boyuna model kullanılacaktır:
+
+ṗᵢ = vᵢ,
+
+v̇ᵢ = aᵢ,
+
+τᵢ ȧᵢ + aᵢ = uᵢ
+
+Burada pᵢ konum, vᵢ hız, aᵢ ivme, uᵢ kontrol girdisi ve τᵢ aktüatör/araç cevap zaman sabitidir. Başlangıçta homojen araçlar
+kullanılacak, zaman kalırsa τᵢ değerleri farklılaştırılarak heterojen konvoy senaryosu eklenecektir [1,7,8].
+
+4.2. Takip politikası ve kontrol yapıları
+Sabit zaman aralığı (constant time headway) politikası: d_des,i = d₀ + h·vᵢ ve mesafe hatası eᵢ = dᵢ - d_des,i olarak
+tanımlanacaktır.
+ACC tabanı: yalnızca mesafe hatası ve bağıl hız kullanılarak uᵢ = Kp·eᵢ + Kd·(vᵢ₋₁-vᵢ) biçiminde bir geri besleme kontrolcüsü
+kurulacaktır.
+CACC: ACC geri beslemesine V2V üzerinden alınan öncül araç ivme bilgisinin feedforward katkısı eklenecektir. Bu sinyal
+haberleşme gecikmesine tabi olacaktır: aᵢ₋₁(t-τc). Böylece ACC-CACC farkı açık biçimde ayrıştırılacak, kazançlar aynı
+performans ölçütleri altında karşılaştırılacaktır.
+Güncel-literatür uyarlaması: tek bir PD/PID ayarıyla yetinmek yerine time headway h ve haberleşme gecikmesi τc birlikte
+taranarak hangi bölgelerde string-stable davranış elde edildiği çıkarılacaktır. Bu, 2024 tarihli gecikme-time-headway
+çalışmalarına doğrudan bağlanan daha güçlü bir proje çıktısıdır [4,5].
+
+4.3. Haberleşme gecikmesi modeli
+Aşama A - sabit gecikme taraması: τc = 0, 25, 50, 100, 150 ve 200 ms senaryoları. Aynı lider manevrası, aynı kontrolcü
+kazançları ve aynı başlangıç koşulları ile sonuçlar karşılaştırılacaktır.
+Aşama B - zamanla değişen gecikme: belirli bir üst sınır içinde parça-parça veya rastlantısal değişen τc(t) kullanılacaktır.
+Amaç, aynı ortalama gecikmeye sahip sabit ve değişken gecikmenin farklı etkilerini görmek ve güncel rate-free/time-varying
+delay literatürü ile bağlantı kurmaktır [6].
+İsteğe bağlı uzantı: zaman kalırsa düşük oranlı paket kaybı veya event-triggered iletişim senaryosu eklenerek haberleşme yüküperformans dengesi incelenebilir [2].
+
+KOM4321 Tasarım Projesi | Sayfa 2
+
+4.4. Test senaryoları
+• S1 - Sabit hız: lider sabit hızda ilerler; kararlı durum mesafe hatası ve küçük bozucular incelenir.
+• S2 - Ani yavaşlama / frenleme: lider belirli anda kontrollü şekilde yavaşlar; maksimum mesafe hatası, minimum mesafe ve
+jerk değerlendirilir.
+• S3 - Sinüzoidal hız bozucusu: lider hızı periyodik değiştirilir; hız bozucusunun konvoy boyunca büyüyüp büyümediği
+gözlenir.
+• S4 - Stop-and-go profili: birden fazla hızlanma/yavaşlama geçişi ile gerçekçi geçici rejim performansı test edilir.
+• S5 - Zamanla değişen V2V gecikmesi: S2 veya S4 profili, τc(t) altında tekrar çalıştırılır.
+
+4.5. Performans ölçütleri ve string stability
+• Takip mesafesi hatası: RMSE(eᵢ), maksimum |eᵢ| ve kararlı durum hatası.
+• Hız takibi: RMSE(vᵢ-vᵢ₋₁), maksimum hız sapması ve yerleşme süresi.
+• Konfor/dinamik yük: maksimum |aᵢ| ve jerk = daᵢ/dt.
+• Güvenlik: minimum araçlar arası mesafe ve belirlenen güvenlik eşiğinin ihlal edilip edilmediği.
+• String stability: zaman alanında tepe bozucu oranları ve uygun durumda frekans alanında supω |Vᵢ(jω)/Vᵢ₋₁(jω)| ≤ 1 kriteri.
+Amaç, bozucunun araç sırası boyunca büyümemesi.
+• Gecikme-headway haritası: seçilen h değerleri ve τc değerleri için kararlı/kararsız veya kabul edilebilir/kabul edilemez
+performans bölgelerinin gösterilmesi.
+
+4.6. Kodlama ve doğrulama yaklaşımı
+Kullanılan her denklem, kontrol kanunu, gecikme bloğu ve metrik literatüre/teorik modele göre doğrulanacak; kodlar küçük test
+vakalarıyla kontrol edilecektir. Böylece hızlı kod üretimi ile akademik izlenebilirlik birlikte korunacaktır.
+
+5. Çalışma Paketleri ve Görev Dağılımı
+Sorumlu
+
+Çalışma Paketi
+
+Ceren Turğut
+
+RoadRunner Scenario sahnesi ve aktörlerinin kurulması; üçüncü mertebe
+boyuna araç modeli; RoadRunner-Simulink eş-simülasyon arayüzü; senaryo
+başlangıç koşulları ve veri loglama.
+
+Furkan Karaketir
+
+ACC/CACC kontrol algoritmaları; kazanç ayarı; time-headway taraması;
+conventional CACC ve gecikme dayanımı karşılaştırmaları.
+
+Sultan Ahmet Güzel
+
+V2V sabit ve zamanla değişen gecikme modeli; string stability ölçütlerinin
+uygulanması; otomatik performans metrikleri, grafikler ve
+istatistiksel/karşılaştırmalı sonuçların hazırlanması.
+
+6. Beklenen Sonuçlar ve Proje Çıktıları
+• ACC ve CACC için aynı senaryolarda karşılaştırmalı takip performansı grafikleri ve tabloları.
+• Haberleşme gecikmesi arttıkça mesafe hatası, hız hatası, jerk, yerleşme süresi ve minimum mesafenin nasıl değiştiğini
+gösteren parametrik analiz.
+• Time-headway h ile haberleşme gecikmesi τc arasındaki güvenli/string-stable çalışma bölgesini gösteren harita veya sınır
+grafiği.
+• RoadRunner Scenario üzerinde görselleştirilebilen 1 lider + 3 takipçi konvoy demosu ve Simulink kontrol modeli.
+• Başarılı olması hâlinde paket kaybı, event-triggered iletişim, heterojen araç parametreleri, H∞/MPC/predictor tabanlı kontrol
+veya veri güdümlü CACC ile bitirme projesine genişletilebilecek bir altyapı.
+
+Kaynakça
+Simülasyon Platformu Kaynakları
+[9] MathWorks, “Truck Platooning with RoadRunner Scenario.” Resmî örnek ve dokümantasyon
+[10] MathWorks, “RoadRunner Scenario - Create and play back scenarios for automated driving simulation.” RoadRunner Scenario
+dokümantasyonu
+
+KOM4321 Tasarım Projesi | Sayfa 3
+
+

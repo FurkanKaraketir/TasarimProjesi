@@ -10,9 +10,14 @@
 <body>
 <header class="ust"><nav>
 <a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="../plan/Is_Paketleri.html">İş paketleri</a>
 <a href="1D_Arac_Dinamigi_Denklemler.html" aria-current="page">Denklemler</a>
+<a href="Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
 <a href="Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
 <a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
 </nav></header>
 <div class="sayfa">
 <main>
@@ -116,7 +121,7 @@ C = [1  0  0];          % Konum çıkışı
 D = 0;
 
 sys = ss(A, B, C, D);</code></pre>
-<p><strong>Kullanım:</strong> Güncel CACC literatürü (2020+), Zhang et al. (2021) <span>[1]</span></p>
+<p><strong>Kullanım:</strong> Güncel CACC literatürü (2020+), Zhang et al. (2021) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a></p>
 <p><strong>✅ Avantaj:</strong> Gerçekçi aktüatör dinamiği, daha iyi string stability analizi</p>
 <h2 id="aktuator-dinamigi-detayi">🔧 AKTÜATÖR DİNAMİĞİ DETAYI<a class="capa" href="#aktuator-dinamigi-detayi" aria-label="Bağlantı">#</a></h2>
 <h3 id="a-a-u-denkleminin-acilimi">τ·ȧ + a = u Denkleminin Açılımı<a class="capa" href="#a-a-u-denkleminin-acilimi" aria-label="Bağlantı">#</a></h3>
@@ -145,18 +150,18 @@ Kesim frekansı: ω_c = 1/τ</code></pre>
 </tbody>
 </table></div>
 <p>Tablodaki aralıklar yaklaşık değerlerdir (<mark class="dogrulanacak">doğrulanacak</mark>); raporda tablo değil aşağıdaki seçim ve kaynakları kullanılır.</p>
-<p><strong>Projede seçilen değer: τ = 0.5 s (bilinçli olarak tutucu).</strong> Bouadi et al. (2024) <span>[4]</span>, birinci mertebe gecikme modelini gerçek bir ACC aracının (elektrikli) test pisti verisine kalibre edip τ = 0.41 s bulur ve analizde τ = 0.4 s kullanır (Ek A). Aynı çalışma, içten yanmalı araçlarda pozitif ivme komutuna cevabın frenlemeye göre belirgin biçimde daha yavaş olduğunu belirtir. τ = 0.5 s bu kalibre edilmiş değerin biraz üstünde, içten yanmalı araçlar için tutucu bir seçimdir. Raporda kullanılan cümle:</p>
+<p><strong>Projede seçilen değer: τ = 0.5 s (bilinçli olarak tutucu).</strong> Bouadi et al. (2024) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a>, birinci mertebe gecikme modelini gerçek bir ACC aracının (elektrikli) test pisti verisine kalibre edip τ = 0.41 s bulur ve analizde τ = 0.4 s kullanır (Ek A). Aynı çalışma, içten yanmalı araçlarda pozitif ivme komutuna cevabın frenlemeye göre belirgin biçimde daha yavaş olduğunu belirtir. τ = 0.5 s bu kalibre edilmiş değerin biraz üstünde, içten yanmalı araçlar için tutucu bir seçimdir. Raporda kullanılan cümle:</p>
 <blockquote><p>"τ = 0.5 s is chosen slightly above the calibrated value of 0.41 s in [4], as a conservative choice for fuel vehicles, whose response to positive acceleration commands is slower [4]."</p></blockquote>
 <div class="tablo"><table>
 <thead><tr><th>Kaynak</th><th>τ</th><th>Ayrı aktüatör gecikmesi</th><th>Nasıl elde edilmiş</th></tr></thead>
 <tbody>
-<tr><td>Bouadi et al. (2024) <span>[4]</span></td><td class="sayi">0.4 s (kalibre 0.41 s)</td><td>yok</td><td>Elektrikli ACC aracının deney verisine kalibrasyon</td></tr>
-<tr><td>Razzaghpour et al. (2023) <span>[2]</span></td><td class="sayi">0.1 s (f = 10 s⁻¹)</td><td>yok</td><td>Yalnızca parametre tablosunda (Tablo 1); gerekçe yok</td></tr>
+<tr><td>Bouadi et al. (2024) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a></td><td class="sayi">0.4 s (kalibre 0.41 s)</td><td>yok</td><td>Elektrikli ACC aracının deney verisine kalibrasyon</td></tr>
+<tr><td>Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></td><td class="sayi">0.1 s (f = 10 s⁻¹)</td><td>yok</td><td>Yalnızca parametre tablosunda (Tablo 1); gerekçe yok</td></tr>
 <tr><td>Ploeg et al. (2011), listede yok</td><td class="sayi">0.1 s</td><td class="sayi">0.2 s</td><td>Test araçlarında en küçük kareler ile tanılama</td></tr>
 <tr><td>de Haan et al. (2024), arXiv 2404.15958, listede yok</td><td class="sayi">0.067 s</td><td class="sayi">0.15 s</td><td>Elektrikli test aracında ölçüm</td></tr>
 </tbody>
 </table></div>
-<p>Küçük τ kullanan çalışmalar aracı "küçük τ + ayrı saf gecikme" olarak modeller; bu projede ayrı gecikme yoktur, bu yüzden τ iki etkiyi birlikte temsil eder ve daha büyük seçilir. Zhang <span>[1]</span>, Köroğlu <span>[5]</span>, Ruan <span>[6]</span> ve de Haan <span>[7]</span>, <span>[8]</span>'deki τ değerleri tam metne erişilemediği için kontrol edilmedi (<mark class="dogrulanacak">doğrulanacak</mark>).</p>
+<p>Küçük τ kullanan çalışmalar aracı "küçük τ + ayrı saf gecikme" olarak modeller; bu projede ayrı gecikme yoktur, bu yüzden τ iki etkiyi birlikte temsil eder ve daha büyük seçilir. Zhang <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>, Köroğlu <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k5" title="Köroğlu (2024) - IEEE L-CSS">[5]</a>, Ruan <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k6" title="Ruan et al. (2025) - Transp. Research C">[6]</a> ve de Haan <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a>, <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k8" title="de Haan et al. (ITSC 2023)">[8]</a>'deki τ değerleri tam metne erişilemediği için kontrol edilmedi (<mark class="dogrulanacak">doğrulanacak</mark>).</p>
 <p><strong>Projede:</strong> Başlangıçta homojen (aynı τ), sonra heterojen (farklı τ) test edilecek.</p>
 <h2 id="tam-model-konvoy-icin">🚗 TAM MODEL - KONVOY İÇİN<a class="capa" href="#tam-model-konvoy-icin" aria-label="Bağlantı">#</a></h2>
 <h3 id="i-nci-arac-dinamigi-i-1-2-3-4">i'nci Araç Dinamiği (i = 1, 2, 3, 4)<a class="capa" href="#i-nci-arac-dinamigi-i-1-2-3-4" aria-label="Bağlantı">#</a></h3>
@@ -166,7 +171,7 @@ v̇ᵢ = aᵢ                    (Hız denklemi)
 <p><strong>Araçlar arası ilişki:</strong></p>
 <ul>
 <li><strong>dᵢ = pᵢ₋₁ - pᵢ - Lᵢ₋₁:</strong> Araçlar arası mesafe<ul>
-<li>Lᵢ₋₁: Öndeki aracın uzunluğu; projede <code>L = 5 m</code>, Razzaghpour et al. (2023) <span>[2]</span>, Denklem (12) ve Tablo 1 ile aynı. L yalnızca konumları kaydırır; mesafe hatası, RMSE ve en küçük mesafe L'den bağımsızdır (araç çıkışı ve araya girme olayları hariç).</li>
+<li>Lᵢ₋₁: Öndeki aracın uzunluğu; projede <code>L = 5 m</code>, Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>, Denklem (12) ve Tablo 1 ile aynı. L yalnızca konumları kaydırır; mesafe hatası, RMSE ve en küçük mesafe L'den bağımsızdır (araç çıkışı ve araya girme olayları hariç).</li>
 </ul>
 </li>
 </ul>
@@ -183,7 +188,7 @@ v̇ᵢ = aᵢ                    (Hız denklemi)
 <p><strong>Seçenek 1: İvme Komutu</strong></p>
 <pre class="denklem"><code>uᵢ = istenen ivme (m/s²)</code></pre>
 <ul>
-<li>Projede: −4 m/s² (en sert fren) ile +3 m/s² (en büyük hızlanma), Razzaghpour et al. (2023) <span>[2]</span>, Tablo 1 (<code>u_min</code>, <code>u_max</code>) ile aynı</li>
+<li>Projede: −4 m/s² (en sert fren) ile +3 m/s² (en büyük hızlanma), Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>, Tablo 1 (<code>u_min</code>, <code>u_max</code>) ile aynı</li>
 </ul>
 
 <p><strong>Seçenek 2: Throttle/Brake Yüzdesi</strong></p>
@@ -194,7 +199,7 @@ Pozitif → gaz</code></pre>
 <li>Motor/fren modeli ile ivmeye çevrilir</li>
 </ul>
 
-<p><strong>Projede:</strong> Doğrudan ivme komutu kullanılır; <code>CACC_konvoy.slx</code> içinde <code>u_min = −4</code>, <code>u_max = 3 m/s²</code> ile sınırlanır <span>[2]</span>. Varsayılan lider profilinde (en fazla −2 m/s² fren) bu sınıra ulaşılmaz; olay senaryolarında yalnızca <code>ani_fren</code> sınırda çalışır (T2'nin −4 m/s² freni).</p>
+<p><strong>Projede:</strong> Doğrudan ivme komutu kullanılır; <code>CACC_konvoy.slx</code> içinde <code>u_min = −4</code>, <code>u_max = 3 m/s²</code> ile sınırlanır <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>. Varsayılan lider profilinde (en fazla −2 m/s² fren) bu sınıra ulaşılmaz; olay senaryolarında yalnızca <code>ani_fren</code> sınırda çalışır (T2'nin −4 m/s² freni).</p>
 <h2 id="durum-uzayi-formu-konvoy-icin">📊 DURUM UZAYI FORMU (KONVOY İÇİN)<a class="capa" href="#durum-uzayi-formu-konvoy-icin" aria-label="Bağlantı">#</a></h2>
 <h3 id="tek-arac">Tek Araç<a class="capa" href="#tek-arac" aria-label="Bağlantı">#</a></h3>
 <p><strong>Durum vektörü:</strong></p>
@@ -317,7 +322,7 @@ xlabel(&#x27;Zaman (s)&#x27;);</code></pre>
 <p><strong>İstenen mesafe:</strong></p>
 <pre class="denklem"><code>d_des,i = d₀ + h·vᵢ</code></pre>
 <ul>
-<li><strong>d₀:</strong> Durma mesafesi (standstill distance); projede <code>d₀ = 2 m</code>, Razzaghpour et al. (2023) <span>[2]</span>, Denklem (13) ve Tablo 1 ile aynı. d₀ mesafe hatasını ve RMSE'yi değiştirmez; yalnızca bütün mesafeleri aynı miktarda kaydırır.</li>
+<li><strong>d₀:</strong> Durma mesafesi (standstill distance); projede <code>d₀ = 2 m</code>, Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>, Denklem (13) ve Tablo 1 ile aynı. d₀ mesafe hatasını ve RMSE'yi değiştirmez; yalnızca bütün mesafeleri aynı miktarda kaydırır.</li>
 <li><strong>h:</strong> Zaman aralığı (0.5-2.0 saniye)</li>
 <li><strong>vᵢ:</strong> Kendi hızı</li>
 </ul>
@@ -406,7 +411,7 @@ t &gt; 8 s:     Lider sabit v₀ = 16 m/s</code></pre>
 </ul>
 
 <h3 id="simulasyon-sonucu-kodun-varsayilan-parametreleri">Simülasyon Sonucu (kodun varsayılan parametreleri)<a class="capa" href="#simulasyon-sonucu-kodun-varsayilan-parametreleri" aria-label="Bağlantı">#</a></h3>
-<p>Aşağıdaki şekiller <a  href="../../sekilleri_uret.m"><code>teknik/kodlar/sekilleri_uret.m</code></a> ile üretildi. Parametreler yukarıdaki örnekten farklıdır: <code>τ = 0.5 s</code>, <code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code> (İP3 taramasıyla donduruldu, 3 Aralık 2026; tek kaynak <a  href="../../kazanclar.m"><code>kazanclar.m</code></a>), V2V mesajı istenen ivme <code>u</code>, lider de gecikmeli, lider profili 5–8 s +1 m/s² ve 12–14 s −2 m/s².</p>
+<p>Aşağıdaki şekiller <a href="kodlar/sekilleri_uret.m"><code>teknik/kodlar/sekilleri_uret.m</code></a> ile üretildi. Parametreler yukarıdaki örnekten farklıdır: <code>τ = 0.5 s</code>, <code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code> (İP3 taramasıyla donduruldu, 3 Aralık 2026; tek kaynak <a href="kodlar/kazanclar.m"><code>kazanclar.m</code></a>), V2V mesajı istenen ivme <code>u</code>, lider de gecikmeli, lider profili 5–8 s +1 m/s² ve 12–14 s −2 m/s².</p>
 <div class="tablo"><table>
 <thead><tr><th>Yapı</th><th>h</th><th>τc</th><th>sup∣Γ∣</th><th>Toplam RMSE(e)</th><th>En küçük mesafe</th></tr></thead>
 <tbody>
@@ -417,7 +422,7 @@ t &gt; 8 s:     Lider sabit v₀ = 16 m/s</code></pre>
 </table></div>
 <figure><a href="sekiller/acc_konvoy.png"><img src="sekiller/acc_konvoy.png" alt="ACC konvoy simülasyonu" loading="lazy"></a><figcaption>ACC konvoyu, h = 1.2 s: hız, ivme ve mesafe hataları.</figcaption></figure>
 <figure><a href="sekiller/cacc_konvoy.png"><img src="sekiller/cacc_konvoy.png" alt="CACC konvoy simülasyonu" loading="lazy"></a><figcaption>CACC ile ACC aynı h = 0.6 s altında. Mesafe hatası grafiğinde kesikli çizgi ACC, düz çizgi CACC.</figcaption></figure>
-<aside class="not"><p>30 Kasım 2026'dan beri Simulink modellerinde (ACC ve CACC) lider de <code>τ</code> gecikmelidir (<code>lider_lag = 1</code>, varsayılan); konvoy homojendir ve sup|Γ| = 1.000 bütün takipçiler için geçerlidir. CACC ivme oranları 0.78, 0.78, 0.76; ara rapordaki T2 tepe oranı aşımı ortadan kalktı. Ara rapordaki değerler (elle seçilmiş <code>Kp = 0.4</code>, lider gecikmesiz) ACC 1.76 m / CACC 0.75 m (−%57) idi. Daha büyük <code>Kp</code> ile ACC sınırı 1.05 s'den 1.02 s'ye iner ama h = 0.6 s'de ACC daha çok büyütür (1.221 → 1.497). Doğrulama: <a  href="../../CACC/cacc_dogrulama.m"><code>cacc_dogrulama.m</code></a>; modeller <a  href="../../konvoy_model_olustur.m"><code>konvoy_model_olustur.m</code></a> ile sıfırdan kurulabilir.</p></aside>
+<aside class="not"><p>30 Kasım 2026'dan beri Simulink modellerinde (ACC ve CACC) lider de <code>τ</code> gecikmelidir (<code>lider_lag = 1</code>, varsayılan); konvoy homojendir ve sup|Γ| = 1.000 bütün takipçiler için geçerlidir. CACC ivme oranları 0.78, 0.78, 0.76; ara rapordaki T2 tepe oranı aşımı ortadan kalktı. Ara rapordaki değerler (elle seçilmiş <code>Kp = 0.4</code>, lider gecikmesiz) ACC 1.76 m / CACC 0.75 m (−%57) idi. Daha büyük <code>Kp</code> ile ACC sınırı 1.05 s'den 1.02 s'ye iner ama h = 0.6 s'de ACC daha çok büyütür (1.221 → 1.497). Doğrulama: <a href="kodlar/CACC/cacc_dogrulama.m"><code>cacc_dogrulama.m</code></a>; modeller <a href="kodlar/konvoy_model_olustur.m"><code>konvoy_model_olustur.m</code></a> ile sıfırdan kurulabilir.</p></aside>
 <h2 id="string-stability-ile-iliski">📈 STRING STABILITY İLE İLİŞKİ<a class="capa" href="#string-stability-ile-iliski" aria-label="Bağlantı">#</a></h2>
 <h3 id="bozucu-yayilimi">Bozucu Yayılımı<a class="capa" href="#bozucu-yayilimi" aria-label="Bağlantı">#</a></h3>
 <p>Lider aracın ivme değişimi <strong>Δa₀</strong> konvoy boyunca nasıl yayılır?</p>
@@ -512,7 +517,7 @@ p0 = cumtrapz(t, v0);                   % Konum = hızın integrali (m)</code></
 <h2 id="literatur-kaynaklari">📚 LİTERATÜR KAYNAKLARI<a class="capa" href="#literatur-kaynaklari" aria-label="Bağlantı">#</a></h2>
 <h3 id="ucuncu-mertebe-model-kullanan-makaleler">Üçüncü Mertebe Model Kullanan Makaleler<a class="capa" href="#ucuncu-mertebe-model-kullanan-makaleler" aria-label="Bağlantı">#</a></h3>
 <ol>
-<li><strong>Zhang et al. (2021) - IEEE T-ITS <span>[1]</span></strong><ul>
+<li><strong>Zhang et al. (2021) - IEEE T-ITS <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a></strong><ul>
 <li>"Cooperative Adaptive Cruise Control With Robustness Against Communication Delay: An Approach in the Space Domain"</li>
 <li>Üçüncü mertebe model, uzay domeninde gecikmeye dayanıklı CACC</li>
 </ul>
@@ -520,14 +525,14 @@ p0 = cumtrapz(t, v0);                   % Konum = hızın integrali (m)</code></
 </ol>
 
 <ol>
-<li><strong>de Haan et al. (2025) - IEEE TCST <span>[7]</span></strong><ul>
+<li><strong>de Haan et al. (2025) - IEEE TCST <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a></strong><ul>
 <li>"Cooperative Adaptive Cruise Control for Heterogeneous Platoons With Delays: Controller Design and Experiments"</li>
 <li>Farklı τᵢ değerleri, aktüatör + haberleşme gecikmesi</li>
 </ul>
 </li>
 </ol>
 
-<h3 id="temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda">Temel Kaynaklar (projedeki <span>[1]</span>-<span>[10]</span> numaralandırmasının dışında)<a class="capa" href="#temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda" aria-label="Bağlantı">#</a></h3>
+<h3 id="temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda">Temel Kaynaklar (projedeki <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>-<a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k10" title="MathWorks - RoadRunner Scenario dokümantasyonu">[10]</a> numaralandırmasının dışında)<a class="capa" href="#temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda" aria-label="Bağlantı">#</a></h3>
 <ul>
 <li><strong>Ploeg, van de Wouw, Nijmeijer (2014) - IEEE TCST 22(2)</strong> - "Lp String Stability of Cascaded Systems: Application to Vehicle Platooning", <a href="https://doi.org/10.1109/TCST.2013.2258346" target="_blank" rel="noopener">10.1109/TCST.2013.2258346</a>. String stability tanımı.</li>
 <li><strong>Ploeg et al. (2011) - IEEE ITSC</strong> - "Design and experimental evaluation of cooperative adaptive cruise control", <a href="https://doi.org/10.1109/ITSC.2011.6082981" target="_blank" rel="noopener">10.1109/ITSC.2011.6082981</a>. uᵢ₋₁ feedforward'lı standart CACC yapısı.</li>
@@ -551,8 +556,8 @@ v̇ᵢ = aᵢ
 <thead><tr><th>Sembol</th><th>İsim</th><th>Tipik Değer</th><th>Birim</th></tr></thead>
 <tbody>
 <tr><td>τ</td><td>Aktüatör zaman sabiti</td><td class="sayi">0.3 – 0.6</td><td>s</td></tr>
-<tr><td>L</td><td>Araç uzunluğu</td><td class="sayi">5 <span>[2]</span></td><td>m</td></tr>
-<tr><td>d₀</td><td>Durma mesafesi</td><td class="sayi">2 <span>[2]</span></td><td>m</td></tr>
+<tr><td>L</td><td>Araç uzunluğu</td><td class="sayi">5 <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></td><td>m</td></tr>
+<tr><td>d₀</td><td>Durma mesafesi</td><td class="sayi">2 <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></td><td>m</td></tr>
 <tr><td>h</td><td>Zaman aralığı</td><td>0.5 – 2.0 (ACC için h ≥ 2τ)</td><td>s</td></tr>
 <tr><td>Kp</td><td>Oransal kazanç</td><td class="sayi">0.3 – 0.8</td><td>1/s²</td></tr>
 <tr><td>Kd</td><td>Türevsel kazanç</td><td class="sayi">0.6 – 1.5</td><td>1/s</td></tr>

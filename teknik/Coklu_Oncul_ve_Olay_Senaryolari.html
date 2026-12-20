@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çok Öncül Modeli ve Olay Senaryoları · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="../plan/Is_Paketleri.html">İş paketleri</a>
+<a href="1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="Coklu_Oncul_ve_Olay_Senaryolari.html" aria-current="page">Çok öncül ve olaylar</a>
+<a href="Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>Çok Öncül Modeli ve Olay Senaryoları</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 2 Kasım 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> teknik</li></ul>
+</header>
+
+<p>Kod: <a href="kodlar/CACC_Coklu"><code>teknik/kodlar/CACC_Coklu/</code></a>. Temel araç modeli ve ACC/CACC denklemleri için bkz. <a href="1D_Arac_Dinamigi_Denklemler.html"><code>teknik/1D_Arac_Dinamigi_Denklemler.html</code></a>.</p>
+<h2 id="kontrol-kanunu">📐 Kontrol Kanunu<a class="capa" href="#kontrol-kanunu" aria-label="Bağlantı">#</a></h2>
+<p>Takipçi <code>i</code>, en fazla <code>M</code> öncülü dinler (<code>T1</code> bir, <code>T2</code> iki, <code>T3</code> üç araç):</p>
+<pre class="denklem"><code>uᵢ = Kp·eᵢ + Kd·(vᵢ₋₁ − vᵢ)
+     + Σ_{j≥2} kv_j·(vᵢ₋ⱼ(t−τc) − vᵢ)
+     + Σ_{j≥1} ka_j·uᵢ₋ⱼ(t−τc)
+
+τ·ȧᵢ + aᵢ = uᵢ,   eᵢ = dᵢ − d₀ − h·vᵢ</code></pre>
+<ul>
+<li><code>Kp</code> (1/s²), <code>Kd</code> (1/s): en yakın araca radarla ölçülen geri besleme</li>
+<li><code>kv_j</code> (1/s): <code>j</code>. öncülle hız farkı kazancı, V2V üzerinden</li>
+<li><code>ka_j</code> (-): <code>j</code>. öncülün istenen ivmesinin kazancı, V2V üzerinden</li>
+<li><code>τc</code> (s): V2V gecikmesi, tipik <code>τc = 0–200 ms</code></li>
+<li><code>τ</code> (s): aktüatör zaman sabiti, tipik <code>τ = 0.3–0.6 s</code></li>
+</ul>
+
+<p>Yapı Bouadi et al. (2024) modeline dayanır, ancak bizde <code>Kd</code> terimi gecikmesizdir:</p>
+<p><strong>Bouadi et al. (2024) - IEEE T-ITS <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k4" title="Bouadi et al. (2024) - IEEE T-ITS">[4]</a></strong></p>
+<h2 id="sabit-ivmede-mesafe-hatasi">📏 Sabit İvmede Mesafe Hatası<a class="capa" href="#sabit-ivmede-mesafe-hatasi" aria-label="Bağlantı">#</a></h2>
+<pre class="denklem"><code>eᵢ = (a/Kp)·[ 1 − Σ ka_j − h·Σ j·kv_j + τc·Σ_{j≥2} kv_j ]</code></pre>
+<p><code>a = 0.5 m/s²</code> rampasında simülasyonla 0.001 m içinde uyumludur. <code>j</code> çarpanı nedeniyle uzak araçların <code>kv</code> terimi hatayı hızla büyütür; bu yüzden varsayılan çok öncül yapısında <code>kv2 = kv3 = 0</code> seçilmiştir.</p>
+<h2 id="olay-secenekleri">🧪 Olay Seçenekleri<a class="capa" href="#olay-secenekleri" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>Senaryo</th><th>Olay</th></tr></thead>
+<tbody>
+<tr><td><code>normal</code></td><td>Olay yok</td></tr>
+<tr><td><code>rastgele_gecikme</code></td><td>Alıcı başına 50–250 ms, 0.5 s'de bir değişen gecikme</td></tr>
+<tr><td><code>paket_kaybi</code></td><td>10 Hz mesaj, %30 kayıp, 0.5 s'den eski mesajda ACC'ye düşüş</td></tr>
+<tr><td><code>haberlesme_kesintisi</code></td><td>13–18 s V2V kesintisi, ACC'ye düşüş</td></tr>
+<tr><td><code>kesinti_son_deger</code></td><td>Aynı kesinti, son mesaj kullanılmaya devam eder</td></tr>
+<tr><td><code>arac_cikisi</code></td><td>T2, 18 s'de bir anda çıkar</td></tr>
+<tr><td><code>araya_girme</code></td><td>V2V'siz bir araç, 18 s'de T2'nin önüne girer</td></tr>
+<tr><td><code>radar_gurultu</code></td><td>Radar: 0.3 m ve 0.1 m/s standart sapma</td></tr>
+<tr><td><code>aktuator_ariza</code></td><td>T1'in <code>τ</code> değeri 3 s'de 4 katına çıkar</td></tr>
+<tr><td><code>ani_fren</code></td><td>T2, 18–20 s arasında −4 m/s² frenler</td></tr>
+<tr><td><code>lider_ani_fren</code></td><td>Lider, 18–20 s arasında −4 m/s² frenler</td></tr>
+<tr><td><code>hepsi</code></td><td>Rastgele gecikme, %10 kayıp, gürültü ve T2 çıkışı birlikte</td></tr>
+</tbody>
+</table></div>
+<p>Çıkış ve araya girme anlıktır, şerit değiştirme modellenmez; yani en kötü durumu gösterir. Olaylar sırasında <code>sup|Γ|</code> geçerli ölçüt değildir.</p>
+<h2 id="matlab-uygulamasi">💻 MATLAB Uygulaması<a class="capa" href="#matlab-uygulamasi" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Görev</th></tr></thead>
+<tbody>
+<tr><td><a href="kodlar/CACC_Coklu/coklu_sim.m"><code>coklu_sim.m</code></a></td><td>Olaysız zaman alanı modeli (RK4, <code>dt = 0.01 s</code>)</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/coklu_olay_sim.m"><code>coklu_olay_sim.m</code></a></td><td>Olaylı model; olaysız durumda <a href="kodlar/CACC_Coklu/coklu_sim.m"><code>coklu_sim.m</code></a> ile aynı sonucu verir</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/coklu_olay_hazirla.m"><code>coklu_olay_hazirla.m</code></a></td><td>Hazır senaryo tanımları; değerler burada değiştirilir</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/coklu_frekans.m"><code>coklu_frekans.m</code></a></td><td>Araç başına ve uzun konvoy büyütmesi</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/CACC_coklu_yonetim.m"><code>CACC_coklu_yonetim.m</code></a></td><td>Tek ve çok öncül karşılaştırması</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/CACC_coklu_olay.m"><code>CACC_coklu_olay.m</code></a></td><td>Seçilen olayda üç yapının karşılaştırması</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/CACC_coklu_gorsellestirme.m"><code>CACC_coklu_gorsellestirme.m</code></a></td><td>3B şekiller ve üç şeritli oynatma</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/CACC_coklu_video.m"><code>CACC_coklu_video.m</code></a></td><td>Unreal videosu; <code>senaryo</code> değişkenini kullanır</td></tr>
+</tbody>
+</table></div>
+<figure><a href="sekiller/coklu_oncul.png"><img src="sekiller/coklu_oncul.png" alt="Çok öncül karşılaştırması" loading="lazy"></a><figcaption>Tek öncül ve çok öncül CACC, olaysız durum (h = 0.6 s, τc = 100 ms).</figcaption></figure>
+<p>Doğrulama: <code>M = 1</code> için model <code>CACC_konvoy.slx</code> ile en çok ~1e-14 farklıdır. <code>lider_lag = 1</code> seçeneği lideri de <code>τ</code> gecikmeli yapar ve Simulink modelinden bu noktada ayrılır.</p>
+<h2 id="parametre-tablosu">📊 Parametre Tablosu<a class="capa" href="#parametre-tablosu" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>Parametre</th><th>Değer</th></tr></thead>
+<tbody>
+<tr><td><code>τ</code></td><td>0.5 s</td></tr>
+<tr><td><code>Kp</code></td><td>0.4 1/s²</td></tr>
+<tr><td><code>Kd</code></td><td>0.8 1/s</td></tr>
+<tr><td><code>h</code></td><td>0.6 s</td></tr>
+<tr><td><code>τc</code></td><td>100 ms</td></tr>
+<tr><td>Tek öncül</td><td><code>ka = 0.8</code></td></tr>
+<tr><td>Çok öncül</td><td><code>ka = 0.5, 0.2, 0.1</code>, <code>kv2 = kv3 = 0</code></td></tr>
+</tbody>
+</table></div>
+<p>Kazançlar elle seçilmiştir, optimize edilmemiştir.</p>
+<h2 id="sonuclar">📈 Sonuçlar<a class="capa" href="#sonuclar" aria-label="Bağlantı">#</a></h2>
+<p>Lider gecikmeli, <code>lider_profil</code>: 5–8 s +1 m/s², 12–14 s −2 m/s². Rastgele senaryolarda 10 tekrarın ortalaması.</p>
+<div class="tablo"><table class="siralanabilir">
+<thead><tr><th>Senaryo</th><th>RMSE ACC</th><th>RMSE tek</th><th>RMSE çok</th><th>d_min ACC (m)</th><th>d_min tek (m)</th><th>d_min çok (m)</th></tr></thead>
+<tbody>
+<tr><td><code>normal</code></td><td class="sayi">1.70</td><td class="sayi">0.67</td><td class="sayi"><strong>0.47</strong></td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.29</td></tr>
+<tr><td><code>rastgele_gecikme</code></td><td class="sayi">1.70</td><td class="sayi">0.67</td><td class="sayi"><strong>0.46</strong></td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.30</td></tr>
+<tr><td><code>paket_kaybi</code></td><td class="sayi">1.70</td><td class="sayi">0.67</td><td class="sayi"><strong>0.46</strong></td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.28</td></tr>
+<tr><td><code>haberlesme_kesintisi</code></td><td class="sayi">1.70</td><td class="sayi"><strong>0.69</strong></td><td class="sayi">0.80</td><td class="sayi">7.99</td><td class="sayi"><strong>9.40</strong></td><td class="sayi">8.98</td></tr>
+<tr><td><code>kesinti_son_deger</code></td><td class="sayi"><strong>1.70</strong></td><td class="sayi">2.60</td><td class="sayi">1.76</td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.39</td></tr>
+<tr><td><code>arac_cikisi</code></td><td class="sayi">4.19</td><td class="sayi">3.86</td><td class="sayi"><strong>3.49</strong></td><td class="sayi">8.02</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.29</td></tr>
+<tr><td><code>araya_girme</code></td><td class="sayi">5.01</td><td class="sayi">4.18</td><td class="sayi"><strong>3.83</strong></td><td class="sayi">1.97</td><td class="sayi"><strong>2.80</strong></td><td class="sayi">2.67</td></tr>
+<tr><td><code>radar_gurultu</code></td><td class="sayi">1.69</td><td class="sayi">0.69</td><td class="sayi"><strong>0.50</strong></td><td class="sayi">8.01</td><td class="sayi"><strong>10.31</strong></td><td class="sayi">10.27</td></tr>
+<tr><td><code>aktuator_ariza</code></td><td class="sayi">4.82</td><td class="sayi"><strong>2.71</strong></td><td class="sayi">2.95</td><td class="sayi">5.46</td><td class="sayi">7.83</td><td class="sayi"><strong>8.03</strong></td></tr>
+<tr><td><code>ani_fren</code></td><td class="sayi">11.50</td><td class="sayi">6.46</td><td class="sayi"><strong>6.26</strong></td><td class="sayi">2.98</td><td class="sayi"><strong>8.17</strong></td><td class="sayi">6.57</td></tr>
+<tr><td><code>lider_ani_fren</code></td><td class="sayi">3.13</td><td class="sayi">1.35</td><td class="sayi"><strong>0.91</strong></td><td class="sayi">0.98</td><td class="sayi"><strong>5.60</strong></td><td class="sayi">5.38</td></tr>
+<tr><td><code>hepsi</code></td><td class="sayi">4.19</td><td class="sayi">3.86</td><td class="sayi"><strong>3.50</strong></td><td class="sayi">8.03</td><td class="sayi"><strong>10.36</strong></td><td class="sayi">10.31</td></tr>
+</tbody>
+</table></div>
+<p>Kalın değer satırdaki en iyi sonuçtur (en küçük RMSE, en büyük mesafe). Sütun başlığına tıklayınca tablo sıralanır.</p>
+<div class="izgara"><figure><a href="sekiller/olay_arac_cikisi.png"><img src="sekiller/olay_arac_cikisi.png" alt="Araç çıkışı olayı" loading="lazy"></a><figcaption><code>arac_cikisi</code>: T2 18 s'de çıkar.</figcaption></figure><figure><a href="sekiller/olay_lider_ani_fren.png"><img src="sekiller/olay_lider_ani_fren.png" alt="Lider ani fren olayı" loading="lazy"></a><figcaption><code>lider_ani_fren</code>: lider 18–20 s arasında −4 m/s² frenler.</figcaption></figure></div>
+<details><summary>Unreal videoları (yerel, Git'e girmez)</summary>
+<p>Videolar <code>CACC_coklu_video</code> ile üretilir. Dosya yoksa oynatıcı boş kalır.</p>
+<div class="izgara">
+<figure><video controls preload="none" src="kodlar/CACC_Coklu/CACC_coklu_unreal.mp4"></video><figcaption><code>normal</code></figcaption></figure>
+<figure><video controls preload="none" src="kodlar/CACC_Coklu/CACC_coklu_unreal_arac_cikisi.mp4"></video><figcaption><code>arac_cikisi</code></figcaption></figure>
+<figure><video controls preload="none" src="kodlar/CACC_Coklu/CACC_coklu_unreal_araya_girme.mp4"></video><figcaption><code>araya_girme</code></figcaption></figure>
+</div>
+</details>
+<h2 id="kisa-ozet">📝 Kısa Özet<a class="capa" href="#kisa-ozet" aria-label="Bağlantı">#</a></h2>
+<ul>
+<li>Hiçbir senaryoda çarpışma olmadı.</li>
+<li>Rastgele gecikme ve paket kaybı sonucu çok az değiştirirken, tam V2V kesintisi belirgin etki yapıyor.</li>
+<li>Kesintide son mesajı tutmak tek öncülde ACC'den kötü sonuç veriyor (2.60 ve 1.70); ACC'ye düşüş bu nedenle gerekli.</li>
+<li>Çok öncül, kesinti ve aktüatör arızasında tek öncülden biraz kötü.</li>
+<li>Sonuçlar tek kazanç seti ve tek manevra içindir; raporda genelleme yapılmadan önce <mark class="dogrulanacak">doğrulanacak</mark>.</li>
+</ul>
+
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

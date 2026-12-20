@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ara Rapor Planı · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="Ara_Rapor_Plani.html" aria-current="page">Ara rapor planı</a>
+<a href="Is_Paketleri.html">İş paketleri</a>
+<a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
+<a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>Ara Rapor Planı</h1>
+<ul class="kunye">
+<li><strong>Tarih:</strong> 20 Kasım 2026</li>
+<li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li>
+<li><strong>Kategori:</strong> plan</li>
+</ul>
+</header>
+
+<aside class="not kotu">
+<p><strong>Son teslim: 30 Kasım 2026 Pazartesi, 10:00</strong> (KOM4321 ve KOM9000 çalışma grupları). Rapor şu an yalnızca şablondur: kapak kısmen dolu, bölümlerin hiçbiri yazılmadı.</p>
+<div class="geri-sayim" data-hedef="2026-11-30T10:00:00+03:00"></div>
+</aside>
+
+<h2 id="acil">🚨 Acil İşler<a class="capa" href="#acil" aria-label="Bağlantı">#</a></h2>
+
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="numaralar"><span><span class="etiket yuksek">Yüksek</span> Ceren ve Sultan'ın öğrenci numaralarını kapağa ve son sayfaya yazmak; son sayfadaki <code>Adı SOYADI</code> yer tutucusunu Sultan Ahmet GÜZEL yapmak — 22 Kasım</span></li>
+<li><input type="checkbox" data-id="is-paketleri"><span><span class="etiket yuksek">Yüksek</span> <a href="Is_Paketleri.html">İş paketleri taslağını</a> ve 14 haftalık çizelgeyi ekipçe onaylamak — 22 Kasım</span></li>
+<li><input type="checkbox" data-id="kararlar"><span><span class="etiket yuksek">Yüksek</span> Raporda yazılacak iki teknik karar: feedforward <code>a</code> mı <code>u</code> mu; lider aktüatör gecikmesi modele eklenecek mi — 23 Kasım</span></li>
+<li><input type="checkbox" data-id="hoca-notlari"><span><span class="etiket orta">Orta</span> 26–27 Ekim hoca buluşmasının sonuçlarını notlara işlemek (1D kararı, kapsam) — 23 Kasım</span></li>
+<li><input type="checkbox" data-id="baslik"><span><span class="etiket orta">Orta</span> Son sayfadaki başlıkta "(Cacc)" yazımını "(CACC)" yapmak</span></li>
+</ul>
+
+<h2 id="bolumler">📄 Bölümler ve Sorumlular<a class="capa" href="#bolumler" aria-label="Bağlantı">#</a></h2>
+
+<p>Şablon: <a href="../rapor/KOM%20-%20Tasar%C4%B1m%20ve%20Bitirme%20Ara%20Raporu.docx"><code>rapor/KOM - Tasarım ve Bitirme Ara Raporu.docx</code></a>. Biçim: Times New Roman, başlıklar hariç 12 punto veya küçük, tek satır aralığı, <strong>en az 20 sayfa</strong>. Kırmızı yönerge notları teslimden önce silinir.</p>
+
+<aside class="not"><p>Sorumlu sütunu bir öneridir; 22 Kasım'daki ekip görüşmesinde kesinleşir.</p></aside>
+
+<div class="tablo"><table>
+<thead><tr><th>Bölüm</th><th>En az</th><th>Sorumlu</th><th>Kaynak malzeme</th></tr></thead>
+<tbody>
+<tr><td>Abstract</td><td class="sayi">½–1 s.</td><td>Furkan</td><td>En son yazılır; özgün değer, yöntem, yönetim, yaygın etki</td></tr>
+<tr><td>Aim and Significance</td><td class="sayi">3 s.</td><td>Sultan</td><td>Öneri §1; <a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#projenin-farki-durust-konumlandirma">projenin farkı tablosu</a></td></tr>
+<tr><td>Methodology</td><td class="sayi">8 s.</td><td>Furkan (kontrol), Sultan (gecikme ve metrikler), Ceren (RoadRunner ve eş-simülasyon)</td><td><a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>, <a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">çok öncül</a>, <code>teknik/sekiller/</code> (ön çalışma olarak)</td></tr>
+<tr><td>Project Management (İP, çizelge, başarı ölçütü, risk)</td><td class="sayi">4 s.</td><td>Ceren</td><td><a href="Is_Paketleri.html">İş paketleri</a>: İP tablosu, çizelge, başarı ölçütleri, riskler</td></tr>
+<tr><td>Broader Impact</td><td class="sayi">1 s.</td><td>Sultan</td><td><a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#ileri-seviye-bitirme-projesine-birakilabilir-bitirme">bitirme fikirleri</a></td></tr>
+<tr><td>Budget and Cost Planning</td><td class="sayi">1 s.</td><td>Ceren</td><td>MATLAB/Simulink, RoadRunner, toolbox lisansları (üniversite lisansı), bilgisayar</td></tr>
+<tr><td>Realistic Constraints</td><td class="sayi">1 s.</td><td>Ceren</td><td><a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>; zaman, lisans, donanım kısıtları</td></tr>
+<tr><td>References</td><td class="sayi">—</td><td>Sultan</td><td><a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#kaynakca-doi-baglantilari">Kaynakça tablosu</a>, IEEE biçimi; atıf yapılmayan kaynak listeye girmez</td></tr>
+<tr><td>Etik beyanlar ve Standards &amp; Constraints soruları</td><td class="sayi">—</td><td>Tüm ekip</td><td>İmza ve tarih; standartlar <mark class="dogrulanacak">doğrulanacak</mark></td></tr>
+</tbody>
+</table></div>
+
+<details>
+<summary>Bölüm görevleri (onay kutuları)</summary>
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="b-aim"><span>Aim and Significance taslağı — Sultan</span></li>
+<li><input type="checkbox" data-id="b-met-kontrol"><span>Methodology: araç modeli, ACC/CACC, string stability, harita — Furkan</span></li>
+<li><input type="checkbox" data-id="b-met-gecikme"><span>Methodology: gecikme modeli, S1–S5, metrikler — Sultan</span></li>
+<li><input type="checkbox" data-id="b-met-rr"><span>Methodology: RoadRunner sahnesi ve eş-simülasyon mimarisi — Ceren</span></li>
+<li><input type="checkbox" data-id="b-met-on"><span>Methodology: ön çalışma sonuçları (şekiller ve tablolar) — Furkan</span></li>
+<li><input type="checkbox" data-id="b-pm"><span>Project Management tabloları — Ceren</span></li>
+<li><input type="checkbox" data-id="b-impact"><span>Broader Impact — Sultan</span></li>
+<li><input type="checkbox" data-id="b-butce"><span>Budget and Cost Planning — Ceren</span></li>
+<li><input type="checkbox" data-id="b-kisit"><span>Realistic Constraints — Ceren</span></li>
+<li><input type="checkbox" data-id="b-kaynak"><span>References (IEEE) — Sultan</span></li>
+<li><input type="checkbox" data-id="b-abstract"><span>Abstract — Furkan</span></li>
+<li><input type="checkbox" data-id="b-etik"><span>Etik beyan imzaları ve Standards &amp; Constraints soruları — tüm ekip</span></li>
+<li><input type="checkbox" data-id="b-son"><span>Kırmızı notları silmek, sayfa sayısını ve biçimi kontrol etmek, PDF almak — Furkan</span></li>
+</ul>
+</details>
+
+<h2 id="takvim">📅 Zaman Planı<a class="capa" href="#takvim" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Tarih aralığı</th><th>İş</th><th>Kim</th></tr></thead>
+<tbody>
+<tr><td>20–22 Kasım</td><td>Öğrenci numaraları; İP listesi ve 14 haftalık çizelge; bölüm sorumlularının onayı</td><td>Tüm ekip</td></tr>
+<tr><td>20–25 Kasım</td><td>Methodology taslağı (en az 8 sayfa) ve ön çalışma şekilleri</td><td>Furkan, Sultan, Ceren</td></tr>
+<tr><td>22–25 Kasım</td><td>Budget, Realistic Constraints, Project Management tabloları</td><td>Ceren</td></tr>
+<tr><td>24–27 Kasım</td><td>Aim and Significance, Broader Impact, References</td><td>Sultan</td></tr>
+<tr><td>27 Kasım</td><td>Bölümlerin tek dosyada birleşmesi, ilk tam okuma</td><td>Tüm ekip</td></tr>
+<tr><td>28–29 Kasım</td><td>Abstract, Standards &amp; Constraints, imzalar, kırmızı notların silinmesi, sayfa kontrolü, PDF</td><td>Tüm ekip</td></tr>
+<tr><td>30 Kasım, 10:00'dan önce</td><td>Teslim; son saate bırakılmaz</td><td>Furkan</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ip-onerisi">🧩 İş Paketleri<a class="capa" href="#ip-onerisi" aria-label="Bağlantı">#</a></h2>
+
+<p>Yedi iş paketi, liderleri, 14 haftalık çizelge, başarı ölçütleri ve risk tablosu ayrı sayfadadır: <a href="Is_Paketleri.html">İş paketleri ve iş-zaman çizelgesi</a>. Project Management bölümü oradan aktarılır.</p>
+
+<h2 id="basari">✅ Başarı Kriteri<a class="capa" href="#basari" aria-label="Bağlantı">#</a></h2>
+
+<ul class="gorevler">
+<li><input type="checkbox" data-id="k-sayfa"><span>Rapor en az 20 sayfa; her bölüm şablondaki en az sayfa sayısını karşılıyor</span></li>
+<li><input type="checkbox" data-id="k-kirmizi"><span>Kırmızı yönerge notlarının hiçbiri kalmadı; kapak ve son sayfada yer tutucu yok</span></li>
+<li><input type="checkbox" data-id="k-ip"><span>Her üye en az bir iş paketinde lider; çizelge, başarı ölçütü ve risk tabloları dolu</span></li>
+<li><input type="checkbox" data-id="k-atif"><span>Metindeki her atıf kaynakçada, kaynakçadaki her kaynak metinde; IEEE biçimi</span></li>
+<li><input type="checkbox" data-id="k-on"><span>Methodology'de en az bir ön çalışma şekli (gecikme-headway haritası veya ACC–CACC karşılaştırması)</span></li>
+<li><input type="checkbox" data-id="k-teslim"><span>30 Kasım 2026 10:00'dan önce teslim edildi</span></li>
+</ul>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

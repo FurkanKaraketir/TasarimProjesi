@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araç Modelleme: 1D vs. 2D/3D Hareket · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="../plan/Is_Paketleri.html">İş paketleri</a>
+<a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
+<a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="Kod_Rehberi.html">Kod rehberi</a>
+<a href="Arac_Modelleme_Aciklamasi.html" aria-current="page">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>Araç Modelleme: 1D vs. 2D/3D Hareket</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 23 Ekim 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> aciklama</li></ul>
+</header>
+
+<h2 id="projedeki-mevcut-model-1-boyutlu">🚗 PROJEDEKİ MEVCUT MODEL (1 Boyutlu)<a class="capa" href="#projedeki-mevcut-model-1-boyutlu" aria-label="Bağlantı">#</a></h2>
+<h3 id="ucuncu-mertebe-boyuna-model">Üçüncü Mertebe Boyuna Model<a class="capa" href="#ucuncu-mertebe-boyuna-model" aria-label="Bağlantı">#</a></h3>
+<p>Projede kullanılan model:</p>
+<pre class="denklem"><code>ṗᵢ = vᵢ           (konum türevi = hız)
+v̇ᵢ = aᵢ           (hız türevi = ivme)
+τᵢ·ȧᵢ + aᵢ = uᵢ   (ivme dinamiği + aktüatör gecikmesi)</code></pre>
+<p><strong>Durum değişkenleri:</strong></p>
+<ul>
+<li><code>pᵢ</code> = Konum (1D, sadece yol boyunca ileri-geri)</li>
+<li><code>vᵢ</code> = Hız (boyuna hız)</li>
+<li><code>aᵢ</code> = İvme (boyuna ivme)</li>
+<li><code>uᵢ</code> = Kontrol girdisi (istenen ivme komutu, m/s²)</li>
+<li><code>τᵢ</code> = Aktüatör zaman sabiti (tipik: <code>τ = 0.3–0.6 s</code>; ayrıntı <a href="../teknik/1D_Arac_Dinamigi_Denklemler.html"><code>teknik/1D_Arac_Dinamigi_Denklemler.html</code></a>)</li>
+</ul>
+
+<h3 id="varsayimlar">Varsayımlar<a class="capa" href="#varsayimlar" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li>✅ <strong>Araçlar tek şeritte kalıyor</strong> (yanal hareket yok)</li>
+<li>✅ <strong>Tüm araçlar aynı rotada</strong> (şerit değiştirme yok)</li>
+<li>✅ <strong>Sadece ileri-geri hareket</strong> (yatay düzlemde)</li>
+<li>✅ <strong>Dönüş yok</strong> (düz yol veya hafif virajlar)</li>
+<li>✅ <strong>Eğim ihmal</strong> (düz zemin varsayımı)</li>
+</ul>
+
+<h2 id="neden-1-boyutlu-model">🎯 NEDEN 1 BOYUTLU MODEL?<a class="capa" href="#neden-1-boyutlu-model" aria-label="Bağlantı">#</a></h2>
+<h3 id="literaturde-yaygin-kullanim">Literatürde Yaygın Kullanım<a class="capa" href="#literaturde-yaygin-kullanim" aria-label="Bağlantı">#</a></h3>
+<p><strong>Projedeki kaynakların tamamı (<a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k1" title="Zhang et al. (2021) - IEEE T-ITS">[1]</a>-<a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k8" title="de Haan et al. (ITSC 2023)">[8]</a>) yalnızca boyuna (1D) dinamik kullanır. CACC literatüründe bu yaklaşımın baskın olmasının nedenleri:</strong></p>
+<article class="kart">
+<h4>1. <strong>Platooning Senaryosu Doğası</strong></h4>
+<ul>
+<li>Araçlar <strong>aynı şeritte</strong> konvoy halinde gidiyor</li>
+<li>Takip problemi esasen <strong>mesafe + hız kontrolü</strong></li>
+<li>Yanal hareket CACC'nin ana odağı değil</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>2. <strong>String Stability Analizi Basitleşir</strong></h4>
+<ul>
+<li>1D zincir dinamiği: araç 1 → araç 2 → araç 3 → araç 4</li>
+<li>Transfer fonksiyonu zinciri: <code>Γ₁ · Γ₂ · Γ₃</code> (her takipçi için Vᵢ/Vᵢ₋₁)</li>
+<li>2D'de boyuna ve yanal dinamik birbirine bağlanır (coupled), analiz zorlaşır</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>3. <strong>Hesaplama Maliyeti Düşük</strong></h4>
+<ul>
+<li>3 durum değişkeni/araç (p, v, a)</li>
+<li>Simulink modeli hızlı çalışır</li>
+<li>Parametrik tarama (h, τc) makul sürede tamamlanır</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>4. <strong>Kontrol Tasarımı Yönetilebilir</strong></h4>
+<ul>
+<li>PD + feedforward yapısı yeterli</li>
+<li>Kapalı çevrim transfer fonksiyonu kapalı formda yazılabilir; string stability sayısal olarak hızla kontrol edilir</li>
+<li>Kazançlar yine de sistematik ayarlanmalıdır (ACC için <code>h ≥ 2τ</code> gibi ön koşullar var)</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>5. <strong>Deneysel Doğrulama Uyumlu</strong></h4>
+<ul>
+<li>Projedeki deneysel çalışmalar (<a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k3" title="Khattak et al. (2023) - IEEE Access">[3]</a>, <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k7" title="de Haan et al. (2025) - IEEE TCST">[7]</a>) boyuna takip performansını ölçer</li>
+<li>Büyük platooning programlarında (ör. PATH, SARTRE) da boyuna kontrol ana odaktır; programların kapsamı <mark class="dogrulanacak">doğrulanacak</mark></li>
+</ul>
+
+</article>
+<h2 id="2d-3d-model-ne-zaman-gerekli">🌐 2D/3D MODEL NE ZAMAN GEREKLİ?<a class="capa" href="#2d-3d-model-ne-zaman-gerekli" aria-label="Bağlantı">#</a></h2>
+<h3 id="2d-yatay-duzlem-model-gereken-durumlar">2D (Yatay Düzlem) Model Gereken Durumlar<a class="capa" href="#2d-yatay-duzlem-model-gereken-durumlar" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>1. <strong>Şerit Değiştirme İçin</strong></h4>
+<pre class="denklem"><code>ẋᵢ = vₓᵢ         (boyuna konum)
+ẏᵢ = vᵧᵢ         (yanal konum)
+v̇ₓᵢ = aₓᵢ        (boyuna ivme)
+v̇ᵧᵢ = aᵧᵢ        (yanal ivme)
+ψ̇ᵢ = ωᵢ         (yaw açısı türevi = yaw rate)</code></pre>
+<p><strong>Kullanım alanları:</strong></p>
+<ul>
+<li><strong>Lane-change platooning:</strong> Konvoy şerit değiştiriyor</li>
+<li><strong>Merge scenarios:</strong> Başka bir konvoy ile birleşme</li>
+<li><strong>Overtaking:</strong> Bir aracı geçme manevrası</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>2. <strong>Viraj Senaryoları</strong></h4>
+<ul>
+<li>Dönüş yarıçapı küçük virajlar</li>
+<li>Lateral stability analizi</li>
+<li>Yaw rate kontrolü</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>3. <strong>Trafik Akışı Simülasyonları</strong></h4>
+<ul>
+<li>Çok şeritli otoyol</li>
+<li>Araçlar farklı şeritlerde</li>
+<li>Lane coordination</li>
+</ul>
+
+</article>
+<h3 id="3d-model-dikey-boyut-dahil">3D Model (Dikey Boyut Dahil)<a class="capa" href="#3d-model-dikey-boyut-dahil" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>+ Yukarıdaki 2D değişkenler
++ z (yükseklik/eğim)
++ pitch (önden arkaya eğim açısı)
++ roll (yandan yana yatış)</code></pre>
+<p><strong>Kullanım alanları:</strong></p>
+<ul>
+<li>Dağlık/engebeli arazi</li>
+<li>Eğim etkisi (fren/gaz farklı davranır)</li>
+<li>Süspansiyon dinamiği önemli</li>
+</ul>
+
+<h2 id="model-karmasikligi-karsilastirmasi">📊 MODEL KARMAŞIKLIĞI KARŞILAŞTIRMASI<a class="capa" href="#model-karmasikligi-karsilastirmasi" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>Model Tipi</th><th>Durum Sayısı (4 araç)</th><th>Kontrol Karmaşıklığı</th><th>Göreli Simülasyon Maliyeti</th><th>CACC İçin Uygunluk</th></tr></thead>
+<tbody>
+<tr><td><strong>1D Basit (2. mertebe)</strong></td><td>8 (p, v × 4)</td><td>Çok Düşük</td><td>Çok düşük</td><td>✅ Temel ACC</td></tr>
+<tr><td><strong>1D Üçüncü Mertebe</strong></td><td>12 (p, v, a × 4)</td><td>Düşük</td><td>Çok düşük</td><td>✅✅ CACC'de standart</td></tr>
+<tr><td><strong>2D Bicycle Model</strong></td><td class="sayi">16-24</td><td>Orta</td><td>Orta</td><td>⚠️ Şerit değiştirme gerekirse</td></tr>
+<tr><td><strong>2D Full Lateral</strong></td><td class="sayi">20-32</td><td>Orta-Yüksek</td><td>Orta-Yüksek</td><td>⚠️ Karmaşık manevra</td></tr>
+<tr><td><strong>3D Vehicle Dynamics</strong></td><td class="sayi">24-48</td><td>Çok Yüksek</td><td>Yüksek</td><td>❌ CACC için gereğinden ağır</td></tr>
+</tbody>
+</table></div>
+<p>Durum sayıları ve maliyetler yaklaşık karşılaştırmadır; mutlak süreler model ayrıntısına ve tarama boyutuna bağlıdır.</p>
+<h2 id="projeye-2d-eklemenin-avantaj-dezavantajlari">🔄 PROJEYE 2D EKLEMENİN AVANTAJ/DEZAVANTAJLARI<a class="capa" href="#projeye-2d-eklemenin-avantaj-dezavantajlari" aria-label="Bağlantı">#</a></h2>
+<h3 id="avantajlar-2d-model">✅ Avantajlar (2D Model)<a class="capa" href="#avantajlar-2d-model" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li><strong>Daha gerçekçi görselleştirme:</strong><ul>
+<li>RoadRunner'da virajlı yollar</li>
+<li>Şerit değiştirme animasyonu</li>
+<li>Daha etkileyici demo</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Lateral stability analizi:</strong><ul>
+<li>Yanal kayma (slip) etkisi</li>
+<li>Centrifugal force kompanzasyonu</li>
+<li>Dönüşlerde string stability</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Gelişmiş senaryolar:</strong><ul>
+<li>Merge/split manevraları</li>
+<li>Multi-lane coordination</li>
+<li>Obstacle avoidance</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Yayın potansiyeli:</strong><ul>
+<li>Birleşik boyuna-yanal platoon kontrolü, saf boyuna CACC'ye göre daha az çalışılmış görünüyor (<mark class="dogrulanacak">doğrulanacak</mark>)</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="dezavantajlar-2d-model">❌ Dezavantajlar (2D Model)<a class="capa" href="#dezavantajlar-2d-model" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li><strong>Zaman maliyeti yüksek:</strong><ul>
+<li>Model kurulumu belirgin şekilde uzun</li>
+<li>Debugging daha zor</li>
+<li>Parametrik tarama çok yavaşlar</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Kontrol tasarımı karmaşıklaşır:</strong><ul>
+<li>Boyuna + yanal kontrolcü gerekir</li>
+<li>Coupled dynamics → çok değişkenli optimizasyon</li>
+<li>String stability analizi çok zorlaşır</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Literatür desteği sınırlı:</strong><ul>
+<li>Projedeki tüm kaynaklar 1D; 2D için ayrı literatür taraması gerekir</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>Ara rapor riski:</strong><ul>
+<li>Bu dönem sonunda tamamlanmayabilir</li>
+<li>"Simülasyon/teorik çalışma" beklentisi → 1D yeterli</li>
+</ul>
+</li>
+</ol>
+
+<h2 id="oneri-hangisini-secmeli">🎓 ÖNERİ: HANGİSİNİ SEÇMELİ?<a class="capa" href="#oneri-hangisini-secmeli" aria-label="Bağlantı">#</a></h2>
+<h3 id="bu-donem-tasarim-projesi">📌 Bu Dönem (Tasarım Projesi):<a class="capa" href="#bu-donem-tasarim-projesi" aria-label="Bağlantı">#</a></h3>
+<p><strong>👉 1D model ile devam et (mevcut plan)</strong></p>
+<p><strong>Nedenler:</strong></p>
+<ul>
+<li>✅ Hocadan beklenti: simülasyon/teorik çalışma → 1D yeterli</li>
+<li>✅ Zaman sınırlı (ara rapor teslimi 30 Kasım 2026, 10:00)</li>
+<li>✅ Literatür zengin → hızlı ilerleme</li>
+<li>✅ Parametrik tarama (h, τc) makul sürede tamamlanır</li>
+<li>✅ String stability analizi standart yöntemlerle</li>
+</ul>
+
+<h3 id="gelecek-donem-bitirme-projesi">📌 Gelecek Dönem (Bitirme Projesi):<a class="capa" href="#gelecek-donem-bitirme-projesi" aria-label="Bağlantı">#</a></h3>
+<p><strong>👉 İsteğe bağlı 2D uzantısı değerlendirilebilir</strong></p>
+<p><strong>Koşullar:</strong></p>
+<ul>
+<li>Bu dönem 1D başarıyla tamamlanırsa</li>
+<li>Pratik uygulama için RoadRunner virajlı yol senaryosu gerekirse</li>
+<li>Zaman ve kaynak yeterliyse</li>
+<li>Hocanın onayı alınırsa</li>
+</ul>
+
+<h2 id="2d-modele-gecis-icin-gerekli-adimlar">🛠️ 2D MODELE GEÇİŞ İÇİN GEREKLI ADIMLAR<a class="capa" href="#2d-modele-gecis-icin-gerekli-adimlar" aria-label="Bağlantı">#</a></h2>
+<p>İlerleyen dönemlerde 2D'ye geçilirse:</p>
+<h3 id="1-bicycle-model-basit-2d">1. Bicycle Model (Basit 2D)<a class="capa" href="#1-bicycle-model-basit-2d" aria-label="Bağlantı">#</a></h3>
+<p>En yaygın 2D model:</p>
+<pre class="denklem"><code>Durum değişkenleri:
+  x, y   Konum (global)
+  v      Hız (araç ekseninde)
+  ψ      Yaw açısı
+
+Denklemler (kinematik bisiklet modeli, arka aks referanslı):
+  ẋ = v·cos(ψ)
+  ẏ = v·sin(ψ)
+  v̇ = a              (kontrol)
+  ψ̇ = (v/L)·tan(δ)   (δ = direksiyon açısı, L = dingil mesafesi)</code></pre>
+<p><strong>Kontrol girdileri:</strong></p>
+<ul>
+<li><code>a</code> = boyuna ivme (throttle/brake)</li>
+<li><code>δ</code> = direksiyon açısı (steering)</li>
+</ul>
+
+<h3 id="2-roadrunner-da-virajli-yol">2. RoadRunner'da Virajlı Yol<a class="capa" href="#2-roadrunner-da-virajli-yol" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li>Virajlı yol (S şeklinde veya oval)</li>
+<li>Şerit çizgileri</li>
+<li>İsteğe bağlı çok şerit</li>
+</ul>
+
+<h3 id="3-kontrolcu-genisletme">3. Kontrolcü Genişletme<a class="capa" href="#3-kontrolcu-genisletme" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>% Boyuna kontrol (mevcut ACC/CACC)
+u_longitudinal = Kp·e + Kd·Δv + feedforward
+
+% Yanal kontrol (yeni)
+u_lateral = Kp_lat·e_lateral + Kd_lat·e_lateral_dot
+% e_lateral = şerit merkezi ile araç merkezi arası mesafe</code></pre>
+<h3 id="4-string-stability-2d-de">4. String Stability 2D'de<a class="capa" href="#4-string-stability-2d-de" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li><strong>Boyuna:</strong> Mevcut analiz devam eder</li>
+<li><strong>Yanal:</strong> Ek olarak lateral string stability</li>
+<li><strong>Coupled:</strong> İki yönün etkileşimi</li>
+</ul>
+
+<h2 id="literatur-durumu">📚 LİTERATÜR DURUMU<a class="capa" href="#literatur-durumu" aria-label="Bağlantı">#</a></h2>
+<h3 id="1d-tarafinda-temel-kaynaklar">1D tarafında temel kaynaklar<a class="capa" href="#1d-tarafinda-temel-kaynaklar" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li><strong>Naus et al. (2010) - IEEE T-VT 59(9)</strong> - "String-Stable CACC Design and Experimental Validation: A Frequency-Domain Approach", <a href="https://doi.org/10.1109/TVT.2010.2076320" target="_blank" rel="noopener">10.1109/TVT.2010.2076320</a>. Yalnızca <strong>boyuna</strong> CACC; frekans alanında tasarım ve deney. 1D yaklaşımın klasik dayanağı.</li>
+<li><strong>Zheng et al. (2016) - IEEE T-ITS 17(1)</strong> - "Stability and Scalability of Homogeneous Vehicular Platoon: Study on the Influence of Information Flow Topologies", <a href="https://doi.org/10.1109/TITS.2015.2402153" target="_blank" rel="noopener">10.1109/TITS.2015.2402153</a>. Boyuna dinamik; bilgi topolojisinin etkisi. Topoloji karşılaştırması fikri için de dayanak.</li>
+</ul>
+
+<h3 id="2d-boyuna-yanal-kaynaklar">2D (boyuna + yanal) kaynaklar<a class="capa" href="#2d-boyuna-yanal-kaynaklar" aria-label="Bağlantı">#</a></h3>
+<p>Henüz doğrulanmış kaynak yok (<mark class="dogrulanacak">doğrulanacak</mark>). 2D uzantı gündeme gelirse IEEE Xplore'da "integrated longitudinal and lateral platoon control" ve "lateral string stability" aramalarıyla ayrı tarama yapılmalıdır.</p>
+<h2 id="sonuc-ve-tavsiye">🎯 SONUÇ VE TAVSİYE<a class="capa" href="#sonuc-ve-tavsiye" aria-label="Bağlantı">#</a></h2>
+<h3 id="proje-icin-en-uygun-yaklasim">Proje İçin En Uygun Yaklaşım<a class="capa" href="#proje-icin-en-uygun-yaklasim" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<h4>✅ Kısa Vadede (Şimdi):</h4>
+<p><strong>1D üçüncü mertebe model ile devam</strong></p>
+<ul>
+<li>Mevcut proje planıyla uyumlu</li>
+<li>Literatür desteği güçlü</li>
+<li>Zaman yönetilebilir</li>
+<li>String stability net sonuçlar verir</li>
+</ul>
+
+</article>
+<article class="kart">
+<h4>⚠️ Hocaya Sorulacak (26–27 Ekim buluşması; sonuç henüz notlara işlenmedi)</h4>
+<p><em>"Projemizde 1D boyuna model kullanıyoruz. Eğer zaman kalırsa, virajlı yolda yanal dinamiği eklemek değer katar mı yoksa 1D'de daha derin analiz mi tercih edilir?"</em></p>
+</article>
+<article class="kart">
+<h4>🚀 Uzun Vadede (Bitirme):</h4>
+<p>Eğer bu dönem başarılıysa:</p>
+<ul>
+<li>2D uzantısı <strong>bonus</strong> olarak değerlendirilebilir</li>
+<li>Pratik uygulamada (RC araba) yanal kontrol gerekebilir</li>
+<li>Ama <strong>zorunlu değil</strong>; 1D çalışma da tek başına anlamlı bir katkı sunabilir</li>
+</ul>
+
+</article>
+<h2 id="roadrunner-da-1d-vs-2d-gorsellestirme">🎨 RoadRunner'da 1D vs. 2D Görselleştirme<a class="capa" href="#roadrunner-da-1d-vs-2d-gorsellestirme" aria-label="Bağlantı">#</a></h2>
+<h3 id="mevcut-plan-1d">Mevcut Plan (1D):<a class="capa" href="#mevcut-plan-1d" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>[Düz yol veya hafif viraj]
+Araç 1 →→→ Araç 2 →→→ Araç 3 →→→ Araç 4
+(Aynı şerit, sadece mesafe kontrolü)</code></pre>
+<p>✅ <strong>Bu CACC için yeterli ve standart</strong></p>
+<h3 id="2d-uzantisi-istege-bagli">2D Uzantısı (İsteğe Bağlı):<a class="capa" href="#2d-uzantisi-istege-bagli" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>[Virajlı yol, S-şeklinde]
+     ↗ Araç 1
+  Araç 2 →
+     ↘ Araç 3
+        Araç 4 →
+(Yanal + boyuna kontrol, şerit takibi)</code></pre>
+<p>⭐ <strong>Demo için daha etkileyici ama zorunlu değil</strong></p>
+<h2 id="ozetle">📝 ÖZETLE<a class="capa" href="#ozetle" aria-label="Bağlantı">#</a></h2>
+<div class="tablo"><table>
+<thead><tr><th>Soru</th><th>Cevap</th></tr></thead>
+<tbody>
+<tr><td><strong>Araçlar 1D mi modelleniyor?</strong></td><td>Evet, sadece boyuna (ileri-geri) hareket</td></tr>
+<tr><td><strong>Bu yeterli mi?</strong></td><td>✅ CACC literatüründe standart ve kabul edilir</td></tr>
+<tr><td><strong>Neden 1D?</strong></td><td>Platooning şerit takibi gerektirmez, string stability analizi basittir</td></tr>
+<tr><td><strong>2D yapmak gerekir mi?</strong></td><td>❌ Bu dönem için gerek yok, isteğe bağlı uzantı</td></tr>
+<tr><td><strong>Dezavantajı var mı?</strong></td><td>Çok küçük: Gerçek dünyada hafif virajlar var ama CACC için ihmal edilebilir</td></tr>
+<tr><td><strong>Ne zaman 2D gerekir?</strong></td><td>Şerit değiştirme, merge, çok şeritli koordinasyon senaryolarında</td></tr>
+<tr><td><strong>Hocanın beklentisi?</strong></td><td>Muhtemelen 1D yeterli (simülasyon/teorik çalışma)</td></tr>
+</tbody>
+</table></div>
+<aside class="not uyari"><p>2D'ye gerek olup olmadığı hocayla netleştirilmeli; buluşmanın sonucu bu nota işlenecek.</p></aside>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

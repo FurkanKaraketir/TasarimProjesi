@@ -10,9 +10,14 @@
 <body>
 <header class="ust"><nav>
 <a href="index.html" class="marka" aria-current="page">KOM4321 CACC</a>
+<a href="plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="plan/Is_Paketleri.html">İş paketleri</a>
 <a href="teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
 <a href="teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
 <a href="aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
 </nav></header>
 <div class="sayfa">
 <main>
@@ -28,15 +33,34 @@
 <p>Haberleşen araç konvoyları için Kooperatif Adaptif Hız Kontrolü (CACC) tasarımı ve V2V haberleşme gecikmelerinin string stability'ye etkisinin incelenmesi.</p>
 
 <aside class="not uyari">
-<p><strong>Ara rapor teslimi: 30 Kasım 2026 Pazartesi, 10:00.</strong> Rapor şablonu: <span><code>rapor/KOM - Tasarım ve Bitirme Ara Raporu.docx</code></span> · İş bölümü: <span>Ara rapor planı</span></p>
+<p><strong>Ara rapor teslimi: 30 Kasım 2026 Pazartesi, 10:00.</strong> Rapor şablonu: <a href="rapor/KOM%20-%20Tasar%C4%B1m%20ve%20Bitirme%20Ara%20Raporu.docx"><code>rapor/KOM - Tasarım ve Bitirme Ara Raporu.docx</code></a> · İş bölümü: <a href="plan/Ara_Rapor_Plani.html">Ara rapor planı</a></p>
 <div class="geri-sayim" data-hedef="2026-11-30T10:00:00+03:00"></div>
 </aside>
 
 <div class="izgara">
+<a class="kart" href="plan/Ara_Rapor_Plani.html"><h3>Ara rapor planı</h3><p>Bölüm sayfa hedefleri, kim neyi yazıyor, 30 Kasım'a kadar takvim.</p><span class="etiket">plan</span></a>
+<a class="kart" href="plan/Is_Paketleri.html"><h3>İş paketleri</h3><p>Yedi İP, liderler, 14 haftalık çizelge, başarı ölçütleri ve risk tablosu.</p><span class="etiket">plan</span></a>
 <a class="kart" href="teknik/1D_Arac_Dinamigi_Denklemler.html"><h3>Araç dinamiği ve kontrol</h3><p>Üçüncü mertebe model, ACC/CACC kanunları, Γ(s), gecikme-headway haritası ve simülasyon sonuçları.</p><span class="etiket">teknik</span></a>
+<a class="kart" href="teknik/Coklu_Oncul_ve_Olay_Senaryolari.html"><h3>Çok öncül ve olaylar</h3><p>Birden fazla öncülü dinleyen CACC, 12 olay senaryosu ve sonuç tablosu.</p><span class="etiket">teknik</span></a>
 <a class="kart" href="teknik/Gecikme_Deneyi_Sonuclari.html"><h3>Gecikme deneyi</h3><p>Kazanç taraması, Aşama A–C, simülasyon haritası, d₀ marjı, değişken gecikme sınırı, kontrol sinyali, Simulink doğrulaması; on şekil ve S1–S5 bazında öğrenilenler.</p><span class="etiket">teknik</span></a>
 <a class="kart" href="aciklama/Kod_Rehberi.html"><h3>Kod rehberi</h3><p>Hangi iş hangi dosyada, dosyalar nasıl bağlanıyor, neyi değiştirmek için nereye bakılır.</p><span class="etiket">aciklama</span></a>
+<a class="kart" href="aciklama/Arac_Modelleme_Aciklamasi.html"><h3>1D model kararı</h3><p>1D ile 2D/3D modellerin karşılaştırması; bu dönem ve bitirme ayrımı.</p><span class="etiket">aciklama</span></a>
+<a class="kart" href="literatur/Yenilikci_Fikirler_ve_Gelismeler.html"><h3>Literatür ve fikirler</h3><p>[1]–[11] özetleri, DOI'ler, yenilik fikirleri üç bantta.</p><span class="etiket">literatur</span></a>
+<a class="kart" href="KOM4321_Tasar%C4%B1m_Projesi.txt"><h3>Proje önerisi (txt)</h3><p>İlk öneri metni; konu, ekip ve kaynak numaraları için referans, güncel değil.</p><span class="etiket">kaynak</span></a>
 </div>
+
+<h2 id="ekip">👥 Ekip ve Görev Dağılımı<a class="capa" href="#ekip" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Üye</th><th>Sorumluluk</th><th>Depodaki durum</th></tr></thead>
+<tbody>
+<tr><td>Ceren Turğut</td><td>RoadRunner Scenario sahnesi ve aktörler; üçüncü mertebe araç modeli; RoadRunner–Simulink eş-simülasyon arayüzü; başlangıç koşulları ve veri loglama</td><td><span class="etiket kotu">Henüz notu/dosyası yok</span></td></tr>
+<tr><td>Furkan Karaketir</td><td>ACC/CACC kontrol algoritmaları; kazanç ayarı; time-headway taraması; ACC–CACC ve gecikme dayanımı karşılaştırmaları</td><td><span class="etiket iyi">Notlar ve ACC/CACC Simulink modelleri</span></td></tr>
+<tr><td>Sultan Ahmet Güzel</td><td>V2V sabit ve zamanla değişen gecikme modeli; string stability ölçütleri; otomatik metrikler, grafikler ve karşılaştırmalı sonuçlar</td><td><span class="etiket kotu">Henüz notu/dosyası yok</span></td></tr>
+</tbody>
+</table></div>
+
+<p>Ortak noktalar: araç modeli (Ceren) ile kontrolcü (Furkan), gecikme bloğu ve metrikler (Sultan) ile CACC modeli aynı Simulink dosyasında birleşir. Şu an <code>teknik/kodlar/CACC/</code> ve <code>teknik/kodlar/CACC_Coklu/</code> içindeki gecikme, metrik ve görselleştirme kısımları geçici olarak Furkan tarafından yazılmıştır; Sultan ve Ceren kendi bölümlerini buradan devralabilir.</p>
 
 <h2 id="ozet">🎯 Proje Özeti<a class="capa" href="#ozet" aria-label="Bağlantı">#</a></h2>
 
@@ -79,8 +103,8 @@
 <tr><td>Gecikme-headway haritası</td><td>Planlanan çıktı</td><td><code>CACC_yonetim.m</code> içinde analitik <code>sup|Γ(jω)|</code> haritası çiziliyor</td></tr>
 <tr><td>ACC string stability</td><td>Belirtilmemiş</td><td>Sınır <code>h ≥ 2τ + (1−2τKd)²/(4τKp)</code>; ara rapor kazançlarıyla 1.05 s, dondurulmuş kazançlarla (Kp = 1.0) 1.02 s. ACC örneği h = 1.2 s ile çalışıyor</td></tr>
 <tr><td>Görselleştirme</td><td>RoadRunner Scenario</td><td>Automated Driving Toolbox ile <code>drivingScenario</code> oynatması ve hazır Unreal sahnesinde MP4 video; RoadRunner entegrasyonu henüz yok</td></tr>
-<tr><td>Ek çalışma</td><td>Yok</td><td>Çok öncül dinleme ve olay senaryoları (bkz. <span>Çok öncül ve olaylar</span>)</td></tr>
-<tr><td>Model boyutu</td><td>1D</td><td>1D'de kalınması kararlaştırıldı, 2D bitirmeye bırakıldı (bkz. <span>1D model kararı</span>)</td></tr>
+<tr><td>Ek çalışma</td><td>Yok</td><td>Çok öncül dinleme ve olay senaryoları (bkz. <a href="teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>)</td></tr>
+<tr><td>Model boyutu</td><td>1D</td><td>1D'de kalınması kararlaştırıldı, 2D bitirmeye bırakıldı (bkz. <a href="aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>)</td></tr>
 <tr><td>Kaynaklar</td><td>[1]–[10]</td><td>[1]–[11]: ara rapora [11] Cantas et al. (2019), SAE Tech. Paper 2019-01-0496 eklendi. [1]–[8] künyeleri Crossref ile kontrol edildi; Naus 2010, Ploeg 2011/2014, Zheng 2016, Rajamani 2012 numarasız ek kaynak olarak eklendi</td></tr>
 <tr><td>Not biçimi</td><td>—</td><td>Notlar Markdown'dan HTML'e taşındı; ortak stil <code>ortak/</code>, şekiller <code>teknik/sekiller/</code> altında</td></tr>
 </tbody>
@@ -95,7 +119,7 @@
 <tr><td><code>KOM4321_Tasarım_Projesi.txt</code></td><td>İlk proje önerisi (eski, düzenlenmez)</td></tr>
 <tr><td><code>rapor/</code></td><td>Ara rapor Word dosyası (bölüm şablonu)</td></tr>
 <tr><td><code>plan/</code></td><td>Ara rapor planı, iş paketleri; kişisel planlar <code>Ad_Soyad_Eylem_Plani.html</code> olarak açılır</td></tr>
-<tr><td><code>teknik/</code></td><td>Denklem ve model notları; <code>kodlar/</code> MATLAB/Simulink (projenin tek Git deposu; seçili notların kopyası <code>kodlar/notlar/</code> içinde), <code>sekiller/</code> üretilen PNG'ler</td></tr>
+<tr><td><code>teknik/</code></td><td>Denklem ve model notları; <code>kodlar/</code> MATLAB/Simulink kodları, <code>sekiller/</code> üretilen PNG'ler</td></tr>
 <tr><td><code>aciklama/</code></td><td>Kavram, varsayım ve dönem kararı notları</td></tr>
 <tr><td><code>literatur/</code></td><td>Kaynak özetleri ve fikirler; <code>Yapilabilecekler_Literature_Katki.*</code> aynı konunun eski Word/PDF sürümü; <code>kaynaklar/</code> makale PDF'leri (telif nedeniyle paylaşılmaz)</td></tr>
 <tr><td><code>ortak/</code></td><td>Bütün sayfaların kullandığı <code>stil.css</code> ve <code>not.js</code></td></tr>
@@ -166,11 +190,11 @@ sekilleri_uret        % teknik/sekiller/*.png dosyalarını yeniden yazar</code>
 
 <h3 id="sirada">Sırada<a class="capa" href="#sirada" aria-label="Bağlantı">#</a></h3>
 <ul class="gorevler" data-ilerleme>
-<li><input type="checkbox" data-id="ara-rapor"><span><strong>Ara rapor, 30 Kasım 10:00</strong> — tüm ekip (bkz. <span>Ara rapor planı</span>)</span></li>
+<li><input type="checkbox" data-id="ara-rapor"><span><strong>Ara rapor, 30 Kasım 10:00</strong> — tüm ekip (bkz. <a href="plan/Ara_Rapor_Plani.html">Ara rapor planı</a>)</span></li>
 <li><input type="checkbox" data-id="hoca-bulusmasi"><span>Hoca buluşmasının (26–27 Ekim 2026) sonuçlarını notlara işlemek — tüm ekip</span></li>
-<li><input type="checkbox" data-id="roadrunner"><span>RoadRunner sahnesi ve Simulink eş-simülasyonu</span></li>
-<li><input type="checkbox" data-id="metrikler"><span>Gecikme modelini, metrikleri ve <code>teknik/kodlar/Gecikme/</code> betiklerini devralmak</span></li>
-<li><input type="checkbox" data-id="d0-marji"><span>S4'te d₀ marj ihlali için çözüm denemesi (durma mesafesine marj ya da düşük hızda Kp)</span></li>
+<li><input type="checkbox" data-id="roadrunner"><span>RoadRunner sahnesi ve Simulink eş-simülasyonu — Ceren</span></li>
+<li><input type="checkbox" data-id="metrikler"><span>Gecikme modelini, metrikleri ve <code>teknik/kodlar/Gecikme/</code> betiklerini devralmak — Sultan</span></li>
+<li><input type="checkbox" data-id="d0-marji"><span>S4'te d₀ marj ihlali için çözüm denemesi (durma mesafesine marj ya da düşük hızda Kp) — Furkan</span></li>
 <li><input type="checkbox" data-id="final-rapor"><span>Final rapor, sunum ve poster (12–14. hafta) — tüm ekip</span></li>
 </ul>
 

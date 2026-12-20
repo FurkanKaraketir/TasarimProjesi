@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İş Paketleri ve İş-Zaman Çizelgesi · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="Is_Paketleri.html" aria-current="page">İş paketleri</a>
+<a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
+<a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>İş Paketleri ve İş-Zaman Çizelgesi</h1>
+<ul class="kunye">
+<li><strong>Tarih:</strong> 20 Kasım 2026</li>
+<li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li>
+<li><strong>Kategori:</strong> plan</li>
+</ul>
+</header>
+
+<p>Ara raporun <strong>Project Management</strong> bölümünün kaynağıdır: iş paketleri (İP), sorumlular, yöntem sırası, kullanılan araçlar, bağımlılıklar, 14 haftalık çizelge, başarı ölçütleri ve risk yönetimi. Yöntemlerin ayrıntısı için <a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a> ve <a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a> notlarına bakılır.</p>
+
+<h2 id="acil">🚨 Acil İşler<a class="capa" href="#acil" aria-label="Bağlantı">#</a></h2>
+
+<ul class="gorevler" data-ilerleme>
+<li><input type="checkbox" data-id="onay"><span><span class="etiket yuksek">Yüksek</span> Bu sayfadaki İP listesini, liderleri ve haftaları ekipçe onaylamak — 22 Kasım</span></li>
+<li><input type="checkbox" data-id="hafta1"><span><span class="etiket yuksek">Yüksek</span> Dönemin 1. haftasının tarihini netleştirmek; çizelge şu an 28 Eylül 2026 varsayımıyla çiziliyor <mark class="dogrulanacak">doğrulanacak</mark> — 22 Kasım</span></li>
+<li><input type="checkbox" data-id="lisans"><span><span class="etiket yuksek">Yüksek</span> RoadRunner ve RoadRunner Scenario lisansının üç üyede çalıştığını denemek (İP5'in ön koşulu) — 25 Kasım</span></li>
+<li><input type="checkbox" data-id="devir"><span><span class="etiket orta">Orta</span> Furkan'ın yazdığı gecikme ve metrik kodunu Sultan'a, araç modelini Ceren'e devretmek için bir çalışma oturumu — 27 Kasım</span></li>
+<li><input type="checkbox" data-id="word"><span><span class="etiket orta">Orta</span> Çizelgeyi ve tabloları rapor şablonuna aktarmak — 28 Kasım</span></li>
+</ul>
+
+<h2 id="ozet">🧩 İş Paketleri Özeti<a class="capa" href="#ozet" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>İP</th><th>Başlık</th><th>Lider</th><th>Ekip üyeleri</th><th>Hafta</th><th>Durum</th></tr></thead>
+<tbody>
+<tr><td>İP1</td><td>Literatür taraması ve problem tanımı</td><td>Furkan</td><td>Sultan, Ceren</td><td class="sayi">1–4</td><td><span class="etiket iyi">tamam</span></td></tr>
+<tr><td>İP2</td><td>Araç modeli ve konvoy simülasyon altyapısı</td><td>Ceren</td><td>Furkan</td><td class="sayi">3–9</td><td><span class="etiket iyi">tamam; devir bekliyor</span></td></tr>
+<tr><td>İP3</td><td>ACC/CACC kontrolcü tasarımı ve kazanç ayarı</td><td>Furkan</td><td>Sultan</td><td class="sayi">5–11</td><td><span class="etiket iyi">kazançlar donduruldu (3 Aralık)</span></td></tr>
+<tr><td>İP4</td><td>V2V haberleşme gecikmesi modeli</td><td>Sultan</td><td>Furkan</td><td class="sayi">6–11</td><td><span class="etiket iyi">tamam; testler geçiyor</span></td></tr>
+<tr><td>İP5</td><td>RoadRunner Scenario sahnesi, eş-simülasyon ve demo</td><td>Ceren</td><td>Furkan</td><td class="sayi">8–13</td><td><span class="etiket kotu">başlamadı</span></td></tr>
+<tr><td>İP6</td><td>Senaryolar, string stability analizi ve gecikme-headway haritası</td><td>Sultan</td><td>Furkan, Ceren</td><td class="sayi">9–13</td><td><span class="etiket iyi">sonuçlar ve iki harita hazır</span></td></tr>
+<tr><td>İP7</td><td>Raporlama ve sunum</td><td>Ceren</td><td>Furkan, Sultan</td><td class="sayi">8–9, 12–14</td><td><span class="etiket orta">final rapor, sunum ve poster sırada</span></td></tr>
+</tbody>
+</table></div>
+
+<p>Liderlik dağılımı: Furkan 2 (İP1, İP3), Sultan 2 (İP4, İP6), Ceren 3 (İP2, İP5, İP7; takım lideri olduğu için raporlama da ondadır). Her üye en az iki İP'de ekip üyesidir. Ağırlık, öneri metnindeki görev dağılımıyla aynıdır: Ceren araç modeli ve RoadRunner, Furkan kontrol, Sultan gecikme ve metrikler.</p>
+
+<h2 id="cizelge">📅 İş-Zaman Çizelgesi<a class="capa" href="#cizelge" aria-label="Bağlantı">#</a></h2>
+
+<p>Dolu hücre İP'nin çalışıldığı haftadır; yeşil tonlu hücreler geçmiş haftalardır. ◆ kilometre taşıdır. Geçerli hafta sarı sütunla gösterilir: <strong id="bu-hafta">—</strong>.</p>
+
+<div class="tablo"><table class="cizelge" data-baslangic="2026-09-28">
+<thead><tr><th>İş paketi</th><th data-hafta="1">1</th><th data-hafta="2">2</th><th data-hafta="3">3</th><th data-hafta="4">4</th><th data-hafta="5">5</th><th data-hafta="6">6</th><th data-hafta="7">7</th><th data-hafta="8">8</th><th data-hafta="9">9</th><th data-hafta="10">10</th><th data-hafta="11">11</th><th data-hafta="12">12</th><th data-hafta="13">13</th><th data-hafta="14">14</th></tr></thead>
+<tbody>
+<tr><td><a href="#ip1">İP1</a>: Literatür taraması ve problem tanımı<small>Lider: Furkan · Ekip: Sultan, Ceren</small></td><td data-hafta="1" class="dolu" title="İP1 · 1. hafta"></td><td data-hafta="2" class="dolu" title="İP1 · 2. hafta"></td><td data-hafta="3" class="dolu" title="İP1 · 3. hafta"></td><td data-hafta="4" class="dolu" title="İP1 · 4. hafta"></td><td data-hafta="5"></td><td data-hafta="6"></td><td data-hafta="7"></td><td data-hafta="8"></td><td data-hafta="9"></td><td data-hafta="10"></td><td data-hafta="11"></td><td data-hafta="12"></td><td data-hafta="13"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip2">İP2</a>: Araç modeli ve simülasyon altyapısı<small>Lider: Ceren · Ekip: Furkan</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3" class="dolu" title="İP2 · 3. hafta"></td><td data-hafta="4" class="dolu" title="İP2 · 4. hafta"></td><td data-hafta="5" class="dolu" title="İP2 · 5. hafta"></td><td data-hafta="6" class="dolu" title="İP2 · 6. hafta"></td><td data-hafta="7" class="dolu" title="İP2 · 7. hafta"></td><td data-hafta="8" class="dolu" title="İP2 · 8. hafta"></td><td data-hafta="9" class="dolu" title="İP2 · 9. hafta"></td><td data-hafta="10"></td><td data-hafta="11"></td><td data-hafta="12"></td><td data-hafta="13"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip3">İP3</a>: ACC/CACC kontrolcü ve kazanç ayarı<small>Lider: Furkan · Ekip: Sultan</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3"></td><td data-hafta="4"></td><td data-hafta="5" class="dolu" title="İP3 · 5. hafta"></td><td data-hafta="6" class="dolu" title="İP3 · 6. hafta"></td><td data-hafta="7" class="dolu" title="İP3 · 7. hafta"></td><td data-hafta="8" class="dolu" title="İP3 · 8. hafta"></td><td data-hafta="9" class="dolu" title="İP3 · 9. hafta"></td><td data-hafta="10" class="dolu" title="İP3 · 10. hafta"></td><td data-hafta="11" class="dolu" title="İP3 · 11. hafta"></td><td data-hafta="12"></td><td data-hafta="13"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip4">İP4</a>: V2V gecikme modeli<small>Lider: Sultan · Ekip: Furkan</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3"></td><td data-hafta="4"></td><td data-hafta="5"></td><td data-hafta="6" class="dolu" title="İP4 · 6. hafta"></td><td data-hafta="7" class="dolu" title="İP4 · 7. hafta"></td><td data-hafta="8" class="dolu" title="İP4 · 8. hafta"></td><td data-hafta="9" class="dolu" title="İP4 · 9. hafta"></td><td data-hafta="10" class="dolu" title="İP4 · 10. hafta"></td><td data-hafta="11" class="dolu" title="İP4 · 11. hafta"></td><td data-hafta="12"></td><td data-hafta="13"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip5">İP5</a>: RoadRunner sahnesi ve eş-simülasyon<small>Lider: Ceren · Ekip: Furkan</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3"></td><td data-hafta="4"></td><td data-hafta="5"></td><td data-hafta="6"></td><td data-hafta="7"></td><td data-hafta="8" class="dolu" title="İP5 · 8. hafta"></td><td data-hafta="9" class="dolu" title="İP5 · 9. hafta"></td><td data-hafta="10" class="dolu" title="İP5 · 10. hafta"></td><td data-hafta="11" class="dolu" title="İP5 · 11. hafta"></td><td data-hafta="12" class="dolu" title="İP5 · 12. hafta"></td><td data-hafta="13" class="dolu" title="İP5 · 13. hafta"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip6">İP6</a>: Senaryolar, string stability, harita<small>Lider: Sultan · Ekip: Furkan, Ceren</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3"></td><td data-hafta="4"></td><td data-hafta="5"></td><td data-hafta="6"></td><td data-hafta="7"></td><td data-hafta="8"></td><td data-hafta="9" class="dolu" title="İP6 · 9. hafta"></td><td data-hafta="10" class="dolu" title="İP6 · 10. hafta"></td><td data-hafta="11" class="dolu" title="İP6 · 11. hafta"></td><td data-hafta="12" class="dolu" title="İP6 · 12. hafta"></td><td data-hafta="13" class="dolu" title="İP6 · 13. hafta"></td><td data-hafta="14"></td></tr>
+<tr><td><a href="#ip7">İP7</a>: Raporlama ve sunum<small>Lider: Ceren · Ekip: Furkan, Sultan</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3"></td><td data-hafta="4"></td><td data-hafta="5"></td><td data-hafta="6"></td><td data-hafta="7"></td><td data-hafta="8" class="dolu" title="İP7 · 8. hafta"></td><td data-hafta="9" class="dolu" title="İP7 · 9. hafta"></td><td data-hafta="10"></td><td data-hafta="11"></td><td data-hafta="12" class="dolu" title="İP7 · 12. hafta"></td><td data-hafta="13" class="dolu" title="İP7 · 13. hafta"></td><td data-hafta="14" class="dolu" title="İP7 · 14. hafta"></td></tr>
+<tr><td>Kilometre taşları<small>K1–K6, tablo aşağıda</small></td><td data-hafta="1"></td><td data-hafta="2"></td><td data-hafta="3" class="kilometre" title="K1 Öneri">◆</td><td data-hafta="4"></td><td data-hafta="5"></td><td data-hafta="6"></td><td data-hafta="7" class="kilometre" title="K2 Modeller">◆</td><td data-hafta="8"></td><td data-hafta="9" class="kilometre" title="K3 Ara rapor">◆</td><td data-hafta="10"></td><td data-hafta="11" class="kilometre" title="K4 Dondurma">◆</td><td data-hafta="12"></td><td data-hafta="13" class="kilometre" title="K5 Sonuçlar">◆</td><td data-hafta="14" class="kilometre" title="K6 Final">◆</td></tr>
+</tbody>
+</table></div>
+
+<div class="tablo"><table>
+<thead><tr><th>Kilometre taşı</th><th>Hafta</th><th>Bağlı İP</th><th>Kanıt</th></tr></thead>
+<tbody>
+<tr><td>K1: Proje önerisi ve kaynak listesi</td><td class="sayi">3</td><td>İP1</td><td><code>KOM4321_Tasarım_Projesi.txt</code></td></tr>
+<tr><td>K2: ACC ve CACC konvoy modelleri çalışıyor</td><td class="sayi">7</td><td>İP2, İP3</td><td><code>teknik/kodlar/ACC</code>, <code>teknik/kodlar/CACC</code></td></tr>
+<tr><td>K3: Ara rapor teslimi (30 Kasım, 10:00)</td><td class="sayi">9</td><td>İP7</td><td><a href="Ara_Rapor_Plani.html">Ara rapor planı</a></td></tr>
+<tr><td>K4: Kazançlar ve gecikme modeli dondurulur</td><td class="sayi">11</td><td>İP3, İP4</td><td>Parametre tablosu, test vakaları</td></tr>
+<tr><td>K5: S1–S5 sonuçları, harita ve RoadRunner demosu</td><td class="sayi">13</td><td>İP5, İP6</td><td>Otomatik tablolar, video</td></tr>
+<tr><td>K6: Final rapor ve sunum</td><td class="sayi">14</td><td>İP7</td><td>Teslim tarihi <mark class="dogrulanacak">doğrulanacak</mark></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="ayrinti">📋 İş Paketlerinin Ayrıntısı<a class="capa" href="#ayrinti" aria-label="Bağlantı">#</a></h2>
+
+<p>Her İP'de yöntemler uygulanma sırasıyla yazılmıştır ve ara raporun Methodology bölümündeki alt başlıklarla aynı sıradadır.</p>
+
+<h3 id="ip1">İP1 — Literatür taraması ve problem tanımı<a class="capa" href="#ip1" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 1–4</span> <span class="etiket">Lider: Furkan</span> <span class="etiket">Ekip: Sultan, Ceren</span> <span class="etiket iyi">tamam</span></p>
+<p><strong>Amaç:</strong> CACC, string stability ve V2V gecikmesi üzerine 2021–2025 literatürünü taramak, araştırma sorularını ve projenin farkını belirlemek.</p>
+<ol>
+<li>IEEE Xplore ve Scopus'ta anahtar kelime taraması; Q1 dergi ve IEEE ITSC filtresi.</li>
+<li>Kaynak özetleri: katkı ve projede kullanım ([1]–[8]); künyelerin Crossref ile kontrolü.</li>
+<li>Temel kaynaklar (Naus 2010, Ploeg 2011/2014, Rajamani 2012) ile kavramsal çerçeve.</li>
+<li>Araştırma soruları ve "projenin farkı" tablosu.</li>
+</ol>
+<p><strong>Araçlar:</strong> Üniversite kütüphane erişimi, Crossref; tüm ekip, 1–4. haftalar.<br>
+<strong>Çıktı:</strong> <a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a> notu, proje önerisi.<br>
+<strong>Bağımlılık:</strong> Yok; İP2–İP6'nın başlangıç noktasıdır.</p>
+</article>
+
+<h3 id="ip2">İP2 — Araç modeli ve konvoy simülasyon altyapısı<a class="capa" href="#ip2" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 3–9</span> <span class="etiket">Lider: Ceren</span> <span class="etiket">Ekip: Furkan</span> <span class="etiket iyi">tamam; devir bekliyor</span></p>
+<p><strong>Amaç:</strong> 1 lider + 3 takipçili konvoyun üçüncü mertebe, aktüatör gecikmeli boyuna modelini Simulink'te kurmak ve doğrulamak.</p>
+<ol>
+<li>Tek araç modeli <code>τ·ȧ + a = u</code>; basamak cevabıyla doğrulama.</li>
+<li>Konvoy: konum, mesafe <code>dᵢ</code>, sabit time-headway politikası, başlangıç koşulları.</li>
+<li>Liderin hız profili ve aktüatör gecikmesi (lider de τ gecikmeli olacak mı kararı).</li>
+<li>Veri loglama ve yönetim dosyası yapısı (parametre → simülasyon → metrik).</li>
+<li>Heterojen τᵢ seçeneği (zaman kalırsa).</li>
+</ol>
+<p><strong>Araçlar:</strong> MATLAB R2026b, Simulink; Ceren ve Furkan, kendi bilgisayarlarında, 3–9. haftalar.<br>
+<strong>Çıktı:</strong> <code>ACC_konvoy.slx</code>, <code>CACC_konvoy.slx</code>, eksik <code>acc_model_olustur.m</code> / <code>cacc_model_olustur.m</code> yardımcıları.<br>
+<strong>Bağımlılık:</strong> İP1 sonrası başlar. İP3, İP4 ve İP5 bu modelin üzerine kurulur; arayüz (giriş/çıkış sinyalleri) 9. haftada dondurulur.</p>
+</article>
+
+<h3 id="ip3">İP3 — ACC/CACC kontrolcü tasarımı ve kazanç ayarı<a class="capa" href="#ip3" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 5–11</span> <span class="etiket">Lider: Furkan</span> <span class="etiket">Ekip: Sultan</span> <span class="etiket iyi">kazançlar donduruldu</span></p>
+<p><strong>Amaç:</strong> ACC tabanını ve V2V feedforward'lı CACC'yi aynı h altında karşılaştırılabilir biçimde tasarlamak.</p>
+<ol>
+<li>ACC: <code>u = Kp·e + Kd·Δv</code>; analitik string stability sınırı ile h seçimi.</li>
+<li>CACC: feedforward yapısı seçimi (ölçülen <code>a</code> ya da istenen <code>u</code>; gerekirse Ploeg filtresi).</li>
+<li>Kazanç ızgara taraması (Kp, Kd, Kf) ve <code>sup|Γ(jω)|</code> ile eleme.</li>
+<li>Time-headway taraması ve ACC–CACC karşılaştırması.</li>
+<li>Çok öncül yapı (ek çalışma, mevcut).</li>
+</ol>
+<p><strong>Araçlar:</strong> MATLAB, Simulink, Control System Toolbox (<code>tf</code>, <code>freqresp</code>); Furkan, 5–11. haftalar.<br>
+<strong>Çıktı:</strong> Kazanç tablosu, ACC–CACC karşılaştırma grafikleri, seçilen yapının gerekçesi.<br>
+<strong>Bağımlılık:</strong> İP2'nin araç modeli gerekir. Kazançlar 11. haftada dondurulmadan İP6'nın nihai taramaları başlamaz.</p>
+</article>
+
+<h3 id="ip4">İP4 — V2V haberleşme gecikmesi modeli<a class="capa" href="#ip4" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 6–11</span> <span class="etiket">Lider: Sultan</span> <span class="etiket">Ekip: Furkan</span> <span class="etiket iyi">tamam</span></p>
+<p><strong>Amaç:</strong> Sabit ve zamanla değişen V2V gecikmesini doğrulanmış bloklarla modele eklemek.</p>
+<ol>
+<li>Aşama A: sabit gecikme, <code>τc = 0, 25, 50, 100, 150, 200 ms</code> (Transport Delay).</li>
+<li>Aşama B: parça-parça sabit <code>τc(t)</code>, aynı ortalama ile (Variable Time Delay); paket sırası bozulmasın.</li>
+<li>Küçük test vakaları: bilinen girişte gecikmenin ölçülmesi.</li>
+<li>İsteğe bağlı: paket kaybı ve ACC'ye düşüş (çok öncül modelinde mevcut).</li>
+</ol>
+<p><strong>Araçlar:</strong> Simulink; Sultan, 6–11. haftalar. Mevcut kod: <code>teknik/kodlar/CACC/CACC_yonetim.m</code> (bölüm 2).<br>
+<strong>Çıktı:</strong> Gecikme alt sistemi ve test raporu.<br>
+<strong>Bağımlılık:</strong> İP2 modeline takılır; İP3 ile paralel yürür. İP6'nın S5 senaryosu bunu bekler.</p>
+</article>
+
+<h3 id="ip5">İP5 — RoadRunner Scenario sahnesi, eş-simülasyon ve demo<a class="capa" href="#ip5" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 8–13</span> <span class="etiket">Lider: Ceren</span> <span class="etiket">Ekip: Furkan</span> <span class="etiket kotu">başlamadı</span></p>
+<p><strong>Amaç:</strong> Konvoyu RoadRunner Scenario'da görselleştirmek ve Simulink ile eş-simülasyonda koşturmak.</p>
+<ol>
+<li>Düz yol (gerekirse hafif viraj) ve tek şerit sahnesi; 4 araç aktörü.</li>
+<li>Senaryo akışı: başlangıç konumları, lider profili.</li>
+<li>Simulink–RoadRunner arayüzü (MathWorks platooning örneği [9] temel alınır).</li>
+<li>S2 ve S4 için demo videosu.</li>
+</ol>
+<p><strong>Araçlar:</strong> RoadRunner, RoadRunner Scenario, Automated Driving Toolbox; Ceren, 8–13. haftalar. Lisans durumu <mark class="dogrulanacak">doğrulanacak</mark>.<br>
+<strong>Çıktı:</strong> RoadRunner projesi, eş-simülasyon modeli, video.<br>
+<strong>Bağımlılık:</strong> İP2 arayüzünün donması (9. hafta). Gecikirse B planı: mevcut <code>drivingScenario</code> ve Unreal görselleştirmesi (risk tablosu R1).</p>
+</article>
+
+<h3 id="ip6">İP6 — Senaryolar, string stability analizi ve gecikme-headway haritası<a class="capa" href="#ip6" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 9–13</span> <span class="etiket">Lider: Sultan</span> <span class="etiket">Ekip: Furkan, Ceren</span> <span class="etiket iyi">sonuçlar ve iki harita hazır</span></p>
+<p><strong>Amaç:</strong> Üç araştırma sorusunu aynı metrik setiyle sayısal olarak cevaplamak.</p>
+<ol>
+<li>S1–S5 senaryolarının otomatik koşturulması (ACC ve CACC, her <code>τc</code> için).</li>
+<li>Metrikler: RMSE ve maksimum mesafe hatası, hız hatası, jerk, yerleşme süresi, minimum mesafe, tepe oranları.</li>
+<li>Frekans alanı: <code>sup|Γ(jω)| ≤ 1</code>; analitik h–τc haritası.</li>
+<li>Simülasyonla haritanın analitik sınırla karşılaştırılması.</li>
+<li>Sabit ve aynı ortalamalı değişken gecikmenin karşılaştırılması.</li>
+</ol>
+<p><strong>Araçlar:</strong> MATLAB (Simulink gerektirmeyen tarama için <code>teknik/kodlar/CACC_Coklu</code> modeli); Sultan, 9–13. haftalar.<br>
+<strong>Çıktı:</strong> Otomatik tablo ve grafikler, harita, araştırma sorularına cevaplar.<br>
+<strong>Bağımlılık:</strong> İP3 kazançları ve İP4 gecikme modeli dondurulduktan (11. hafta) sonra nihai sonuçlar alınır; 9–11. haftalar betik ve metrik hazırlığıdır.</p>
+</article>
+
+<h3 id="ip7">İP7 — Raporlama ve sunum<a class="capa" href="#ip7" aria-label="Bağlantı">#</a></h3>
+<article class="kart">
+<p><span class="etiket">Hafta 8–9, 12–14</span> <span class="etiket">Lider: Ceren</span> <span class="etiket">Ekip: Furkan, Sultan</span> <span class="etiket orta">final rapor sırada</span></p>
+<p><strong>Amaç:</strong> Ara raporu, final raporu ve sunumu zamanında ve şablona uygun teslim etmek.</p>
+<ol>
+<li>Ara rapor: bölüm dağılımı ve takvim <a href="Ara_Rapor_Plani.html">Ara rapor planı</a>'nda.</li>
+<li>Hoca geri bildiriminin İP'lere işlenmesi.</li>
+<li>Final rapor: sonuçlar, tartışma, bitirme önerisi.</li>
+<li>Sunum ve demo provası.</li>
+</ol>
+<p><strong>Araçlar:</strong> Word, PowerPoint, Git/GitHub; tüm ekip.<br>
+<strong>Çıktı:</strong> Ara rapor, final rapor, sunum.<br>
+<strong>Bağımlılık:</strong> Final rapor İP5 ve İP6 çıktılarını bekler.</p>
+</article>
+
+<h2 id="bagimlilik">🔗 Bağımlılıklar<a class="capa" href="#bagimlilik" aria-label="Bağlantı">#</a></h2>
+
+<svg class="diyagram" viewBox="0 0 760 230" role="img" aria-label="İş paketleri arasındaki bağımlılıklar">
+<defs><marker id="ok-ucu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--soluk)"/></marker></defs>
+<rect class="kutu" x="10" y="90" width="100" height="50" rx="8"/><text x="60" y="120" text-anchor="middle">İP1</text>
+<rect class="kutu" x="160" y="90" width="110" height="50" rx="8"/><text x="215" y="112" text-anchor="middle">İP2</text><text class="soluk" x="215" y="129" text-anchor="middle">araç modeli</text>
+<rect class="kutu" x="330" y="10" width="120" height="50" rx="8"/><text x="390" y="32" text-anchor="middle">İP3</text><text class="soluk" x="390" y="49" text-anchor="middle">kontrolcü</text>
+<rect class="kutu" x="330" y="90" width="120" height="50" rx="8"/><text x="390" y="112" text-anchor="middle">İP4</text><text class="soluk" x="390" y="129" text-anchor="middle">gecikme</text>
+<rect class="kutu" x="330" y="170" width="120" height="50" rx="8"/><text x="390" y="192" text-anchor="middle">İP5</text><text class="soluk" x="390" y="209" text-anchor="middle">RoadRunner</text>
+<rect class="kutu" x="510" y="50" width="110" height="50" rx="8"/><text x="565" y="72" text-anchor="middle">İP6</text><text class="soluk" x="565" y="89" text-anchor="middle">analiz</text>
+<rect class="kutu" x="660" y="110" width="90" height="50" rx="8"/><text x="705" y="132" text-anchor="middle">İP7</text><text class="soluk" x="705" y="149" text-anchor="middle">rapor</text>
+<line class="ok" x1="110" y1="115" x2="158" y2="115"/>
+<path class="ok" d="M270,105 C300,105 300,35 328,35"/>
+<line class="ok" x1="270" y1="115" x2="328" y2="115"/>
+<path class="ok" d="M270,125 C300,125 300,195 328,195"/>
+<path class="ok" d="M450,35 C480,35 480,70 508,70"/>
+<path class="ok" d="M450,115 C480,115 480,85 508,85"/>
+<path class="ok" d="M620,75 C645,75 645,125 658,125"/>
+<path class="ok" d="M450,195 C600,195 640,150 658,145"/>
+</svg>
+
+<ul>
+<li>İP3 ve İP4 paralel yürür; ikisi de İP2'nin araç modeline takılır.</li>
+<li>İP6'nın nihai sonuçları, kazançlar ve gecikme modeli 11. haftada dondurulmadan alınmaz.</li>
+<li>İP5, İP2'nin giriş/çıkış arayüzü 9. haftada dondurulunca eş-simülasyona geçer; sahne çizimi daha önce başlayabilir.</li>
+<li>Kritik yol: İP2 → İP3 → İP6 → İP7. Bu zincirdeki bir haftalık kayma final teslimini doğrudan etkiler.</li>
+</ul>
+
+<h2 id="basari">✅ Başarı Ölçütleri<a class="capa" href="#basari" aria-label="Bağlantı">#</a></h2>
+
+<p>Ölçütler hedeftir; "mevcut durum" sütunu kodun 20 Kasım 2026 çıktısından alınmıştır (bkz. <a href="../teknik/1D_Arac_Dinamigi_Denklemler.html#simulasyon-sonucu-kodun-varsayilan-parametreleri">simülasyon sonucu</a>).</p>
+
+<div class="tablo"><table>
+<thead><tr><th>İP</th><th>Hedef</th><th>Başarı ölçütü</th><th>Mevcut durum</th></tr></thead>
+<tbody>
+<tr><td>İP1</td><td>Güncel ve doğrulanmış literatür tabanı</td><td>2021–2025 arası en az 8 kaynak özetlenmiş, künyeleri doğrulanmış; 3 araştırma sorusu yazılmış</td><td><span class="etiket iyi">8 kaynak, Crossref ile kontrol edildi</span></td></tr>
+<tr><td>İP2</td><td>Doğrulanmış konvoy modeli</td><td>Tek araç basamak cevabı t = τ'da son değerin %63'üne ulaşır (±%2); Simulink modeli ile bağımsız MATLAB modeli arasındaki fark 1e-6'dan küçük; model .slx olmadan yardımcı betikle yeniden kurulabilir</td><td><span class="etiket iyi">geçti: a(τ) %63.3; fark 3.6e-15 m; <code>konvoy_model_olustur.m</code> modelleri farksız kuruyor; lider gecikmeli</span></td></tr>
+<tr><td>İP3</td><td>String-stable ve ACC'den üstün CACC</td><td>ACC seçilen h'de <code>sup|Γ| ≤ 1</code>; CACC h ≤ 0.6 s ve τc = 100 ms'de bütün takipçilerde (T1 dahil, lider gecikmeli) <code>sup|Γ| ≤ 1</code>; aynı h'de CACC toplam RMSE(e) ACC'den en az %40 düşük</td><td><span class="etiket iyi">geçti: Kp = 1.0, Kd = 0.8, Kf = 0.8; ACC sınırı 1.02 s; CACC sup|Γ| = 1.000 (T1 dahil); S2 RMSE −%71</span></td></tr>
+<tr><td>İP4</td><td>Doğrulanmış gecikme modeli</td><td>6 sabit τc değeri ve en az 1 zamanla değişen τc(t) senaryosu; test vakasında ölçülen gecikme hatası 1 simülasyon adımından (0.01 s) küçük</td><td><span class="etiket iyi">geçti: rampa/basamak hatası ≤ 0.01 s, σ(t) azalmıyor; en yeni mesaj kuralı Simulink'te</span></td></tr>
+<tr><td>İP5</td><td>Görsel demo</td><td>RoadRunner'da 1 + 3 araç, Simulink'ten gelen konumlarla oynuyor; S2 ve S4 için video; aktör konumu ile Simulink konumu arasındaki fark 0.1 m'den küçük</td><td><span class="etiket kotu">yok; Unreal videosu B planı olarak hazır</span></td></tr>
+<tr><td>İP6</td><td>Araştırma sorularına sayısal cevap</td><td>S1–S5 × {ACC, CACC} × 6 τc sonuçları tek komutla tabloya dökülüyor; simülasyonla bulunan string stability sınırı analitik haritadan en fazla bir ızgara adımı (Δh = 0.1 s veya Δτc = 25 ms) sapıyor; sabit/değişken gecikme farkı yüzde olarak raporlanıyor</td><td><span class="etiket orta">tek komut ve yüzde farklar var; sınır ölçütü eşik eşleşmiş biçimde geçti, katı biçimde 225 ms'de kaldı (bkz. <a href="../teknik/Gecikme_Deneyi_Sonuclari.html#harita-simulasyon">harita</a>)</span></td></tr>
+<tr><td>İP7</td><td>Zamanında ve eksiksiz teslim</td><td>Ara rapor en az 20 sayfa, 30 Kasım 2026 10:00'dan önce; kırmızı notlar silinmiş; final rapor ve sunum son tarihten önce</td><td><span class="etiket orta">ara rapor hazırlandı (29 Kasım); final rapor ve sunum sırada</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="risk">⚠️ Risk Yönetimi<a class="capa" href="#risk" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>No</th><th>İP</th><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem (B planı)</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>İP5</td><td>RoadRunner lisansı veya eş-simülasyon kurulumu zamanında çalışmaz</td><td><span class="etiket orta">orta</span></td><td><span class="etiket orta">orta</span></td><td>Görselleştirme mevcut <code>drivingScenario</code> ve Unreal videosuyla yapılır; RoadRunner sahnesi yalnızca oynatma için kullanılır. Ana sonuçlar Simulink'ten geldiği için hedeflerden sapma olmaz.</td></tr>
+<tr><td>R2</td><td>İP3</td><td>Küçük h'de bütün takipçilerde string-stable kazanç bulunamaz (T1'de sup|Γ| > 1)</td><td><span class="etiket orta">orta</span></td><td><span class="etiket yuksek">yüksek</span></td><td>İstenen ivme <code>u</code> ile Ploeg yapısı ve filtre; liderin aktüatör gecikmesi modele eklenir; gerekirse h büyütülür ve minimum h sonuç olarak raporlanır.</td></tr>
+<tr><td>R3</td><td>İP2, İP4</td><td>Kodun tek kişide toplanması; devirde gecikme veya iş yükü dengesizliği</td><td><span class="etiket yuksek">yüksek</span></td><td><span class="etiket orta">orta</span></td><td>27 Kasım'a kadar devir oturumu; yönetim dosyaları ve notlar ortak; her İP'nin ikinci bir ekip üyesi vardır.</td></tr>
+<tr><td>R4</td><td>İP2</td><td><code>.slx</code> bozulur veya sürüm çakışması olur; model yardımcı betikleri eksik</td><td><span class="etiket orta">orta</span></td><td><span class="etiket orta">orta</span></td><td>Git/GitHub; her <code>.slx</code>'in tek sahibi; <code>acc_model_olustur.m</code> ve <code>cacc_model_olustur.m</code> yazılır.</td></tr>
+<tr><td>R5</td><td>İP4</td><td>Değişken gecikmede paket sırası bozulur, sonuç fiziksel olmaz</td><td><span class="etiket iyi">düşük</span></td><td><span class="etiket orta">orta</span></td><td>Parça-parça sabit gecikme (tutma süresi 0.5 s) kullanılır; test vakasıyla kontrol edilir.</td></tr>
+<tr><td>R6</td><td>İP6</td><td>Analitik harita ile simülasyon sonuçları uyuşmaz</td><td><span class="etiket orta">orta</span></td><td><span class="etiket orta">orta</span></td><td>Fark nedenleri (lider dinamiği, doyma, özdeş araç varsayımı) ayrı incelenir; T1 ayrıca raporlanır; <code>lider_lag = 1</code> seçeneği kullanılır.</td></tr>
+<tr><td>R7</td><td>İP6</td><td>Parametrik tarama çok uzun sürer</td><td><span class="etiket iyi">düşük</span></td><td><span class="etiket orta">orta</span></td><td>Tarama Simulink gerektirmeyen <code>CACC_Coklu</code> modeliyle yapılır (Simulink ile ~1e-14 uyumlu); Simulink yalnızca seçilen noktalarda koşturulur.</td></tr>
+<tr><td>R8</td><td>İP7</td><td>Sınav dönemi ve diğer dersler raporla çakışır</td><td><span class="etiket yuksek">yüksek</span></td><td><span class="etiket orta">orta</span></td><td>Bölüm sorumluları ve ara tarihler; teslimden en az bir gün önce tam taslak; son saate bırakılmaz.</td></tr>
+<tr><td>R9</td><td>Tümü</td><td>Bir ekip üyesi hastalık vb. nedenle bir süre çalışamaz</td><td><span class="etiket iyi">düşük</span></td><td><span class="etiket yuksek">yüksek</span></td><td>Her İP'de ikinci üye işi sürdürebilecek durumdadır; haftalık kısa durum toplantısı.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="basari-kriteri">🎯 Bu Planın Başarı Kriteri<a class="capa" href="#basari-kriteri" aria-label="Bağlantı">#</a></h2>
+
+<ul class="gorevler">
+<li><input type="checkbox" data-id="k-onay"><span>İP listesi, liderler ve haftalar üç üye tarafından onaylandı</span></li>
+<li><input type="checkbox" data-id="k-denge"><span>Her üye en az bir İP'nin lideri ve en az iki İP'nin üyesi</span></li>
+<li><input type="checkbox" data-id="k-rapor"><span>Çizelge, başarı ölçütü ve risk tabloları ara raporun Project Management bölümüne aktarıldı</span></li>
+<li><input type="checkbox" data-id="k-guncel"><span>Durum sütunları her hafta güncelleniyor</span></li>
+</ul>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>
