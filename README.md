@@ -12,7 +12,7 @@
 | `ACC/` | `ACC_yonetim.m` (parametre + simülasyon + metrik), `ACC_konvoy.slx` (lider gecikmeli), `acc_model_olustur.m`, `ACC_gorsellestirme.m` | Simulink |
 | `CACC/` | `CACC_yonetim.m` (ACC/CACC karşılaştırması, sabit/değişken gecikme, gecikme-headway haritası), `CACC_konvoy.slx` (lider aktüatör gecikmesi `lider_lag`, en yeni mesaj kuralı `en_yeni_mesaj`), `cacc_model_olustur.m`, `cacc_dogrulama.m` (İP2/İP4 kabul testleri ve kurulum betiklerinin denetimi), `CACC_gorsellestirme.m` | Simulink (R2026b) |
 | `CACC_Coklu/` | Simulink gerektirmeyen çok öncül modeli ve olay senaryoları; `coklu_olay_sim.m` toplu koşuların modelidir (Simulink ile 1e-15 m içinde aynı). Çok öncül betikleri kendi kazançlarını kullanır (ek çalışma) | Yalnızca MATLAB |
-| `Gecikme/` | `kazanc_taramasi.m` (İP3, 378 set), `gecikme_deneyi.m` (Aşama A sabit `tauc` = 0–200 ms, Aşama B S5 10 tohum ve sınıra yakın noktalar, Aşama C feedforward süzgeci), `harita_simulasyon.m` (İP6, 208 noktalı simülasyon haritası ve analitik sınırla karşılaştırma), `d0_marj_incelemesi.m`, `gecikme_sekilleri.m` (sekiz rapor şekli). Ortak fonksiyonlar `konvoy_*.m`, `h_sinirlari.m`. Tablolar `Gecikme/sonuclar/` altına CSV/MAT | Yalnızca MATLAB |
+| `Gecikme/` | `kazanc_taramasi.m` (İP3, 378 set), `gecikme_deneyi.m` (Aşama A sabit `tauc` = 0–200 ms, Aşama B S5 10 tohum ve sınıra yakın noktalar, Aşama C feedforward süzgeci), `harita_simulasyon.m` (İP6, 208 noktalı simülasyon haritası ve analitik sınırla karşılaştırma), `d0_marj_incelemesi.m`, `degisken_gecikme_siniri.m` (değişken gecikmede string stability sınırı, ~30 dakika), `kontrol_sinyali.m` (kontrol komutunun uç değerleri ve sınırlara uzaklığı), `gecikme_sekilleri.m` (on rapor şekli). Ortak fonksiyonlar `konvoy_*.m`, `h_sinirlari.m`, `ham_komut.m`. Tablolar `Gecikme/sonuclar/` altına CSV/MAT | Yalnızca MATLAB |
 
 Çalıştırma: ilgili klasöre geç, yönetim dosyasını çalıştır (F5).
 
@@ -25,10 +25,12 @@ cd ../Gecikme
 kazanc_taramasi         % ~1 dk
 gecikme_deneyi          % ~5 dk
 harita_simulasyon       % ~6 dk
+degisken_gecikme_siniri % ~30 dk
+kontrol_sinyali         % ~2 dk
 ```
 
 `sekilleri_uret` bütün yönetim betiklerini koşturur ve şekilleri bu deponun bir üst klasörüne, `../sekiller/` altına PNG olarak yazar (proje notları oradan okur). `gecikme_sekilleri`, sonuç dosyaları yoksa ya da `kazanclar.m` değiştiyse ilgili betikleri kendisi yeniden koşturur.
 
-Kazanç değiştirmek için yalnız `kazanclar.m` düzenlenir; ardından `sekilleri_uret` bütün tabloları ve şekilleri yeniler.
+Kazanç değiştirmek için yalnız `kazanclar.m` düzenlenir; ardından `sekilleri_uret` tabloları ve şekilleri yeniler (`kontrol_sinyali.csv` için `kontrol_sinyali` ayrıca koşturulur).
 
 Denklemler, parametre seçimleri ve sonuçların açıklaması depo dışındaki proje notlarındadır (`teknik/1D_Arac_Dinamigi_Denklemler.html`, `teknik/Gecikme_Deneyi_Sonuclari.html`). `*.mp4` videoları ve Simulink önbelleği Git'e girmez; betiklerle yeniden üretilir.

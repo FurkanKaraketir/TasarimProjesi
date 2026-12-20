@@ -10,9 +10,12 @@
 %   6 rapor_gecikme_suzgec  - Aşama C: feedforward süzgecinin jerk, RMSE ve sup|Gamma| etkisi
 %   7 rapor_kazanc_taramasi - İP3: 378 setin tauc = 100 ms'deki h_min değeri, seçilen set
 %   8 rapor_gecikme_harita_sim - İP6: simülasyon haritası (S3, S2) ve analitik sınır
+%   9 rapor_gecikme_degisken_sinir - değişken gecikmede büyütmenin başladığı frekans
+%  10 rapor_gecikme_kontrol - u_i kontrol sinyalleri ve u_min, u_max sınırları
 % Başlık yoktur; açıklama Word'deki şekil altyazısındadır.
 % Sonuç dosyası yoksa ya da ../kazanclar.m'deki kazançlarla üretilmemişse ilgili betik
-% (gecikme_deneyi, kazanc_taramasi, harita_simulasyon) önce koşturulur; bu birkaç dakika sürer.
+% (gecikme_deneyi, kazanc_taramasi, harita_simulasyon, degisken_gecikme_siniri) önce koşturulur;
+% bu yarım saati aşabilir.
 % Kullanım: sekilleri_uret içinden veya doğrudan (teknik/kodlar/Gecikme içinde).
 % Yapı: her şekil kendi sekil_* fonksiyonundadır; ortak veriler G yapısında taşınır.
 
@@ -23,6 +26,7 @@ addpath(fullfile(kok, '..'), fullfile(kok, '..', 'CACC_Coklu'));
 on_kosul('gecikme_sonuclari.mat', 'ozetC',      true,  fullfile(kok, 'gecikme_deneyi.m'));
 on_kosul('kazanc_taramasi.mat',   'secilen',    false, fullfile(kok, 'kazanc_taramasi.m'));
 on_kosul('harita_simulasyon.mat', 'basari_tol', true,  fullfile(kok, 'harita_simulasyon.m'));
+on_kosul('degisken_gecikme_siniri.mat', 'manevra', true, fullfile(kok, 'degisken_gecikme_siniri.m'));
 
 %% Ortak veriler ve şekiller (açılış sırası sekilleri_uret.m'deki dosya adlarıyla eşleşir)
 R = load(fullfile(kok, 'sonuclar', 'gecikme_sonuclari.mat'));
@@ -41,6 +45,8 @@ sekil_sinir(R, G);     % 5 rapor_gecikme_sinir
 sekil_suzgec(R, G);    % 6 rapor_gecikme_suzgec
 sekil_kazanc(G);       % 7 rapor_kazanc_taramasi
 sekil_harita(R, G);    % 8 rapor_gecikme_harita_sim
+sekil_degisken(G);     % 9 rapor_gecikme_degisken_sinir
+sekil_kontrol(R, G);   % 10 rapor_gecikme_kontrol
 
 %% Şekil fonksiyonları
 function sekil_asamaA(R, G)
@@ -308,7 +314,95 @@ if ~isempty(l3), ogeler = [ogeler l3];  adlar{end+1} = 'input limit reached (S2)
 alt_lejant(ax, ogeler, adlar, 3);
 end
 
+function sekil_degisken(G)
+% Şekil 9: değişken gecikmede büyütmenin başladığı frekans w_kr
+D = load(fullfile(G.kok, 'sonuclar', 'degisken_gecikme_siniri.mat'));
+w_ust = D.A.w(end);  tavan = w_ust + 0.7;         % tavan: 10 rad/s'ye kadar büyütme yok
+f9 = figure('Name', 'Varying-delay boundary', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 14]);
+tl = tiledlayout(f9, 2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+
+ax = eksen_ac(nexttile(tl));
+renk5 = [0.45 0.45 0.45; parula(numel(D.g_ayrinti))*0.85];
+l = plot(ax, D.A.w, D.oran_v', 'LineWidth', 1.4);
+for i = 1:numel(l), l(i).Color = renk5(i, :); end
+yline(ax, D.A.tol, 'k--', 'LineWidth', 1, 'HandleVisibility', 'off');
+xlim(ax, [0 w_ust]);  xlabel(ax, '\omega (rad/s)');  ylabel(ax, 'worst ||v_i||_2 / ||v_{i-1}||_2');
+title(ax, sprintf('(a) Mean %.0f ms, h = %.1f s', 1e3*D.ort_nom, D.h_nom));
+adlar = compose('\\pm%d ms', round(1e3*D.g_ayrinti));  adlar{1} = 'constant';
+legend(ax, l, adlar, 'Location', 'northwest', 'FontSize', 8);  bicim(ax);
+
+ax = eksen_ac(nexttile(tl), false);
+W = D.w_kr;  W(isinf(W)) = tavan;
+imagesc(ax, W, 'AlphaData', ~isnan(W));
+colormap(ax, interp1([0; 0.5; 1], [0.96 0.62 0.55; 1.00 0.93 0.70; 0.72 0.88 0.72], linspace(0, 1, 64)'));
+clim(ax, [1 tavan]);
+for i = 1:size(W, 1)
+    for j = 1:size(W, 2)
+        if isnan(W(i, j)), continue; end
+        yazi = sprintf('%g', D.w_kr(i, j));
+        if isinf(D.w_kr(i, j)), yazi = sprintf('>%d', w_ust); end
+        text(ax, j, i, yazi, 'HorizontalAlignment', 'center', 'FontName', 'Times New Roman', 'FontSize', 8);
+    end
+end
+axis(ax, 'xy');  axis(ax, 'tight');
+xticks(ax, 1:2:numel(D.ort_iz));  xticklabels(ax, compose('%d', round(1e3*D.ort_iz(1:2:end))));
+yticks(ax, 1:numel(D.g_iz));      yticklabels(ax, compose('%d', round(1e3*D.g_iz)));
+xlabel(ax, 'Mean delay (ms)');  ylabel(ax, 'Half-width g (ms)');
+title(ax, '(b) Onset frequency \omega_c (rad/s)');  bicim(ax);
+
+ax = eksen_ac(nexttile(tl));
+onset_cizgileri(ax, 1e3*D.tutma_iz, D.w_tutma, renk5([3 4 5], :), tavan);
+set(ax, 'XScale', 'log');  xlim(ax, 1e3*D.tutma_iz([1 end]));  xticks(ax, [50 100 200 500 1000 2000 5000]);
+xlabel(ax, 'Hold time (ms)');  ylabel(ax, '\omega_c (rad/s)');  ylim(ax, [0 tavan + 0.5]);
+title(ax, sprintf('(c) Mean %.0f ms, h = %.1f s', 1e3*D.ort_nom, D.h_nom));
+bicim(ax);
+
+ax = eksen_ac(nexttile(tl));
+onset_cizgileri(ax, D.h_iz, D.w_h, renk5([1 3 4 5], :), tavan);
+xlabel(ax, 'Time headway h (s)');  ylabel(ax, '\omega_c (rad/s)');  ylim(ax, [0 tavan + 0.5]);
+title(ax, sprintf('(d) Mean %.0f ms, hold %.1f s', 1e3*D.ort_nom, D.tutma_nom));
+bicim(ax);
+end
+
+function sekil_kontrol(R, G)
+% Şekil 10: lider ve takipçilerin kontrol sinyali; kesikli: sınırlayıcıdan önceki komut
+p = R.p;  renk = [G.gri; G.renk([1 2 5], :)];
+S = @(ad) R.S(strcmp({R.S.ad}, ad));
+degisken = struct('tauc', 0.1, 'tauc_rastgele', [0.05 0.15], 'tutma', 0.5, 'arac_bazli', false, ...
+    'en_yeni_mesaj', true, 'tohum', 1);
+durum = {p,       S('S2'),          struct('tauc', 0.1), [0 25], '(a) CACC, S2 braking, \tau_c = 100 ms'
+         p,       S('S2_siddetli'), struct('tauc', 0.2), [0 25], '(b) CACC, hard braking, \tau_c = 200 ms'
+         p,       S('S4'),          degisken,            [0 70], '(c) CACC, S4, \tau_c(t) \in [50, 150] ms'
+         R.p_acc, S('S2'),          struct('tauc', 0),   [0 25], '(d) ACC, S2 braking (contrast)'};
+f10 = figure('Name', 'Control signals', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 12.5]);
+tl = tiledlayout(f10, 2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+for k = 1:4
+    [pp, s, ol, xl, baslik] = durum{k, :};
+    o = G.kostur(pp, R.h_cacc, s, ol);
+    ax = eksen_ac(nexttile(tl));  l = gobjects(1, 6);
+    l(5) = yline(ax, p.u_max, '-', 'Color', [0.8 0 0], 'LineWidth', 1.2);
+    yline(ax, p.u_min, '-', 'Color', [0.8 0 0], 'LineWidth', 1.2);
+    ham = ham_komut(o, pp);
+    for i = 1:p.N, plot(ax, o.tout, ham(:, i), '--', 'Color', renk(i + 1, :), 'LineWidth', 0.9); end
+    for i = 1:p.N + 1, l(i) = plot(ax, o.tout, o.u_log(:, i), 'Color', renk(i, :), 'LineWidth', 1.2); end
+    l(6) = plot(ax, NaN, NaN, 'k--', 'LineWidth', 0.9);
+    xlim(ax, xl);  ylim(ax, [-6 5.5]);  yticks(ax, -6:2:4);
+    xlabel(ax, 'Time (s)');  ylabel(ax, 'u_i (m/s^2)');  title(ax, baslik);  bicim(ax);
+end
+alt_lejant(ax, l, {'Leader', 'Follower 1', 'Follower 2', 'Follower 3', 'limits u_{min}, u_{max}', 'before limiter'}, 3);
+end
+
 %% Yardımcı fonksiyonlar
+function onset_cizgileri(ax, x, W, renkler, tavan)
+% Şekil 9 (c), (d): w_kr çizgileri; büyütme bulunmayan noktalar tavanda üçgenle gösterilir.
+for i = 1:size(W, 1)
+    yok = isinf(W(i, :));  y = W(i, :);  y(yok) = tavan;
+    plot(ax, x, y, '-', 'Color', renkler(i, :), 'LineWidth', 1.3);
+    plot(ax, x(~yok), y(~yok), 'o', 'Color', renkler(i, :), 'MarkerFaceColor', renkler(i, :), 'MarkerSize', 4);
+    plot(ax, x(yok), y(yok), '^', 'Color', renkler(i, :), 'MarkerFaceColor', 'w', 'MarkerSize', 5);
+end
+end
+
 function cizgiler = tohum_paneli(ax, tohum, x, ref, ust, ort, ga_sinir, renk1)
 % Şekil 4 ve 5: tohum başına RMSE. Değişken gecikmeli koşular (nokta), ortalamaları ve %95 GA,
 % sabit gecikmeli referans (düz) ve üst sınır (kesikli), referansın +-%10 bandı (gri).
