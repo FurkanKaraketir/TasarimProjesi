@@ -2,7 +2,7 @@
 
 Haberleşen araç konvoyları için Kooperatif Adaptif Hız Kontrolü (CACC) tasarımı ve V2V haberleşme gecikmelerinin string stability'ye etkisinin incelenmesi. Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği Bölümü.
 
-MATLAB/Simulink kodları `teknik/kodlar/` klasöründedir (bkz. [kod README'si](teknik/kodlar/README.md)). Videolar (`*.mp4`) ve makale PDF'leri Git'e girmez.
+MATLAB/Simulink kodları `teknik/kodlar/` klasöründedir (bkz. [kod README'si](teknik/kodlar/README.md)). Videolar (`*.mp4`), makale PDF'leri ve Word raporları Git'e girmez.
 
 Notlar HTML'dir. Depoyu indirip **`index.html`** dosyasını tarayıcıda açın; proje özeti, ekip, durum, çalıştırma talimatı ve bütün notlara bağlantılar oradadır. Sayfalar çevrimdışı çalışır.
 

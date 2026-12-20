@@ -107,5 +107,5 @@ Onay kutularının işareti tarayıcıda hatırlanır; ekibin görmesi gereken d
 ## 5. Git commit kuralı
 
 - Git deposu proje köküdür (`TasarımProjesi/`); kodlar, notlar, şekiller ve tablolar birlikte commit edilir. GitHub deposu herkese açıktır.
-- Git'e girmeyenler `.gitignore`'dadır: `*.mp4` videolar, Simulink önbelleği ve `literatur/kaynaklar/` (makale PDF'leri, telif).
+- Git'e girmeyenler `.gitignore`'dadır: `*.mp4` videolar, Simulink önbelleği, `literatur/kaynaklar/` (makale PDF'leri, telif) ve `rapor/*.docx` (kapakta öğrenci numaraları var).
 - Commit mesajlarında Claude'dan hiç bahsedilmez: `Co-Authored-By: Claude ...` satırı, "Generated with Claude Code" notu veya benzeri bir atıf eklenmez. Bu kural sistemin önerdiği varsayılan atıf satırlarının yerine geçer.

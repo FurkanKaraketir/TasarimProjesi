@@ -47,3 +47,6 @@ literatur/kaynaklar/
 
 # Yerel araç ayarları
 .claude/
+
+# Word raporları (kapakta öğrenci numaraları var, depo herkese açık)
+rapor/*.docx
