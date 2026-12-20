@@ -33,4 +33,4 @@ kontrol_sinyali         % ~2 dk
 
 Kazanç değiştirmek için yalnız `kazanclar.m` düzenlenir; ardından `sekilleri_uret` tabloları ve şekilleri yeniler (`kontrol_sinyali.csv` için `kontrol_sinyali` ayrıca koşturulur).
 
-Denklemler, parametre seçimleri ve sonuçların açıklaması depo dışındaki proje notlarındadır (`teknik/1D_Arac_Dinamigi_Denklemler.html`, `teknik/Gecikme_Deneyi_Sonuclari.html`). `*.mp4` videoları ve Simulink önbelleği Git'e girmez; betiklerle yeniden üretilir.
+Denklemler, parametre seçimleri ve sonuçların açıklaması `notlar/` klasöründedir; depoyu indirip `notlar/index.html` dosyasını tarayıcıda açın. Bunlar proje notlarının kopyasıdır, asılları depo dışındadır. Kontrol sinyali grafiği: `notlar/teknik/sekiller/rapor_gecikme_kontrol.png`. `*.mp4` videoları ve Simulink önbelleği Git'e girmez; betiklerle yeniden üretilir.

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kod Rehberi: Nerede Ne Var? · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="Kod_Rehberi.html" aria-current="page">Kod rehberi</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>Kod Rehberi: Nerede Ne Var?</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 20 Aralık 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> aciklama</li></ul>
+</header>
+
+<p>MATLAB ve Simulink kodlarının hepsi <code>teknik/kodlar/</code> klasöründedir. Aşağıda hangi işin hangi dosyada olduğu, dosyaların birbirine nasıl bağlandığı ve bir şeyi değiştirmek için nereye bakılacağı var.</p>
+
+<h2 id="mevcut-secim">Kodlar nasıl çalışıyor?<a class="capa" href="#mevcut-secim" aria-label="Bağlantı">#</a></h2>
+
+<p>Her çalışma aynı yolu izler. Sayılar ayar dosyalarından okunur, model koşar, betik sonucu tabloya ve şekle çevirir.</p>
+<div class="akis" role="list" aria-label="Kodların akışı">
+<div class="kart" role="listitem" style="flex-basis:9rem;padding:.8rem"><h4>1. Ayarlar</h4><code>kazanclar.m</code><br><code>konvoy_<wbr>parametreleri.m</code></div>
+<span class="ok-isareti" aria-hidden="true">→</span>
+<div class="kart" role="listitem" style="flex-basis:9rem;padding:.8rem"><h4>2. Model</h4>Simulink: <code>*_konvoy.slx</code><br>MATLAB: <code>coklu_olay_sim.m</code></div>
+<span class="ok-isareti" aria-hidden="true">→</span>
+<div class="kart" role="listitem" style="flex-basis:9rem;padding:.8rem"><h4>3. Çalıştırılan betik</h4><code>CACC_yonetim</code>, <code>gecikme_deneyi</code> gibi</div>
+<span class="ok-isareti" aria-hidden="true">→</span>
+<div class="kart" role="listitem" style="flex-basis:9rem;padding:.8rem"><h4>4. Sonuç</h4>Ekranda tablo, <code>Gecikme/sonuclar/</code>, <code>teknik/sekiller/</code></div>
+</div>
+<aside class="not iyi"><p><strong>Nereden başlamalı?</strong> MATLAB'da <code>teknik/kodlar/CACC</code> klasörüne geç, <code>CACC_yonetim.m</code> dosyasını aç ve <kbd>F5</kbd>'e bas. ACC ile CACC'yi yan yana koşturur; tabloyu, grafikleri ve gecikme-headway haritasını çıkarır.</p></aside>
+
+<h3 id="varsayimlar">Varsayılan ayarlar<a class="capa" href="#varsayimlar" aria-label="Bağlantı">#</a></h3>
+
+<div class="tablo"><table>
+<thead><tr><th>Ne</th><th>Değer</th><th>Yazıldığı yer</th></tr></thead>
+<tbody>
+<tr><td>Kazançlar</td><td><code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code></td><td><code>kazanclar.m</code></td></tr>
+<tr><td>Araç</td><td><code>τ = 0.5 s</code>, <code>d₀ = 2 m</code>, <code>L = 5 m</code>, ivme −4 ile 3 m/s² arası</td><td><code>konvoy_parametreleri.m</code></td></tr>
+<tr><td>Konvoy</td><td>1 lider, 3 takipçi; liderde de aktüatör gecikmesi var</td><td><code>konvoy_parametreleri.m</code></td></tr>
+<tr><td>Time-headway</td><td>CACC için <code>h = 0.6 s</code>, ACC için <code>h = 1.2 s</code></td><td><code>CACC_yonetim.m</code>, <code>ACC_yonetim.m</code></td></tr>
+<tr><td>V2V gecikmesi</td><td><code>τc = 100 ms</code>, sabit</td><td><code>CACC_yonetim.m</code></td></tr>
+</tbody>
+</table></div>
+
+<p>ACC, CACC ile aynı <code>Kp</code> ve <code>Kd</code> değerlerini kullanır; tek farkı <code>Kf = 0</code> olmasıdır.</p>
+
+<h2 id="ne-yapmak-istiyorum">Ne yapmak istiyorum?<a class="capa" href="#ne-yapmak-istiyorum" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>İstediğim</th><th>Gideceğim yer</th></tr></thead>
+<tbody>
+<tr><td>Bir kazancı değiştirmek</td><td><code>kazanclar.m</code> dosyasını düzenle, sonra <code>sekilleri_uret</code> çalıştır</td></tr>
+<tr><td>Araç parametresini değiştirmek</td><td><code>konvoy_parametreleri.m</code></td></tr>
+<tr><td>ACC ile CACC'yi karşılaştırmak</td><td><code>CACC/CACC_yonetim.m</code></td></tr>
+<tr><td>Headway, gecikme veya lider hareketini değiştirmek</td><td><code>CACC/CACC_yonetim.m</code>, bölüm 1–3</td></tr>
+<tr><td>Gecikmenin etkisini ölçmek</td><td><code>Gecikme/gecikme_deneyi.m</code></td></tr>
+<tr><td>Kazançların nasıl seçildiğini görmek</td><td><code>Gecikme/kazanc_taramasi.m</code></td></tr>
+<tr><td>Paket kaybı, araya girme gibi bir olayı denemek</td><td><code>CACC_Coklu/CACC_coklu_olay.m</code></td></tr>
+<tr><td>Modelin doğru çalıştığını kontrol etmek</td><td><code>CACC/cacc_dogrulama.m</code></td></tr>
+<tr><td>Rapordaki ve notlardaki şekilleri yenilemek</td><td><code>sekilleri_uret.m</code></td></tr>
+<tr><td>Konvoyu hareket ederken izlemek</td><td><code>CACC/CACC_gorsellestirme.m</code></td></tr>
+</tbody>
+</table></div>
+
+<aside class="not uyari"><p><strong>Araç parametresi değişirse</strong> <code>Gecikme/sonuclar/</code> kendiliğinden yenilenmez, çünkü kod yalnızca kazançların değişip değişmediğine bakar. Bu durumda <code>gecikme_deneyi</code>, <code>kazanc_taramasi</code> ve <code>harita_simulasyon</code> elle çalıştırılır.</p></aside>
+
+<h2 id="klasorler">Hangi klasörde ne var?<a class="capa" href="#klasorler" aria-label="Bağlantı">#</a></h2>
+
+<p><span class="etiket iyi">çalıştır</span> dosyaları açıp doğrudan koşturursun. <span class="etiket">yardımcı</span> dosyaları bunlar çağırır, tek başına çalıştırman gerekmez.</p>
+
+<h3 id="kok">Kök klasör: ortak dosyalar<a class="capa" href="#kok" aria-label="Bağlantı">#</a></h3>
+
+<p>Birden fazla klasörün kullandığı ayarlar ve hesaplar buradadır.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Tür</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>kazanclar.m</code></td><td><span class="etiket">yardımcı</span></td><td>Projenin kazançları. Tek yer burasıdır.</td></tr>
+<tr><td><code>konvoy_parametreleri.m</code></td><td><span class="etiket">yardımcı</span></td><td>Araç ölçüleri, ivme sınırları, takipçi sayısı. Kazançları <code>kazanclar.m</code>'den alır.</td></tr>
+<tr><td><code>lider_ivme_olustur.m</code></td><td><span class="etiket">yardımcı</span></td><td>“5–8 s arası 1 m/s² hızlan” gibi satırları modelin okuyacağı tabloya çevirir.</td></tr>
+<tr><td><code>gamma_homojen.m</code></td><td><span class="etiket">yardımcı</span></td><td>Γ(jω) hesabı: hız dalgası bir araçtan arkadakine büyüyerek mi küçülerek mi geçiyor?</td></tr>
+<tr><td><code>sup_gamma_homojen.m</code></td><td><span class="etiket">yardımcı</span></td><td>Γ'nın en büyük değeri. 1'i aşmıyorsa konvoy string-stable sayılır.</td></tr>
+<tr><td><code>konvoy_model_olustur.m</code></td><td><span class="etiket">yardımcı</span></td><td>Simulink modellerini sıfırdan kurar.</td></tr>
+<tr><td><code>sekilleri_uret.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Bütün şekilleri tek komutla yeniler.</td></tr>
+<tr><td><code>rapor_diyagramlari.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Rapordaki akış şeması ve blok diyagramlarını çizer. Simülasyon yapmaz.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="acc">ACC/: yalnızca radar<a class="capa" href="#acc" aria-label="Bağlantı">#</a></h3>
+
+<p>Araçların haberleşmediği temel durum. CACC bununla karşılaştırılır.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Tür</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>ACC_yonetim.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Modeli koşturur, tabloyu ve grafikleri çıkarır.</td></tr>
+<tr><td><code>ACC_gorsellestirme.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Sonucu 3B sahnede oynatır.</td></tr>
+<tr><td><code>ACC_konvoy.slx</code></td><td><span class="etiket bitirme">model</span></td><td>Simulink modeli.</td></tr>
+<tr><td><code>acc_model_olustur.m</code></td><td><span class="etiket">yardımcı</span></td><td>Model dosyası silinirse yeniden kurar.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="cacc">CACC/: radar ve V2V<a class="capa" href="#cacc" aria-label="Bağlantı">#</a></h3>
+
+<p>Projenin ana modeli. Öndeki aracın istenen ivmesi V2V ile, gecikmeli olarak gelir.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Tür</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>CACC_yonetim.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>ACC ve CACC'yi aynı koşulda karşılaştırır, gecikme-headway haritasını çizer.</td></tr>
+<tr><td><code>cacc_dogrulama.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Kabul testleri. Sonunda <code>GEÇTİ</code> veya <code>KALDI</code> yazar.</td></tr>
+<tr><td><code>CACC_gorsellestirme.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Sonucu 3B sahnede oynatır.</td></tr>
+<tr><td><code>CACC_konvoy.slx</code></td><td><span class="etiket bitirme">model</span></td><td>Simulink modeli.</td></tr>
+<tr><td><code>cacc_model_olustur.m</code></td><td><span class="etiket">yardımcı</span></td><td>Model dosyası silinirse yeniden kurar.</td></tr>
+<tr><td><code>CACC_rapor_sekli.m</code><br><code>CACC_rapor_harita.m</code><br><code>CACC_rapor_simulink.m</code></td><td><span class="etiket">yardımcı</span></td><td>Rapordaki İngilizce şekilleri çizer. <code>sekilleri_uret</code> çağırır.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="gecikme">Gecikme/: V2V gecikmesi deneyleri<a class="capa" href="#gecikme" aria-label="Bağlantı">#</a></h3>
+
+<p>Raporun sayısal sonuçları burada üretilir. Simulink gerekmez.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Tür</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>gecikme_deneyi.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Ana deney. A: sabit gecikme, B: değişken gecikme, C: feedforward süzgeci.</td></tr>
+<tr><td><code>kazanc_taramasi.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>378 kazanç setini dener ve en iyisini bulur.</td></tr>
+<tr><td><code>harita_simulasyon.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>208 noktada simülasyon yapar, analitik sınırla karşılaştırır.</td></tr>
+<tr><td><code>d0_marj_incelemesi.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Dur-kalkta araç aralığı neden 2 m'nin altına iniyor, onu inceler.</td></tr>
+<tr><td><code>degisken_gecikme_siniri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Gecikme değişkenken string stability'nin nerede bozulduğunu tarar (~30 dakika).</td></tr>
+<tr><td><code>kontrol_sinyali.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Kontrol sinyalinin uç değerlerini ve sınırlara uzaklığını yazar (<code>ham_komut.m</code> yardımcısıdır).</td></tr>
+<tr><td><code>gecikme_sekilleri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Sonuçlardan on rapor şekli çizer.</td></tr>
+<tr><td><code>konvoy_senaryolari.m</code><br><code>sinus_senaryosu.m</code></td><td><span class="etiket">yardımcı</span></td><td>Lider hareketleri: S1, S2, S4 ve sinüs biçimli S3.</td></tr>
+<tr><td><code>konvoy_kostur.m</code></td><td><span class="etiket">yardımcı</span></td><td>Bir senaryoyu bir kez koşturur.</td></tr>
+<tr><td><code>konvoy_metrikleri.m</code><br><code>s3_genlik_orani.m</code></td><td><span class="etiket">yardımcı</span></td><td>RMSE, en büyük hata, jerk ve S3 genlik oranı gibi ölçütleri hesaplar.</td></tr>
+<tr><td><code>h_sinirlari.m</code></td><td><span class="etiket">yardımcı</span></td><td>Verilen gecikmede string-stable en küçük <code>h</code> değerini bulur.</td></tr>
+<tr><td><code>sonuc_guncel.m</code></td><td><span class="etiket">yardımcı</span></td><td>Kayıtlı sonuç güncel kazançlarla mı üretilmiş, ona bakar.</td></tr>
+<tr><td><code>sonuclar/</code></td><td><span class="etiket">veri</span></td><td>Deneylerin CSV ve MAT çıktıları.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="coklu">CACC_Coklu/: birden fazla öncül ve olaylar<a class="capa" href="#coklu" aria-label="Bağlantı">#</a></h3>
+
+<p>Ek çalışma. Her takipçi birden fazla öndeki aracı dinler. Kendi kazançlarını kullanır (<code>Kp = 0.4</code>), yani <code>kazanclar.m</code> buradaki betikleri etkilemez.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Tür</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>CACC_coklu_yonetim.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Tek öncül ile çok öncülü karşılaştırır.</td></tr>
+<tr><td><code>CACC_coklu_olay.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Seçilen olayı dener: paket kaybı, araç çıkışı, ani fren gibi.</td></tr>
+<tr><td><code>CACC_coklu_gorsellestirme.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>3B kararlılık yüzeyleri ve üç şeritli oynatma.</td></tr>
+<tr><td><code>CACC_coklu_video.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Unreal sahnesinde MP4 video üretir.</td></tr>
+<tr><td><code>coklu_olay_sim.m</code></td><td><span class="etiket bitirme">model</span></td><td>Olayları da bilen MATLAB modeli. <code>Gecikme/</code> deneyleri de bunu kullanır.</td></tr>
+<tr><td><code>coklu_sim.m</code></td><td><span class="etiket bitirme">model</span></td><td>Aynı modelin olaysız, sade hali.</td></tr>
+<tr><td><code>coklu_olay_hazirla.m</code></td><td><span class="etiket">yardımcı</span></td><td>Olayların tanımları ve adları.</td></tr>
+<tr><td><code>coklu_frekans.m</code></td><td><span class="etiket">yardımcı</span></td><td>Çok öncüllü yapının frekans analizi.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sekiller">Hangi şekil nereden geliyor?<a class="capa" href="#sekiller" aria-label="Bağlantı">#</a></h2>
+
+<p>Hepsi <code>teknik/sekiller/</code> altındadır ve <code>sekilleri_uret</code> ile yenilenir.</p>
+
+<div class="tablo"><table>
+<thead><tr><th>Şekil</th><th>Çizen dosya</th></tr></thead>
+<tbody>
+<tr><td><code>acc_konvoy</code></td><td><code>ACC/ACC_yonetim.m</code></td></tr>
+<tr><td><code>cacc_konvoy</code>, <code>gecikme_headway_haritasi</code></td><td><code>CACC/CACC_yonetim.m</code></td></tr>
+<tr><td><code>rapor_mesafe_hatasi</code></td><td><code>CACC/CACC_rapor_sekli.m</code></td></tr>
+<tr><td><code>rapor_gecikme_headway</code></td><td><code>CACC/CACC_rapor_harita.m</code></td></tr>
+<tr><td><code>rapor_simulink_konvoy</code></td><td><code>CACC/CACC_rapor_simulink.m</code></td></tr>
+<tr><td><code>coklu_oncul</code></td><td><code>CACC_Coklu/CACC_coklu_yonetim.m</code></td></tr>
+<tr><td><code>olay_arac_cikisi</code>, <code>olay_lider_ani_fren</code></td><td><code>CACC_Coklu/CACC_coklu_olay.m</code></td></tr>
+<tr><td><code>rapor_akis_semasi</code>, <code>rapor_blok_diyagrami</code>, <code>rapor_es_simulasyon</code></td><td><code>rapor_diyagramlari.m</code></td></tr>
+<tr><td>Diğer <code>rapor_gecikme_*</code> şekilleri ve <code>rapor_kazanc_taramasi</code></td><td><code>Gecikme/gecikme_sekilleri.m</code></td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="../teknik/sekiller/cacc_konvoy.png" alt="CACC_yonetim.m çıktısı: ACC ve CACC konvoy grafikleri" loading="lazy"><figcaption>Örnek çıktı: <code>CACC_yonetim.m</code> çalışınca açılan grafik.</figcaption></figure>
+
+<h2 id="bu-donem-ve-bitirme">Bu dönem ve bitirme<a class="capa" href="#bu-donem-ve-bitirme" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Dönem</th><th>Kod</th><th>Durum</th></tr></thead>
+<tbody>
+<tr><td><span class="etiket bu-donem">bu dönem</span></td><td><code>ACC/</code>, <code>CACC/</code>, <code>Gecikme/</code></td><td>Projenin ana kodu, hazır.</td></tr>
+<tr><td><span class="etiket bu-donem">bu dönem</span></td><td><code>CACC_Coklu/</code></td><td>Ek çalışma, hazır.</td></tr>
+<tr><td><span class="etiket bu-donem">bu dönem</span></td><td>RoadRunner eş-simülasyonu</td><td>Henüz kodu yok.</td></tr>
+<tr><td><span class="etiket bitirme">bitirme</span></td><td>2D araç modeli</td><td>Henüz kodu yok. Bkz. <span>1D model kararı</span>.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sonuc">Kısa sorular<a class="capa" href="#sonuc" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Soru</th><th>Cevap</th></tr></thead>
+<tbody>
+<tr><td>Neden iki ayrı model var?</td><td>Simulink modeli ana modeldir. MATLAB kopyası yüzlerce koşuyu hızlı yapmak içindir. <code>cacc_dogrulama</code> ikisinin sabit gecikmede aynı sonucu verdiğini kontrol eder.</td></tr>
+<tr><td><code>Kd</code> ile <code>kv</code> aynı şey mi?</td><td>Evet. MATLAB modelinde <code>kv = Kd</code>, <code>ka = Kf</code> adıyla geçer.</td></tr>
+<tr><td>Simulink yoksa ne çalışır?</td><td><code>Gecikme/</code> klasörünün tamamı, <code>CACC_coklu_yonetim</code> ve <code>CACC_coklu_olay</code>.</td></tr>
+<tr><td><code>.slx</code> dosyasını silersem?</td><td>Yönetim dosyası çalışınca model yeniden kurulur.</td></tr>
+<tr><td>Formüller nerede anlatılıyor?</td><td><a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a> notunda.</td></tr>
+<tr><td>Deney sonuçları nerede yorumlanıyor?</td><td><a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a> notunda.</td></tr>
+</tbody>
+</table></div>
+
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

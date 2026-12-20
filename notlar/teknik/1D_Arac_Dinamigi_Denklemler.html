@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1D Araç Dinamiği Hareket Denklemleri · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="1D_Arac_Dinamigi_Denklemler.html" aria-current="page">Denklemler</a>
+<a href="Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>1D Araç Dinamiği Hareket Denklemleri</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 23 Ekim 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> teknik</li></ul>
+</header>
+
+<aside class="not"><p>Mavi kenarlı kutular matematiksel gösterimdir (sözde kod). Yalnızca gri MATLAB kod blokları doğrudan MATLAB'da çalışır; sağ üstteki düğmeyle kopyalanabilir.</p></aside>
+<h2 id="temel-fizik">📐 TEMEL FİZİK<a class="capa" href="#temel-fizik" aria-label="Bağlantı">#</a></h2>
+<h3 id="newton-un-ikinci-yasasi-boyuna-hareket">Newton'un İkinci Yasası (Boyuna Hareket)<a class="capa" href="#newton-un-ikinci-yasasi-boyuna-hareket" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>F_net = m·a</code></pre>
+<p>Araç üzerine etkiyen boyuna kuvvetler:</p>
+<ul>
+<li><strong>F_engine:</strong> Motor kuvveti (throttle ile kontrol)</li>
+<li><strong>F_brake:</strong> Fren kuvveti (brake ile kontrol)</li>
+<li><strong>F_drag:</strong> Hava direnci = ½·ρ·Cd·A·v²</li>
+<li><strong>F_roll:</strong> Yuvarlanma direnci = Cr·m·g</li>
+<li><strong>F_gravity:</strong> Eğim kuvveti = m·g·sin(θ) [düz yolda = 0]</li>
+</ul>
+
+<p><strong>Net kuvvet:</strong></p>
+<pre class="denklem"><code>m·a = F_engine - F_brake - F_drag - F_roll - F_gravity</code></pre>
+<h2 id="modellerin-karmasiklik-seviyeleri">🔢 MODELLERİN KARMAŞIKLIK SEVİYELERİ<a class="capa" href="#modellerin-karmasiklik-seviyeleri" aria-label="Bağlantı">#</a></h2>
+<h3 id="1-birinci-mertebe-model-en-basit">1. Birinci Mertebe Model (En Basit)<a class="capa" href="#1-birinci-mertebe-model-en-basit" aria-label="Bağlantı">#</a></h3>
+<p><strong>Tek denklem:</strong> Hız kontrolü</p>
+<pre class="denklem"><code>τ·v̇ + v = u</code></pre>
+<ul>
+<li><strong>v:</strong> Hız (m/s)</li>
+<li><strong>u:</strong> İstenen hız komutu (m/s)</li>
+<li><strong>τ:</strong> Zaman sabiti (genellikle 0.5-1.0 saniye)</li>
+</ul>
+
+<p><strong>Fiziksel anlam:</strong> Araç, istenen hıza birinci mertebe lag ile ulaşır.</p>
+<p><strong>MATLAB/Simulink:</strong></p>
+<pre><code class="dil-matlab">tau = 0.5;                          % Zaman sabiti (s)
+G   = tf(1, [tau 1]);               % G(s) = 1/(tau*s + 1)
+sys = ss(-1/tau, 1/tau, 1, 0);      % x&#x27; = -x/tau + u/tau,  y = x</code></pre>
+<p><strong>Kullanım:</strong> Çok basit simülasyonlar, genel trafik akışı</p>
+<p><strong>❌ Dezavantaj:</strong> Konum yok, ivme yok, mesafe kontrolü yapılamaz</p>
+<h3 id="2-ikinci-mertebe-model-temel-cacc">2. İkinci Mertebe Model (Temel CACC)<a class="capa" href="#2-ikinci-mertebe-model-temel-cacc" aria-label="Bağlantı">#</a></h3>
+<p><strong>İki denklem:</strong> Konum + Hız</p>
+<pre class="denklem"><code>ṗ = v        (1. denklem: konum türevi = hız)
+v̇ = u        (2. denklem: hız türevi = kontrol)</code></pre>
+<p>veya Newton formatında:</p>
+<pre class="denklem"><code>ṗ = v
+m·v̇ = F_control  →  v̇ = a = u</code></pre>
+<ul>
+<li><strong>p:</strong> Konum (m)</li>
+<li><strong>v:</strong> Hız (m/s)</li>
+<li><strong>u:</strong> İvme komutu (m/s²)</li>
+</ul>
+
+<p><strong>Fiziksel anlam:</strong> Araç, saf noktasal kütle (point mass). İvme komutu anında uygulanır.</p>
+<p><strong>MATLAB/Simulink:</strong></p>
+<pre><code class="dil-matlab">% State-space form
+A = [0  1;
+     0  0];
+B = [0;
+     1];
+C = [1  0];
+D = 0;
+
+sys = ss(A, B, C, D);</code></pre>
+<p><strong>Kullanım:</strong> Temel ACC/CACC çalışmaları, string stability'nin ilk analizleri</p>
+<p><strong>⚠️ Sınırlama:</strong> Aktüatör dinamiği yok → gerçekçi değil</p>
+<h3 id="3-ucuncu-mertebe-model-projede-kullanilan">3. Üçüncü Mertebe Model (Projede Kullanılan) ⭐<a class="capa" href="#3-ucuncu-mertebe-model-projede-kullanilan" aria-label="Bağlantı">#</a></h3>
+<p><strong>Üç denklem:</strong> Konum + Hız + İvme</p>
+<pre class="denklem"><code>ṗ = v                (1. denklem: konum türevi = hız)
+v̇ = a                (2. denklem: hız türevi = ivme)
+τ·ȧ + a = u          (3. denklem: ivme dinamiği)</code></pre>
+<p>Üçüncü denklemi açarsak:</p>
+<pre class="denklem"><code>ȧ = (u - a)/τ</code></pre>
+<ul>
+<li><strong>p:</strong> Konum (m)</li>
+<li><strong>v:</strong> Hız (m/s)</li>
+<li><strong>a:</strong> İvme (m/s²)</li>
+<li><strong>u:</strong> Kontrol girdisi (m/s² - istenen ivme)</li>
+<li><strong>τ:</strong> Aktüatör zaman sabiti (s); projede tipik <code>τ = 0.3–0.6 s</code>, araç tipine göre aralık aşağıdaki tabloda</li>
+</ul>
+
+<p><strong>Fiziksel anlam:</strong></p>
+<ul>
+<li>Kontrol komutu <strong>u</strong> anında gerçekleşmez</li>
+<li>Motor/fren sistemi <strong>τ</strong> kadar gecikmeli cevap verir</li>
+<li>Gerçek araçta throttle/brake basıldığında ivme hemen değişmez</li>
+</ul>
+
+<p><strong>MATLAB/Simulink:</strong></p>
+<pre><code class="dil-matlab">% State-space form (3 durum)
+tau = 0.5;              % Aktüatör zaman sabiti (s)
+A = [0   1   0;         % p&#x27; = v
+     0   0   1;         % v&#x27; = a
+     0   0  -1/tau];    % a&#x27; = -a/tau + u/tau
+
+B = [0;
+     0;
+     1/tau];
+
+C = [1  0  0];          % Konum çıkışı
+D = 0;
+
+sys = ss(A, B, C, D);</code></pre>
+<p><strong>Kullanım:</strong> Güncel CACC literatürü (2020+), Zhang et al. (2021) <span>[1]</span></p>
+<p><strong>✅ Avantaj:</strong> Gerçekçi aktüatör dinamiği, daha iyi string stability analizi</p>
+<h2 id="aktuator-dinamigi-detayi">🔧 AKTÜATÖR DİNAMİĞİ DETAYI<a class="capa" href="#aktuator-dinamigi-detayi" aria-label="Bağlantı">#</a></h2>
+<h3 id="a-a-u-denkleminin-acilimi">τ·ȧ + a = u Denkleminin Açılımı<a class="capa" href="#a-a-u-denkleminin-acilimi" aria-label="Bağlantı">#</a></h3>
+<p><strong>Laplace domeni:</strong></p>
+<pre class="denklem"><code>τ·s·A(s) + A(s) = U(s)
+A(s)·(τ·s + 1) = U(s)
+A(s)/U(s) = 1/(τ·s + 1)</code></pre>
+<p><strong>Transfer function:</strong> Birinci mertebe lag</p>
+<p><strong>Frekans cevabı:</strong></p>
+<pre class="denklem"><code>|G(jω)| = 1/√(1 + (τ·ω)²)
+
+Kesim frekansı: ω_c = 1/τ</code></pre>
+<p><strong>Zaman cevabı (step response):</strong></p>
+<pre class="denklem"><code>u(t) = 1  →  a(t) = 1 - e^(-t/τ)
+
+%63 ulaşma zamanı = τ
+%95 ulaşma zamanı ≈ 3τ</code></pre>
+<h3 id="tipik-degerleri">Tipik τ Değerleri<a class="capa" href="#tipik-degerleri" aria-label="Bağlantı">#</a></h3>
+<div class="tablo"><table>
+<thead><tr><th>Araç Tipi</th><th>τ (saniye)</th><th>Yorum</th></tr></thead>
+<tbody>
+<tr><td><strong>Spor araba</strong></td><td class="sayi">0.1 - 0.3</td><td>Hızlı tepki, güçlü motor</td></tr>
+<tr><td><strong>Normal sedan</strong></td><td class="sayi">0.3 - 0.5</td><td>Ortalama</td></tr>
+<tr><td><strong>SUV/minivan</strong></td><td class="sayi">0.4 - 0.6</td><td>Ağır, yavaş tepki</td></tr>
+<tr><td><strong>Kamyon</strong></td><td class="sayi">0.6 - 1.0</td><td>Çok ağır, yavaş akselerasyon</td></tr>
+</tbody>
+</table></div>
+<p>Tablodaki aralıklar yaklaşık değerlerdir (<mark class="dogrulanacak">doğrulanacak</mark>); raporda tablo değil aşağıdaki seçim ve kaynakları kullanılır.</p>
+<p><strong>Projede seçilen değer: τ = 0.5 s (bilinçli olarak tutucu).</strong> Bouadi et al. (2024) <span>[4]</span>, birinci mertebe gecikme modelini gerçek bir ACC aracının (elektrikli) test pisti verisine kalibre edip τ = 0.41 s bulur ve analizde τ = 0.4 s kullanır (Ek A). Aynı çalışma, içten yanmalı araçlarda pozitif ivme komutuna cevabın frenlemeye göre belirgin biçimde daha yavaş olduğunu belirtir. τ = 0.5 s bu kalibre edilmiş değerin biraz üstünde, içten yanmalı araçlar için tutucu bir seçimdir. Raporda kullanılan cümle:</p>
+<blockquote><p>"τ = 0.5 s is chosen slightly above the calibrated value of 0.41 s in [4], as a conservative choice for fuel vehicles, whose response to positive acceleration commands is slower [4]."</p></blockquote>
+<div class="tablo"><table>
+<thead><tr><th>Kaynak</th><th>τ</th><th>Ayrı aktüatör gecikmesi</th><th>Nasıl elde edilmiş</th></tr></thead>
+<tbody>
+<tr><td>Bouadi et al. (2024) <span>[4]</span></td><td class="sayi">0.4 s (kalibre 0.41 s)</td><td>yok</td><td>Elektrikli ACC aracının deney verisine kalibrasyon</td></tr>
+<tr><td>Razzaghpour et al. (2023) <span>[2]</span></td><td class="sayi">0.1 s (f = 10 s⁻¹)</td><td>yok</td><td>Yalnızca parametre tablosunda (Tablo 1); gerekçe yok</td></tr>
+<tr><td>Ploeg et al. (2011), listede yok</td><td class="sayi">0.1 s</td><td class="sayi">0.2 s</td><td>Test araçlarında en küçük kareler ile tanılama</td></tr>
+<tr><td>de Haan et al. (2024), arXiv 2404.15958, listede yok</td><td class="sayi">0.067 s</td><td class="sayi">0.15 s</td><td>Elektrikli test aracında ölçüm</td></tr>
+</tbody>
+</table></div>
+<p>Küçük τ kullanan çalışmalar aracı "küçük τ + ayrı saf gecikme" olarak modeller; bu projede ayrı gecikme yoktur, bu yüzden τ iki etkiyi birlikte temsil eder ve daha büyük seçilir. Zhang <span>[1]</span>, Köroğlu <span>[5]</span>, Ruan <span>[6]</span> ve de Haan <span>[7]</span>, <span>[8]</span>'deki τ değerleri tam metne erişilemediği için kontrol edilmedi (<mark class="dogrulanacak">doğrulanacak</mark>).</p>
+<p><strong>Projede:</strong> Başlangıçta homojen (aynı τ), sonra heterojen (farklı τ) test edilecek.</p>
+<h2 id="tam-model-konvoy-icin">🚗 TAM MODEL - KONVOY İÇİN<a class="capa" href="#tam-model-konvoy-icin" aria-label="Bağlantı">#</a></h2>
+<h3 id="i-nci-arac-dinamigi-i-1-2-3-4">i'nci Araç Dinamiği (i = 1, 2, 3, 4)<a class="capa" href="#i-nci-arac-dinamigi-i-1-2-3-4" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>ṗᵢ = vᵢ                    (Konum denklemi)
+v̇ᵢ = aᵢ                    (Hız denklemi)
+τᵢ·ȧᵢ + aᵢ = uᵢ            (İvme denklemi)</code></pre>
+<p><strong>Araçlar arası ilişki:</strong></p>
+<ul>
+<li><strong>dᵢ = pᵢ₋₁ - pᵢ - Lᵢ₋₁:</strong> Araçlar arası mesafe<ul>
+<li>Lᵢ₋₁: Öndeki aracın uzunluğu; projede <code>L = 5 m</code>, Razzaghpour et al. (2023) <span>[2]</span>, Denklem (12) ve Tablo 1 ile aynı. L yalnızca konumları kaydırır; mesafe hatası, RMSE ve en küçük mesafe L'den bağımsızdır (araç çıkışı ve araya girme olayları hariç).</li>
+</ul>
+</li>
+</ul>
+
+<h3 id="lider-arac-i-0">Lider Araç (i=0)<a class="capa" href="#lider-arac-i-0" aria-label="Bağlantı">#</a></h3>
+<p>Lider aracın özel dinamiği yok, hız profili önceden belirlenir:</p>
+<pre class="denklem"><code>v₀(t) = {
+    v_cruise          (sabit hız)
+    v_cruise - Δv     (frenleme)
+    v_cruise + A·sin(ωt)  (sinüzoidal)
+}</code></pre>
+<h2 id="kontrol-girdisi-ui-nedir">🎮 KONTROL GİRDİSİ: uᵢ NEDİR?<a class="capa" href="#kontrol-girdisi-ui-nedir" aria-label="Bağlantı">#</a></h2>
+<h3 id="fiziksel-yorumlar">Fiziksel Yorumlar<a class="capa" href="#fiziksel-yorumlar" aria-label="Bağlantı">#</a></h3>
+<p><strong>Seçenek 1: İvme Komutu</strong></p>
+<pre class="denklem"><code>uᵢ = istenen ivme (m/s²)</code></pre>
+<ul>
+<li>Projede: −4 m/s² (en sert fren) ile +3 m/s² (en büyük hızlanma), Razzaghpour et al. (2023) <span>[2]</span>, Tablo 1 (<code>u_min</code>, <code>u_max</code>) ile aynı</li>
+</ul>
+
+<p><strong>Seçenek 2: Throttle/Brake Yüzdesi</strong></p>
+<pre class="denklem"><code>uᵢ ∈ [-100%, +100%]
+Negatif → fren
+Pozitif → gaz</code></pre>
+<ul>
+<li>Motor/fren modeli ile ivmeye çevrilir</li>
+</ul>
+
+<p><strong>Projede:</strong> Doğrudan ivme komutu kullanılır; <code>CACC_konvoy.slx</code> içinde <code>u_min = −4</code>, <code>u_max = 3 m/s²</code> ile sınırlanır <span>[2]</span>. Varsayılan lider profilinde (en fazla −2 m/s² fren) bu sınıra ulaşılmaz; olay senaryolarında yalnızca <code>ani_fren</code> sınırda çalışır (T2'nin −4 m/s² freni).</p>
+<h2 id="durum-uzayi-formu-konvoy-icin">📊 DURUM UZAYI FORMU (KONVOY İÇİN)<a class="capa" href="#durum-uzayi-formu-konvoy-icin" aria-label="Bağlantı">#</a></h2>
+<h3 id="tek-arac">Tek Araç<a class="capa" href="#tek-arac" aria-label="Bağlantı">#</a></h3>
+<p><strong>Durum vektörü:</strong></p>
+<pre class="denklem"><code>xᵢ = [pᵢ]
+     [vᵢ]
+     [aᵢ]</code></pre>
+<p><strong>Denklemler:</strong></p>
+<pre class="denklem"><code>ẋᵢ = A·xᵢ + B·uᵢ
+yᵢ = C·xᵢ
+
+A = [0   1   0 ]
+    [0   0   1 ]
+    [0   0  -1/τ]
+
+B = [0  ]
+    [0  ]
+    [1/τ]
+
+C = [1  0  0]  (konum çıkışı)
+veya
+C = [0  1  0]  (hız çıkışı)</code></pre>
+<h3 id="tum-konvoy-4-arac">Tüm Konvoy (4 Araç)<a class="capa" href="#tum-konvoy-4-arac" aria-label="Bağlantı">#</a></h3>
+<p><strong>Toplam durum vektörü (12-boyut):</strong></p>
+<pre class="denklem"><code>X = [p₁, v₁, a₁, p₂, v₂, a₂, p₃, v₃, a₃, p₄, v₄, a₄]ᵀ</code></pre>
+<p><strong>Blok diagonal sistem:</strong></p>
+<pre class="denklem"><code>Ẋ = A_total·X + B_total·U
+
+A_total = blkdiag(A, A, A, A)  [12×12 matris]
+B_total = blkdiag(B, B, B, B)  [12×4 matris]
+
+U = [u₁, u₂, u₃, u₄]ᵀ</code></pre>
+<h2 id="matlab-implementasyonu">🧮 MATLAB IMPLEMENTASYONU<a class="capa" href="#matlab-implementasyonu" aria-label="Bağlantı">#</a></h2>
+<h3 id="tek-arac-simulasyonu">Tek Araç Simulasyonu<a class="capa" href="#tek-arac-simulasyonu" aria-label="Bağlantı">#</a></h3>
+<details><summary>MATLAB kodu (56 satır)</summary>
+<pre><code class="dil-matlab">%% Parametreler
+tau = 0.5;        % Aktüatör zaman sabiti (s)
+dt = 0.01;        % Simulasyon adım zamanı (s)
+T = 30;           % Toplam süre (s)
+t = 0:dt:T;
+
+%% Başlangıç koşulları
+p = 0;            % Konum (m)
+v = 20;           % Hız (m/s) = 72 km/h
+a = 0;            % İvme (m/s²)
+
+%% Vektörler (kayıt için)
+p_hist = zeros(size(t));
+v_hist = zeros(size(t));
+a_hist = zeros(size(t));
+
+%% Simulasyon döngüsü
+for k = 1:length(t)
+    % Kontrol girdisi (örnek: 5 saniye sonra frenle)
+    if t(k) &lt; 5
+        u = 0;           % Sabit hız
+    else
+        u = -2;          % 2 m/s² yavaşlama
+    end
+    
+    % Durum denklemleri (Euler integration)
+    p_dot = v;
+    v_dot = a;
+    a_dot = (u - a) / tau;
+    
+    % Güncelleme
+    p = p + p_dot * dt;
+    v = v + v_dot * dt;
+    a = a + a_dot * dt;
+    
+    % Kaydet
+    p_hist(k) = p;
+    v_hist(k) = v;
+    a_hist(k) = a;
+end
+
+%% Sonuçları çiz
+figure;
+subplot(3,1,1);
+plot(t, p_hist);
+ylabel(&#x27;Konum (m)&#x27;);
+title(&#x27;Üçüncü Mertebe Araç Dinamiği&#x27;);
+
+subplot(3,1,2);
+plot(t, v_hist);
+ylabel(&#x27;Hız (m/s)&#x27;);
+
+subplot(3,1,3);
+plot(t, a_hist);
+ylabel(&#x27;İvme (m/s²)&#x27;);
+xlabel(&#x27;Zaman (s)&#x27;);</code></pre>
+</details>
+<h3 id="simulink-modeli">Simulink Modeli<a class="capa" href="#simulink-modeli" aria-label="Bağlantı">#</a></h3>
+<p><strong>Blok yapısı:</strong></p>
+<svg class="diyagram" viewBox="0 0 760 150" role="img" aria-label="Üçüncü mertebe araç modeli blok diyagramı">
+<defs><marker id="ok-ucu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--soluk)"/></marker></defs>
+<text x="10" y="70">u (istenen ivme)</text>
+<line class="ok" x1="122" y1="65" x2="168" y2="65"/>
+<rect class="kutu" x="170" y="35" width="120" height="60" rx="8"/>
+<text x="230" y="62" text-anchor="middle">1</text><line x1="200" y1="68" x2="260" y2="68" style="stroke:var(--yazi)"/><text x="230" y="86" text-anchor="middle">τs + 1</text>
+<line class="ok" x1="290" y1="65" x2="358" y2="65"/><text x="324" y="55" text-anchor="middle">a</text>
+<rect class="kutu" x="360" y="35" width="90" height="60" rx="8"/><text x="405" y="70" text-anchor="middle">1/s</text>
+<line class="ok" x1="450" y1="65" x2="518" y2="65"/><text x="484" y="55" text-anchor="middle">v</text>
+<rect class="kutu" x="520" y="35" width="90" height="60" rx="8"/><text x="565" y="70" text-anchor="middle">1/s</text>
+<line class="ok" x1="610" y1="65" x2="668" y2="65"/><text x="690" y="70">p</text>
+<text class="soluk" x="230" y="122" text-anchor="middle">aktüatör gecikmesi τ</text>
+<text class="soluk" x="405" y="122" text-anchor="middle">ivme → hız</text>
+<text class="soluk" x="565" y="122" text-anchor="middle">hız → konum</text>
+</svg>
+<p><strong>Adım adım:</strong></p>
+<ol>
+<li><strong>Add</strong> bloğu: u ve -a topla</li>
+<li><strong>Gain</strong> bloğu: 1/τ ile çarp → ȧ</li>
+<li><strong>Integrator</strong> bloğu: ȧ'yı integre et → a</li>
+<li><strong>Integrator</strong> bloğu: a'yı integre et → v</li>
+<li><strong>Integrator</strong> bloğu: v'yi integre et → p</li>
+</ol>
+
+<h2 id="takip-politikasi-ile-birlestirme">🔗 TAKİP POLİTİKASI İLE BİRLEŞTİRME<a class="capa" href="#takip-politikasi-ile-birlestirme" aria-label="Bağlantı">#</a></h2>
+<h3 id="sabit-zaman-araligi-constant-time-headway">Sabit Zaman Aralığı (Constant Time Headway)<a class="capa" href="#sabit-zaman-araligi-constant-time-headway" aria-label="Bağlantı">#</a></h3>
+<p><strong>İstenen mesafe:</strong></p>
+<pre class="denklem"><code>d_des,i = d₀ + h·vᵢ</code></pre>
+<ul>
+<li><strong>d₀:</strong> Durma mesafesi (standstill distance); projede <code>d₀ = 2 m</code>, Razzaghpour et al. (2023) <span>[2]</span>, Denklem (13) ve Tablo 1 ile aynı. d₀ mesafe hatasını ve RMSE'yi değiştirmez; yalnızca bütün mesafeleri aynı miktarda kaydırır.</li>
+<li><strong>h:</strong> Zaman aralığı (0.5-2.0 saniye)</li>
+<li><strong>vᵢ:</strong> Kendi hızı</li>
+</ul>
+
+<p><strong>Gerçek mesafe:</strong></p>
+<pre class="denklem"><code>dᵢ = pᵢ₋₁ - pᵢ - Lᵢ₋₁</code></pre>
+<p><strong>Mesafe hatası:</strong></p>
+<pre class="denklem"><code>eᵢ = dᵢ - d_des,i</code></pre>
+<p><strong>Bağıl hız:</strong></p>
+<pre class="denklem"><code>Δvᵢ = vᵢ₋₁ - vᵢ</code></pre>
+<h2 id="kontrol-kanunlari">🎛️ KONTROL KANUNLARI<a class="capa" href="#kontrol-kanunlari" aria-label="Bağlantı">#</a></h2>
+<h3 id="acc-adaptive-cruise-control">ACC (Adaptive Cruise Control)<a class="capa" href="#acc-adaptive-cruise-control" aria-label="Bağlantı">#</a></h3>
+<p><strong>Sadece yerel bilgi (mesafe + bağıl hız):</strong></p>
+<pre class="denklem"><code>uᵢ = Kp·eᵢ + Kd·Δvᵢ</code></pre>
+<ul>
+<li><strong>Kp:</strong> Oransal kazanç, birimi (m/s²)/m = 1/s²</li>
+<li><strong>Kd:</strong> Türevsel kazanç, birimi (m/s²)/(m/s) = 1/s</li>
+</ul>
+
+<p><strong>Başlangıç değerleri (ayar için çıkış noktası, <mark class="dogrulanacak">doğrulanacak</mark>):</strong></p>
+<ul>
+<li><code>Kp = 0.3–0.8 s⁻²</code></li>
+<li><code>Kd = 0.6–1.5 s⁻¹</code></li>
+</ul>
+
+<p><strong>String stability için gerekli koşul:</strong> Birinci mertebe aktüatör gecikmeli (τ) araçta, yalnızca radar bilgisiyle çalışan sabit time-headway ACC'nin string-stable olabilmesi için kabaca <code>h ≥ 2τ</code> gerekir (Rajamani, 2012). Bu koşul gerekli ama yeterli değildir; kazançlar ayrıca kontrol edilmelidir. Örnek: τ = 0.5 s ise ACC için h &lt; 1.0 s seçmek baştan string-unstable sonuç verir. Gecikme-headway haritasında ACC sınırı bu değerle karşılaştırılmalıdır.</p>
+<h3 id="cacc-cooperative-acc">CACC (Cooperative ACC)<a class="capa" href="#cacc-cooperative-acc" aria-label="Bağlantı">#</a></h3>
+<p><strong>ACC + V2V feedforward (projedeki basit yapı):</strong></p>
+<pre class="denklem"><code>uᵢ = Kp·eᵢ + Kd·Δvᵢ + Kf·aᵢ₋₁(t - τc)</code></pre>
+<ul>
+<li><strong>Kf:</strong> Feedforward kazancı, boyutsuz (başlangıç: 0.5–1.0)</li>
+<li><strong>aᵢ₋₁(t - τc):</strong> Öncül aracın gecikmeli ivme bilgisi (m/s²)</li>
+<li><strong>τc:</strong> Haberleşme gecikmesi (<code>τc = 0–200 ms</code>)</li>
+</ul>
+
+<figure><svg class="diyagram" viewBox="0 0 760 210" role="img" aria-label="Öncül ve takipçi araç arasında ACC geri beslemesi ve V2V feedforward">
+<defs><marker id="ok-ucu2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--soluk)"/></marker></defs>
+<rect class="kutu" x="20" y="70" width="150" height="60" rx="8"/><text x="95" y="96" text-anchor="middle">Öncül araç</text><text class="soluk" x="95" y="115" text-anchor="middle">i − 1</text>
+<rect class="kutu v2v" x="250" y="10" width="170" height="50" rx="8"/><text x="335" y="32" text-anchor="middle">V2V kanalı</text><text class="soluk" x="335" y="50" text-anchor="middle">gecikme τc</text>
+<rect class="kutu" x="250" y="140" width="170" height="50" rx="8"/><text x="335" y="162" text-anchor="middle">Radar</text><text class="soluk" x="335" y="180" text-anchor="middle">dᵢ, Δvᵢ (gecikmesiz)</text>
+<rect class="kutu" x="500" y="60" width="240" height="80" rx="8"/><text x="620" y="88" text-anchor="middle">Takipçi kontrolcüsü</text><text class="soluk" x="620" y="108" text-anchor="middle">Kp·eᵢ + Kd·Δvᵢ + Kf·aᵢ₋₁(t − τc)</text><text class="soluk" x="620" y="126" text-anchor="middle">→ uᵢ → araç i</text>
+<path class="ok v2v" d="M170,85 C210,85 210,35 248,35" style="marker-end:url(#ok-ucu2)"/>
+<path class="ok v2v" d="M420,35 C470,35 470,80 498,80" style="marker-end:url(#ok-ucu2)"/>
+<path class="ok" d="M170,115 C210,115 210,165 248,165" style="marker-end:url(#ok-ucu2)"/>
+<path class="ok" d="M420,165 C470,165 470,120 498,120" style="marker-end:url(#ok-ucu2)"/>
+<text class="soluk" x="190" y="20">aᵢ₋₁ veya uᵢ₋₁</text>
+</svg><figcaption>CACC bilgi akışı: radar ölçümü gecikmesiz, V2V mesajı τc kadar gecikmeli gelir.</figcaption></figure>
+<p><strong>Fiziksel anlam:</strong> Öndeki araç fren yapınca bu bilgi V2V ile gelir; takipçi, mesafe hatası birikmeden yavaşlamaya başlar.</p>
+<p><strong>Literatürdeki standart yapı (Ploeg et al., 2011; Naus et al., 2010):</strong> Sabit time-headway politikasında feedforward olarak öncülün ölçülen ivmesi aᵢ₋₁ yerine <strong>istenen ivmesi</strong> uᵢ₋₁ gönderilir ve bir filtreden geçirilir:</p>
+<pre class="denklem"><code>h·u̇ᵢ + uᵢ = Kp·eᵢ + Kd·ėᵢ + uᵢ₋₁(t - τc)</code></pre>
+<p>uᵢ₋₁, aktüatör gecikmesi τ'dan önceki sinyal olduğu için aᵢ₋₁'den daha erken bilgi taşır. Bu yapı string stability analizinde daha sade sonuç verir. Projede iki yapıdan hangisinin kullanılacağı kontrolcü tasarımında (Furkan) netleştirilmelidir; sonuçlar yapıya göre farklı çıkabilir.</p>
+<h2 id="ornek-senaryo-iki-arac-frenleme">🧪 ÖRNEK SENARYO: İKİ ARAÇ, FRENLEME<a class="capa" href="#ornek-senaryo-iki-arac-frenleme" aria-label="Bağlantı">#</a></h2>
+<h3 id="parametreler">Parametreler<a class="capa" href="#parametreler" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>τ  = 0.5 s
+Kp = 0.5 s⁻²
+Kd = 1.0 s⁻¹
+Kf = 0.8
+h  = 1.0 s      (= 2τ, ACC için sınırda)
+d₀ = 2 m
+L  = 5 m</code></pre>
+<h3 id="senaryo-s2-ile-ayni-profil">Senaryo (S2 ile aynı profil)<a class="capa" href="#senaryo-s2-ile-ayni-profil" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>t = 0–5 s:   Lider sabit v₀ = 25 m/s
+t = 5–8 s:   Lider frenleme a₀ = -3 m/s²
+t &gt; 8 s:     Lider sabit v₀ = 16 m/s</code></pre>
+<h3 id="beklenen-davranis-hipotez-simulasyonla-dogrulanacak">Beklenen Davranış (hipotez, simülasyonla <mark class="dogrulanacak">doğrulanacak</mark>)<a class="capa" href="#beklenen-davranis-hipotez-simulasyonla-dogrulanacak" aria-label="Bağlantı">#</a></h3>
+<p><strong>ACC:</strong></p>
+<ul>
+<li>Radar mesafe ve bağıl hız değişimini anında ölçer; ölçümde ek gecikme yoktur</li>
+<li>Ancak kontrol girdisi, mesafe hatası ve bağıl hız büyüdükçe artar; buna aktüatör gecikmesi τ eklenir</li>
+<li>Bu yüzden CACC'ye göre daha geç ve daha büyük takip hatası oluşur</li>
+<li>h = 2τ sınırında olduğundan bozucu konvoy boyunca zayıf sönümlenir veya büyüyebilir</li>
+</ul>
+
+<p><strong>CACC (τc = 50ms):</strong></p>
+<ul>
+<li>Takipçi V2V ile liderin frenlemesini önceden öğrenir</li>
+<li>Erken tepki verir</li>
+<li>Daha küçük takip hatası</li>
+<li>Daha smooth ivme profili</li>
+</ul>
+
+<p><strong>CACC (τc = 200ms):</strong></p>
+<ul>
+<li>Gecikme avantajı azalır</li>
+<li>ACC'ye yakın performans</li>
+</ul>
+
+<h3 id="simulasyon-sonucu-kodun-varsayilan-parametreleri">Simülasyon Sonucu (kodun varsayılan parametreleri)<a class="capa" href="#simulasyon-sonucu-kodun-varsayilan-parametreleri" aria-label="Bağlantı">#</a></h3>
+<p>Aşağıdaki şekiller <a  href="../../sekilleri_uret.m"><code>teknik/kodlar/sekilleri_uret.m</code></a> ile üretildi. Parametreler yukarıdaki örnekten farklıdır: <code>τ = 0.5 s</code>, <code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code> (İP3 taramasıyla donduruldu, 3 Aralık 2026; tek kaynak <a  href="../../kazanclar.m"><code>kazanclar.m</code></a>), V2V mesajı istenen ivme <code>u</code>, lider de gecikmeli, lider profili 5–8 s +1 m/s² ve 12–14 s −2 m/s².</p>
+<div class="tablo"><table>
+<thead><tr><th>Yapı</th><th>h</th><th>τc</th><th>sup∣Γ∣</th><th>Toplam RMSE(e)</th><th>En küçük mesafe</th></tr></thead>
+<tbody>
+<tr><td>ACC (<code>ACC_yonetim.m</code>, lider profili 12–15 s −1 m/s²)</td><td>1.2 s</td><td>—</td><td><span class="etiket iyi">1.000 stable</span></td><td>0.22 m</td><td>20.0 m</td></tr>
+<tr><td>ACC (<code>CACC_yonetim.m</code>, Kf = 0)</td><td>0.6 s</td><td>—</td><td><span class="etiket kotu">1.497 unstable</span></td><td>1.05 m</td><td>8.72 m</td></tr>
+<tr><td>CACC (<code>CACC_yonetim.m</code>)</td><td>0.6 s</td><td>100 ms</td><td class="sayi">1.000</td><td>0.37 m (−%65)</td><td>10.32 m</td></tr>
+</tbody>
+</table></div>
+<figure><a href="sekiller/acc_konvoy.png"><img src="sekiller/acc_konvoy.png" alt="ACC konvoy simülasyonu" loading="lazy"></a><figcaption>ACC konvoyu, h = 1.2 s: hız, ivme ve mesafe hataları.</figcaption></figure>
+<figure><a href="sekiller/cacc_konvoy.png"><img src="sekiller/cacc_konvoy.png" alt="CACC konvoy simülasyonu" loading="lazy"></a><figcaption>CACC ile ACC aynı h = 0.6 s altında. Mesafe hatası grafiğinde kesikli çizgi ACC, düz çizgi CACC.</figcaption></figure>
+<aside class="not"><p>30 Kasım 2026'dan beri Simulink modellerinde (ACC ve CACC) lider de <code>τ</code> gecikmelidir (<code>lider_lag = 1</code>, varsayılan); konvoy homojendir ve sup|Γ| = 1.000 bütün takipçiler için geçerlidir. CACC ivme oranları 0.78, 0.78, 0.76; ara rapordaki T2 tepe oranı aşımı ortadan kalktı. Ara rapordaki değerler (elle seçilmiş <code>Kp = 0.4</code>, lider gecikmesiz) ACC 1.76 m / CACC 0.75 m (−%57) idi. Daha büyük <code>Kp</code> ile ACC sınırı 1.05 s'den 1.02 s'ye iner ama h = 0.6 s'de ACC daha çok büyütür (1.221 → 1.497). Doğrulama: <a  href="../../CACC/cacc_dogrulama.m"><code>cacc_dogrulama.m</code></a>; modeller <a  href="../../konvoy_model_olustur.m"><code>konvoy_model_olustur.m</code></a> ile sıfırdan kurulabilir.</p></aside>
+<h2 id="string-stability-ile-iliski">📈 STRING STABILITY İLE İLİŞKİ<a class="capa" href="#string-stability-ile-iliski" aria-label="Bağlantı">#</a></h2>
+<h3 id="bozucu-yayilimi">Bozucu Yayılımı<a class="capa" href="#bozucu-yayilimi" aria-label="Bağlantı">#</a></h3>
+<p>Lider aracın ivme değişimi <strong>Δa₀</strong> konvoy boyunca nasıl yayılır?</p>
+<pre class="denklem"><code>|Δa₁| / |Δa₀| = ?
+|Δa₂| / |Δa₁| = ?
+|Δa₃| / |Δa₂| = ?</code></pre>
+<p><strong>String-stable sistem:</strong> Her oran ≤ 1 (büyümüyor) <strong>String-unstable sistem:</strong> Bazı oranlar &gt; 1 (büyüyor)</p>
+<h3 id="transfer-function-yaklasimi">Transfer Function Yaklaşımı<a class="capa" href="#transfer-function-yaklasimi" aria-label="Bağlantı">#</a></h3>
+<p>i'nci araç için küçük sinyal analizi:</p>
+<pre class="denklem"><code>Γ(s) = Vᵢ(s) / Vᵢ₋₁(s)
+
+String stability kriteri:
+sup_ω |Γ(jω)| ≤ 1</code></pre>
+<p><strong>Üçüncü mertebe model + yukarıdaki kontrol kanunları için (homojen konvoy):</strong></p>
+<p><code>(τs + 1)·s·Vᵢ = Uᵢ</code> ve <code>Dᵢ = (Vᵢ₋₁ - Vᵢ)/s</code> yerine konursa:</p>
+<pre class="denklem"><code>ACC:   Γ(s) = (Kd·s + Kp) / (τ·s³ + s² + (Kd + Kp·h)·s + Kp)
+
+CACC:  Γ(s) = (Kf·s²·e^(-τc·s) + Kd·s + Kp) / (τ·s³ + s² + (Kd + Kp·h)·s + Kp)</code></pre>
+<p>Payda iki yapıda da aynıdır; V2V yalnızca payı değiştirir. Gecikmeli terim nedeniyle sup|Γ(jω)| analitik olarak zor hesaplanır, bu yüzden MATLAB ile sayısal hesaplanır:</p>
+<pre><code class="dil-matlab">tau = 0.5; Kp = 0.5; Kd = 1.0; Kf = 0.8; h = 1.0; tauc = 0.1;
+
+den   = [tau 1 (Kd + Kp*h) Kp];
+G_acc = tf([Kd Kp], den);
+G_ff  = tf([Kf 0 0], den, &#x27;InputDelay&#x27;, tauc);
+G_cacc = G_acc + G_ff;
+
+w = logspace(-2, 2, 2000);                       % rad/s
+peak_acc  = max(abs(squeeze(freqresp(G_acc,  w))));
+peak_cacc = max(abs(squeeze(freqresp(G_cacc, w))));
+fprintf(&#x27;sup|Γ| ACC = %.3f, CACC = %.3f\n&#x27;, peak_acc, peak_cacc);</code></pre>
+<p>h ve τc için iç içe döngüyle <code>peak ≤ 1</code> kontrolü yapılırsa gecikme-headway haritası doğrudan elde edilir. <code>CACC_yonetim.m</code> bunu yapar:</p>
+<figure><a href="sekiller/gecikme_headway_haritasi.png"><img src="sekiller/gecikme_headway_haritasi.png" alt="Gecikme-headway haritası" loading="lazy"></a><figcaption>Analitik sup|Γ(jω)| haritası, Kp = 1.0, Kd = 0.8, Kf = 0.8. Siyah çizgi string stability sınırı, yıldız seçilen çalışma noktası (h = 0.6 s, τc = 100 ms). Bu kazançlarla kararlı bölgenin bir üst sınırı da vardır: büyük h'de feedforward yüksek frekansta büyütür.</figcaption></figure>
+<p>Aşama A sabit gecikme taraması, S5 değişken gecikme sonuçları ve <a href="Gecikme_Deneyi_Sonuclari.html#kontrol-sinyali">kontrol sinyalinin sınırlara uzaklığı</a>: <a href="Gecikme_Deneyi_Sonuclari.html"><code>teknik/Gecikme_Deneyi_Sonuclari.html</code></a>.</p>
+<h2 id="sayisal-entegrasyon-yontemleri">🔢 SAYISAL ENTEGRASYON YÖNTEMLERİ<a class="capa" href="#sayisal-entegrasyon-yontemleri" aria-label="Bağlantı">#</a></h2>
+<h3 id="euler-basit-ama-dusuk-hassasiyet">Euler (Basit ama Düşük Hassasiyet)<a class="capa" href="#euler-basit-ama-dusuk-hassasiyet" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>p(k+1) = p(k) + v(k)·dt
+v(k+1) = v(k) + a(k)·dt
+a(k+1) = a(k) + [(u(k) - a(k))/τ]·dt</code></pre>
+<p><strong>Adım zamanı:</strong> Doğruluk için pratik kural <code>dt ≤ 0.1·τ</code> (Euler'in sayısal kararlılık sınırı <code>dt &lt; 2τ</code>'dur; ama bu sınırın çok altında kalınmalıdır).</p>
+<h3 id="ode45-runge-kutta-4-5-degisken-adim">ode45 (Runge-Kutta 4/5, Değişken Adım)<a class="capa" href="#ode45-runge-kutta-4-5-degisken-adim" aria-label="Bağlantı">#</a></h3>
+<p>MATLAB'de:</p>
+<pre><code class="dil-matlab">tau = 0.5;
+[t, X] = ode45(@(t, x) vehicle_dynamics(t, x, tau), tspan, x0);
+
+function dxdt = vehicle_dynamics(t, x, tau)
+    v = x(2);
+    a = x(3);
+
+    u = control_law(t, x);  % Kontrolcü (ayrıca yazılacak)
+
+    dxdt = [v;
+            a;
+            (u - a)/tau];
+end</code></pre>
+<p><strong>Avantaj:</strong> Otomatik adım zamanı ayarı, daha hassas <strong>Dikkat:</strong> Haberleşme gecikmesi τc içeren sistemlerde <code>ode45</code> doğrudan kullanılamaz; <code>dde23</code> ya da Simulink Transport Delay / Variable Time Delay blokları kullanılmalıdır.</p>
+<h2 id="projede-kullanilan-denklemler">🎯 PROJEDE KULLANILAN DENKLEMLER<a class="capa" href="#projede-kullanilan-denklemler" aria-label="Bağlantı">#</a></h2>
+<h3 id="her-takipci-arac-icin-i-1-2-3">Her Takipçi Araç için (i = 1, 2, 3)<a class="capa" href="#her-takipci-arac-icin-i-1-2-3" aria-label="Bağlantı">#</a></h3>
+<p><strong>Dinamik:</strong></p>
+<pre class="denklem"><code>ṗᵢ = vᵢ
+v̇ᵢ = aᵢ
+τᵢ·ȧᵢ + aᵢ = uᵢ</code></pre>
+<p><strong>Ölçümler:</strong></p>
+<pre class="denklem"><code>dᵢ = pᵢ₋₁ - pᵢ - L               (radar/lidar)
+Δvᵢ = vᵢ₋₁ - vᵢ                  (radar)
+aᵢ₋₁,V2V = aᵢ₋₁(t - τc)          (V2V mesajı)</code></pre>
+<p><strong>Kontrol:</strong></p>
+<p><strong>ACC:</strong></p>
+<pre class="denklem"><code>eᵢ = dᵢ - (d₀ + h·vᵢ)
+uᵢ = Kp·eᵢ + Kd·Δvᵢ</code></pre>
+<p><strong>CACC:</strong></p>
+<pre class="denklem"><code>eᵢ = dᵢ - (d₀ + h·vᵢ)
+uᵢ = Kp·eᵢ + Kd·Δvᵢ + Kf·aᵢ₋₁,V2V</code></pre>
+<h3 id="lider-arac-i-0-2">Lider Araç (i = 0)<a class="capa" href="#lider-arac-i-0-2" aria-label="Bağlantı">#</a></h3>
+<p><strong>Profil örneği (S2 - Ani frenleme):</strong></p>
+<pre><code class="dil-matlab">dt = 0.01;
+t  = 0:dt:30;
+v0 = zeros(size(t));
+a0 = zeros(size(t));
+
+for k = 1:numel(t)
+    if t(k) &lt; 5
+        v0(k) = 25;                     % Sabit hız (m/s)
+    elseif t(k) &lt; 8
+        a0(k) = -3;                     % Frenleme (m/s²)
+        v0(k) = 25 - 3*(t(k) - 5);
+    else
+        v0(k) = 16;                     % Yeni sabit hız: 25 - 3*3
+    end
+end
+
+p0 = cumtrapz(t, v0);                   % Konum = hızın integrali (m)</code></pre>
+<h2 id="literatur-kaynaklari">📚 LİTERATÜR KAYNAKLARI<a class="capa" href="#literatur-kaynaklari" aria-label="Bağlantı">#</a></h2>
+<h3 id="ucuncu-mertebe-model-kullanan-makaleler">Üçüncü Mertebe Model Kullanan Makaleler<a class="capa" href="#ucuncu-mertebe-model-kullanan-makaleler" aria-label="Bağlantı">#</a></h3>
+<ol>
+<li><strong>Zhang et al. (2021) - IEEE T-ITS <span>[1]</span></strong><ul>
+<li>"Cooperative Adaptive Cruise Control With Robustness Against Communication Delay: An Approach in the Space Domain"</li>
+<li>Üçüncü mertebe model, uzay domeninde gecikmeye dayanıklı CACC</li>
+</ul>
+</li>
+</ol>
+
+<ol>
+<li><strong>de Haan et al. (2025) - IEEE TCST <span>[7]</span></strong><ul>
+<li>"Cooperative Adaptive Cruise Control for Heterogeneous Platoons With Delays: Controller Design and Experiments"</li>
+<li>Farklı τᵢ değerleri, aktüatör + haberleşme gecikmesi</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda">Temel Kaynaklar (projedeki <span>[1]</span>-<span>[10]</span> numaralandırmasının dışında)<a class="capa" href="#temel-kaynaklar-projedeki-1-10-numaralandirmasinin-disinda" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li><strong>Ploeg, van de Wouw, Nijmeijer (2014) - IEEE TCST 22(2)</strong> - "Lp String Stability of Cascaded Systems: Application to Vehicle Platooning", <a href="https://doi.org/10.1109/TCST.2013.2258346" target="_blank" rel="noopener">10.1109/TCST.2013.2258346</a>. String stability tanımı.</li>
+<li><strong>Ploeg et al. (2011) - IEEE ITSC</strong> - "Design and experimental evaluation of cooperative adaptive cruise control", <a href="https://doi.org/10.1109/ITSC.2011.6082981" target="_blank" rel="noopener">10.1109/ITSC.2011.6082981</a>. uᵢ₋₁ feedforward'lı standart CACC yapısı.</li>
+<li><strong>Naus et al. (2010) - IEEE T-VT 59(9)</strong> - "String-Stable CACC Design and Experimental Validation: A Frequency-Domain Approach", <a href="https://doi.org/10.1109/TVT.2010.2076320" target="_blank" rel="noopener">10.1109/TVT.2010.2076320</a>. Frekans alanında string stability tasarımı.</li>
+<li><strong>Rajamani (2012) - Vehicle Dynamics and Control, 2. baskı, Springer</strong> - ACC ve string stability bölümü; <code>h ≥ 2τ</code> koşulu. Bölüm numarası <mark class="dogrulanacak">doğrulanacak</mark>.</li>
+</ul>
+
+<h3 id="mathworks-ornekleri">MathWorks Örnekleri<a class="capa" href="#mathworks-ornekleri" aria-label="Bağlantı">#</a></h3>
+<ul>
+<li><a href="https://www.mathworks.com/help/mpc/ug/adaptive-cruise-control-with-sensor-fusion.html" target="_blank" rel="noopener">Adaptive Cruise Control with Sensor Fusion</a></li>
+<li><a href="https://www.mathworks.com/help/roadrunner/" target="_blank" rel="noopener">Truck Platooning RoadRunner Example</a></li>
+</ul>
+
+<h2 id="ozet-hizli-referans">✅ ÖZET - HIZLI REFERANS<a class="capa" href="#ozet-hizli-referans" aria-label="Bağlantı">#</a></h2>
+<h3 id="denklemler-ucuncu-mertebe">Denklemler (Üçüncü Mertebe)<a class="capa" href="#denklemler-ucuncu-mertebe" aria-label="Bağlantı">#</a></h3>
+<pre class="denklem"><code>ṗᵢ = vᵢ
+v̇ᵢ = aᵢ
+τᵢ·ȧᵢ + aᵢ = uᵢ</code></pre>
+<h3 id="parametreler-2">Parametreler<a class="capa" href="#parametreler-2" aria-label="Bağlantı">#</a></h3>
+<div class="tablo"><table>
+<thead><tr><th>Sembol</th><th>İsim</th><th>Tipik Değer</th><th>Birim</th></tr></thead>
+<tbody>
+<tr><td>τ</td><td>Aktüatör zaman sabiti</td><td class="sayi">0.3 – 0.6</td><td>s</td></tr>
+<tr><td>L</td><td>Araç uzunluğu</td><td class="sayi">5 <span>[2]</span></td><td>m</td></tr>
+<tr><td>d₀</td><td>Durma mesafesi</td><td class="sayi">2 <span>[2]</span></td><td>m</td></tr>
+<tr><td>h</td><td>Zaman aralığı</td><td>0.5 – 2.0 (ACC için h ≥ 2τ)</td><td>s</td></tr>
+<tr><td>Kp</td><td>Oransal kazanç</td><td class="sayi">0.3 – 0.8</td><td>1/s²</td></tr>
+<tr><td>Kd</td><td>Türevsel kazanç</td><td class="sayi">0.6 – 1.5</td><td>1/s</td></tr>
+<tr><td>Kf</td><td>Feedforward kazancı</td><td class="sayi">0.5 – 1.0</td><td class="sayi">-</td></tr>
+<tr><td>τc</td><td>V2V gecikmesi</td><td class="sayi">0 – 200</td><td>ms</td></tr>
+</tbody>
+</table></div>
+<p><strong>Kısa özet:</strong> Takipçiler üçüncü mertebe boyuna modelle temsil edilir. ACC yalnızca mesafe hatası ve bağıl hızı kullanır, CACC buna gecikmeli V2V feedforward ekler. String stability <code>sup|Γ(jω)| ≤ 1</code> ile sayısal olarak kontrol edilir; ACC için <code>h ≥ 2τ</code> gerekli bir ön koşuldur.</p>
+<h3 id="matlab-fonksiyonlari">MATLAB Fonksiyonları<a class="capa" href="#matlab-fonksiyonlari" aria-label="Bağlantı">#</a></h3>
+<pre><code class="dil-matlab">% State-space oluşturma
+sys = ss(A, B, C, D);
+
+% Simulasyon
+[y, t, x] = lsim(sys, u, t);
+
+% Bode plot
+bode(sys);
+
+% Step response
+step(sys);</code></pre>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>
