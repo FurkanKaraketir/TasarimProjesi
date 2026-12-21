@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim Kaybı ve Gecikme Sıçraması Denemeleri · KOM4321 CACC</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<script src="../ortak/not.js" defer></script>
+</head>
+<body>
+<header class="ust"><nav>
+<a href="../index.html" class="marka">KOM4321 CACC</a>
+<a href="../plan/Ara_Rapor_Plani.html">Ara rapor planı</a>
+<a href="../plan/Is_Paketleri.html">İş paketleri</a>
+<a href="1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
+<a href="Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
+<a href="Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="Iletisim_Kaybi_Denemeleri.html" aria-current="page">İletişim kaybı</a>
+<a href="../aciklama/Kod_Rehberi.html">Kod rehberi</a>
+<a href="../aciklama/Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
+<a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
+</nav></header>
+<div class="sayfa">
+<main>
+<header class="not-basi">
+<h1>İletişim Kaybı ve Gecikme Sıçraması Denemeleri</h1>
+<ul class="kunye"><li><strong>Tarih:</strong> 21 Aralık 2026</li><li><strong>Proje:</strong> KOM4321 CACC Tasarımı</li><li><strong>Kategori:</strong> teknik</li></ul>
+</header>
+
+<p>21 Aralık 2026'da yapılan keşif denemeleri. Soru: haberleşme gecikmesi ara ara 300 ms'ye çıkarsa ya da mesajlar tümden kesilirse h = 0.6 s'lik CACC ne yapmalı? Dört deneme var: sabit gecikmede sınır örneği, gecikme sıçraması, ACC'ye düşme ve tam kesinti. Kod: <a href="kodlar/Gecikme/iletisim_denemeleri.m"><code>iletisim_denemeleri.m</code></a> (tablolar) ve <a href="kodlar/Gecikme/iletisim_sekilleri.m"><code>iletisim_sekilleri.m</code></a> (şekiller). Ana gecikme deneyi için bkz. <a href="Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>.</p>
+
+<h2 id="rapor-icin">⭐ Final Rapor İçin Seçilenler<a class="capa" href="#rapor-icin" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Deneme</th><th>Ana sonuç</th><th>Raporda</th></tr></thead>
+<tbody>
+<tr><td><a href="#d1">D1 Sınır örneği</a></td><td>h = 0.6 s sabit gecikmede yaklaşık 205 ms'ye kadar string-stable; 250 ve 300 ms'de dalga konvoy boyunca büyüyor (3. takipçide 1.16 ve 1.41 kat).</td><td><span class="etiket yuksek">final raporda</span> şekil <code>rapor_iletisim_h06_sinir</code></td></tr>
+<tr><td><a href="#d2">D2 Gecikme sıçraması</a></td><td>100 → 300 ms sıçramalar uzun vadede büyütmüyor (oran 0.65–0.88), ama 5 s'den uzun sıçramada o süre boyunca dalga sabit 300 ms kadar büyüyor (1.47–1.54 kat). S2 ve S4 neredeyse hiç etkilenmiyor.</td><td><span class="etiket yuksek">final raporda</span> şekil <code>rapor_iletisim_sicrama</code></td></tr>
+<tr><td><a href="#d3">D3 ACC'ye düşme</a></td><td>Mesaj 250 ms'den eskiyse ACC'ye düşmek h = 0.6 s'de durumu kötüleştiriyor (S4 en küçük boşluk 1.96 → 0.78 m), çünkü ACC bu h'de string-stable değil. Geç mesaj mesajsızlıktan iyi. h'yi açarak düşmek de sık sıçramada daha kötü.</td><td><span class="etiket orta">kısaca</span> bir paragraf ve şekil <code>rapor_iletisim_acc_dusus</code>; h açma şekli ek. Ploeg et al. (2015) ile aynı sonuç (<a href="#literatur">literatür</a>)</td></tr>
+<tr><td><a href="#d4">D4 Tam kesinti</a></td><td>Gecikme ile kayıp mesaj yaşıyla ayrılır. Eşik 0.5–1 s (10 Hz'de 5–10 kaçırılmış mesaj) en iyisi; eşik yokken 20 s kesintide S4 boşluğu 1.27 m'ye iniyor, 0.25 s ise yalnız gecikmede yanlış alarm veriyor.</td><td><span class="etiket yuksek">final raporda</span> şekil <code>rapor_iletisim_kesinti</code> ve öneri</td></tr>
+</tbody>
+</table></div>
+
+<aside class="not uyari"><p><strong>Kullanılmayanlar:</strong> D1 ve D2'nin ilk sürümleri 8 takipçiyle yapıldı. Karışıklık olmasın diye hepsi 3 takipçiyle yeniden koşuldu; 8 takipçili sürümler kaydedilmedi ve raporda geçmeyecek. Sohbette verilen ilk sayılar bu sayfadakilerden biraz farklı olabilir (farklı koşu süresi ve tohum sayısı); geçerli olanlar bu sayfadaki ve <code>sonuclar/iletisim_*.csv</code> dosyalarındaki değerlerdir.</p></aside>
+
+<h2 id="kurulum">🧪 Ortak Kurulum<a class="capa" href="#kurulum" aria-label="Bağlantı">#</a></h2>
+
+<ul>
+<li>3 takipçi, h = 0.6 s, <code>τ</code> = 0.5 s, <code>Kp</code> = 1.0, <code>Kd</code> = 0.8, <code>Kf</code> = 0.8, ivme sınırları −3.5 / +2 m/s² (ISO 15622). MATLAB kopyası <code>coklu_olay_sim.m</code>, <code>dt</code> = 5 ms.</li>
+<li><strong>Bozucu sinüs:</strong> lider hızı <code>20 + 0.3 sin(ωt)</code> m/s, <code>ω</code> = 1.2 veya 1.7 rad/s. 1.7 rad/s, 300 ms'lik CACC'nin |Γ| tepesine; 1.2 rad/s, h = 0.6 s'deki ACC'nin tepesine yakındır.</li>
+<li><strong>Genlik oranı:</strong> 3. takipçinin lidere oranı. <em>Uzun vade</em> t &gt; 30 s'deki RMS oranı; <em>en kötü an</em> iki periyotluk kayan penceredeki tepe oranlarının en büyüğü. 1'in üstü dalganın konvoy boyunca büyüdüğünü gösterir.</li>
+<li><strong>Gecikme sıçraması</strong> (<a href="kodlar/Gecikme/sicrama_tablosu.m"><code>sicrama_tablosu.m</code></a>): gecikme 100 ms'dir, ara ara D saniye boyunca 300 ms'ye çıkar. Sıçramalar arası süre üsteldir; uzun vadede zamanın belirli bir oranı 300 ms'de geçer. 5 tohum.</li>
+<li><strong>Mesaj yaşı:</strong> alıcının elindeki en yeni mesajın gönderiminden beri geçen süre. Mesajlar 10 Hz gelir (D3, D4), bu yüzden yaş gecikme + 0–100 ms'dir.</li>
+</ul>
+
+<h2 id="d1">📐 D1. Sabit Gecikmede h = 0.6 s'nin Sınırı<a class="capa" href="#d1" aria-label="Bağlantı">#</a></h2>
+
+<p><span class="etiket yuksek">final raporda</span> Soru: "200 ms'de stabilite zaten bozuluyor" denebilir mi? Hayır. Analitik sınır yaklaşık 205 ms'dir; bozulma 250 ms'de başlar.</p>
+
+<div class="tablo"><table class="siralanabilir">
+<thead><tr><th><code>τc</code> (ms)</th><th>sup |Γ(jω)|</th><th>Tepe <code>ω</code> (rad/s)</th><th>Sinüs 1.7 rad/s, 3. takipçi / lider</th><th>S2 hata oranı</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>1.000</td><td>(alçak frekans)</td><td>0.63</td><td>0.82</td></tr>
+<tr><td>200</td><td>1.000</td><td>(alçak frekans)</td><td>0.94</td><td>0.84</td></tr>
+<tr><td>250</td><td>1.053</td><td>1.78</td><td>1.16</td><td>0.87</td></tr>
+<tr><td>300</td><td>1.122</td><td>1.70</td><td>1.41</td><td>0.88</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="sekiller/rapor_iletisim_h06_sinir.png" alt="h = 0.6 s'de 100 ve 300 ms gecikmede sinüs yanıtı, araç boyunca genlik ve analitik Γ" loading="lazy"><figcaption>(a) 100 ms'de dalga her araçta küçülüyor; (b) 300 ms'de büyüyor; (c) araç boyunca genlik; (d) analitik |Γ(jω)|.</figcaption></figure>
+
+<ul>
+<li>Büyütme dar bir bantta (yaklaşık 1.5–2.5 rad/s) ve araç başına %5–12'dir. S2 frenlemesinde 300 ms'de bile hata büyümüyor (oran 0.88), çünkü frenleme o banda az enerji koyar.</li>
+<li>Raporda söylenecek: h = 0.6 s ile seçilen kazançlar 200 ms'ye kadar string-stable; sınır bu noktanın hemen üstünde (yaklaşık 205 ms), bu yüzden 200 ms'de pay dardır.</li>
+</ul>
+
+<h2 id="d2">📡 D2. Gecikme Sıçraması: 100 → 300 ms<a class="capa" href="#d2" aria-label="Bağlantı">#</a></h2>
+
+<p><span class="etiket yuksek">final raporda</span> Düz CACC, mesaj sürekli; alıcı en yeni mesajı kullanır.</p>
+
+<div class="tablo"><table class="siralanabilir">
+<thead><tr><th>Sıçrama süresi</th><th>300 ms'de geçen zaman</th><th>Uzun vade oranı</th><th>En kötü an oranı</th><th>S2 RMSE (m)</th><th>S4 en küçük boşluk (m)</th></tr></thead>
+<tbody>
+<tr><td>sabit 100 ms</td><td>%0</td><td>0.63</td><td>0.63</td><td>0.60</td><td>1.96</td></tr>
+<tr><td>sabit 300 ms</td><td>%100</td><td>1.41</td><td>1.41</td><td>0.62</td><td>1.96</td></tr>
+<tr><td>1 s</td><td>%10</td><td>0.65</td><td>1.07</td><td>0.62</td><td>1.96</td></tr>
+<tr><td>1 s</td><td>%30</td><td>0.75</td><td>1.28</td><td>0.59</td><td>1.96</td></tr>
+<tr><td>1 s</td><td>%50</td><td>0.86</td><td>1.32</td><td>0.63</td><td>1.96</td></tr>
+<tr><td>5 s</td><td>%10</td><td>0.71</td><td>1.51</td><td>0.58</td><td>1.96</td></tr>
+<tr><td>5 s</td><td>%30</td><td>0.79</td><td>1.47</td><td>0.60</td><td>1.96</td></tr>
+<tr><td>10 s</td><td>%10</td><td>0.76</td><td>1.54</td><td>0.60</td><td>1.96</td></tr>
+<tr><td>10 s</td><td>%30</td><td>0.88</td><td>1.54</td><td>0.60</td><td>1.96</td></tr>
+<tr><td>20 s</td><td>%10</td><td>0.77</td><td>1.53</td><td>0.60</td><td>1.96</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="sekiller/rapor_iletisim_sicrama.png" alt="Kısa ve uzun 300 ms sıçramalarında gecikme dizisi ve dalga büyümesi" loading="lazy"><figcaption>Sinüs 1.7 rad/s. (a, c) 1 s'lik sık sıçramalar: oran 100 ms ile 300 ms arasında gidip geliyor. (b, d) 10 s'lik tek sıçrama: o süre boyunca oran sabit 300 ms düzeyine çıkıyor, bitince 100 ms düzeyine dönüyor.</figcaption></figure>
+
+<ul>
+<li>Uzun vadede sıçramalar büyütmüyor: 100 ms'deki sönüm, 300 ms'deki kısa büyümeyi bastırıyor.</li>
+<li>Sıçrama sistemin oturma süresinden (birkaç saniye) uzunsa, o süre boyunca konvoy sabit 300 ms gibi davranıyor; en kötü an oranı 1.5'e çıkıyor (sinüsün sürekli o frekansta olduğu en kötü durumda).</li>
+<li>Gerçekçi manevralarda (S2, S4) fark yok: RMSE 0.58–0.63 m, en küçük boşluk 1.96 m.</li>
+</ul>
+
+<h2 id="d3">🔁 D3. Mesaj Gecikince ACC'ye Düşmek<a class="capa" href="#d3" aria-label="Bağlantı">#</a></h2>
+
+<p><span class="etiket orta">kısaca</span> Mesaj yaşı 250 ms'yi geçince feedforward kapanır (<code>Kf</code> = 0, ACC); yeni mesaj gelince CACC'ye dönülür. Ek olarak h'nin 1.2 s'ye (ACC'nin kararlı olduğu bölge, sınır 1.02 s) belirli bir hızla açıldığı türler denendi. Önemli bilgi: h = 0.6 s'deki ACC'nin analitik tepesi sup|Γ| = 1.50 (<code>ω</code> = 1.17 rad/s); 1.2 rad/s sinüste 3 takipçide dalga 3.35 kat büyüyor.</p>
+
+<div class="tablo"><table class="siralanabilir">
+<thead><tr><th>Sıçrama</th><th>Yöntem</th><th>En kötü an, 1.2 rad/s</th><th>En kötü an, 1.7 rad/s</th><th>S2 en küçük boşluk (m)</th><th>S4 en küçük boşluk (m)</th></tr></thead>
+<tbody>
+<tr><td>1 s, %30</td><td>Düz CACC</td><td>0.41</td><td>1.37</td><td>11.50</td><td>1.96</td></tr>
+<tr><td>1 s, %30</td><td>ACC, h 0.6 s</td><td>0.56</td><td>0.82</td><td>10.91</td><td>1.64</td></tr>
+<tr><td>1 s, %30</td><td>ACC, h → 1.2 s, 0.05 s/s</td><td>8.68</td><td>9.72</td><td>11.35</td><td>1.72</td></tr>
+<tr><td>1 s, %30</td><td>ACC, h → 1.2 s, 0.2 s/s</td><td>27.6</td><td>31.2</td><td>5.60</td><td>1.81</td></tr>
+<tr><td>1 s, %30</td><td>ACC, h anında 1.2 s</td><td>45.4</td><td>49.8</td><td>0.28</td><td><strong>çarpışma</strong></td></tr>
+<tr><td>5 s, %30</td><td>Düz CACC</td><td>0.62</td><td>1.66</td><td>11.50</td><td>1.96</td></tr>
+<tr><td>5 s, %30</td><td>ACC, h 0.6 s</td><td>1.94</td><td>1.53</td><td>9.47</td><td><strong>0.78</strong></td></tr>
+<tr><td>5 s, %30</td><td>ACC, h → 1.2 s, 0.05 s/s</td><td>14.6</td><td>18.2</td><td>11.11</td><td>1.42</td></tr>
+<tr><td>5 s, %30</td><td>ACC, h → 1.2 s, 0.1 s/s</td><td>38.4</td><td>43.5</td><td>5.84</td><td>1.81</td></tr>
+<tr><td>5 s, %30</td><td>ACC, h → 1.2 s, 0.2 s/s</td><td>65.3</td><td>73.6</td><td><strong>çarpışma</strong></td><td><strong>çarpışma</strong></td></tr>
+<tr><td>10 s, %10</td><td>Düz CACC</td><td>0.70</td><td>1.74</td><td>11.51</td><td>1.96</td></tr>
+<tr><td>10 s, %10</td><td>ACC, h 0.6 s</td><td>2.70</td><td>1.73</td><td>7.24</td><td>1.44</td></tr>
+<tr><td>10 s, %10</td><td>ACC, h → 1.2 s, 0.05 s/s</td><td>13.2</td><td>15.2</td><td>11.48</td><td>1.96</td></tr>
+<tr><td>10 s, %10</td><td>ACC, h anında 1.2 s</td><td>42.0</td><td>54.7</td><td>7.29</td><td>1.90</td></tr>
+</tbody>
+</table></div>
+<p>Tablonun tamamı (0.1 s/s ve bütün ölçütler): <code>sonuclar/iletisim_D3_acc_dusus.csv</code>. h açılan türlerde sinüs oranı çok büyük çıkıyor, çünkü h'yi açıp kapamak lidere göre çok büyük bir hız değişimi yaratıyor (lider ±0.3 m/s salınırken takipçi birkaç m/s yavaşlıyor).</p>
+
+<figure><img src="sekiller/rapor_iletisim_acc_dusus.png" alt="S4 dur-kalkta düz CACC ile ACC'ye düşen CACC'nin boşlukları" loading="lazy"><figcaption>S4 dur-kalk, 5 s'lik 300 ms sıçramaları. İlk sıçrama frenlemeye denk geliyor; ACC'ye düşen konvoy durma mesafesinin altına iniyor (0.78 m), düz CACC 1.96 m'de kalıyor.</figcaption></figure>
+
+<details><summary>Ek şekil: h'yi 1.2 s'ye açarak ACC'ye düşmek</summary>
+<figure><img src="sekiller/iletisim_h_rampa.png" alt="Sinüs 1.2 rad/s altında düz CACC, ACC'ye düşüş ve h açan ACC'nin hızları" loading="lazy"><figcaption>10 s'lik tek sıçrama, 1.2 rad/s sinüs. h açılınca her araç yavaşlıyor; ACC h 1.02 s'yi geçene kadar kararsız olduğu için yavaşlama konvoy boyunca büyüyor (3. takipçi 20'den ~14 m/s'ye iniyor).</figcaption></figure>
+</details>
+
+<ul>
+<li><strong>Geç mesaj, mesajsızlıktan iyi:</strong> 300 ms'lik CACC dar bir bantta %12 büyütüyor; h = 0.6 s'deki ACC ise daha alçak ve geniş bir bantta %50 büyütüyor.</li>
+<li><strong>Boşluk açmak da bir bozucu:</strong> h'yi açmak için her araç yavaşlamak zorunda. Hızlı açılmada araçlar ivme sınırına dayanıp çarpışıyor; sık sıçramada sürekli açıp kapamak durumu daha da kötüleştiriyor.</li>
+<li>Bu yüzden ACC'ye düşme yalnız gerçek iletişim kaybında anlamlı (bkz. D4).</li>
+</ul>
+
+<h2 id="d4">📴 D4. Tam Kesinti: Gecikme mi, Kayıp mı?<a class="capa" href="#d4" aria-label="Bağlantı">#</a></h2>
+
+<p><span class="etiket yuksek">final raporda</span> Alıcı geç gelen mesajla kaybolan mesajı ayırt edemez; tek bilgisi elindeki en yeni mesajın yaşıdır. Kural: yaş eşiğin altındaysa gecikmedir, son mesajla CACC sürer; eşiği aşarsa kayıptır, ACC'ye geçilir ve h 0.05 s/s ile 1.2 s'ye açılır. Mesaj dönünce CACC'ye dönülür ve h aynı hızla 0.6 s'ye iner. Burada 10 Hz mesaj ve 100 ms gecikme var; belli bir anda bütün mesajlar kesiliyor.</p>
+
+<p>En küçük boşluk (m), kesinti frenlemeden hemen önce (t = 4 s) başlıyor:</p>
+<div class="tablo"><table class="siralanabilir">
+<thead><tr><th>Yöntem</th><th>S2, 5 s</th><th>Şiddetli S2, 5 s</th><th>S2, 20 s</th><th>Şiddetli S2, 20 s</th><th>S4, 20 s</th></tr></thead>
+<tbody>
+<tr><td>Son mesajı tut (eşik yok)</td><td>7.64</td><td>7.16</td><td>7.24</td><td>6.59</td><td><strong>1.27</strong></td></tr>
+<tr><td>Eşik 0.25 s</td><td>11.51</td><td>11.52</td><td>11.48</td><td>11.48</td><td>1.96</td></tr>
+<tr><td>Eşik 0.5 s</td><td>11.52</td><td>11.53</td><td>11.48</td><td>11.48</td><td>1.96</td></tr>
+<tr><td>Eşik 1 s</td><td>11.51</td><td>11.46</td><td>11.48</td><td>11.48</td><td>1.96</td></tr>
+<tr><td>Eşik 2 s</td><td>10.38</td><td>9.69</td><td>10.29</td><td>9.56</td><td>1.96</td></tr>
+<tr><td>Eşik 1 s, h açılmaz</td><td>7.64</td><td>7.16</td><td>7.24</td><td>6.59</td><td>1.27</td></tr>
+</tbody>
+</table></div>
+
+<p>Kesinti frenlemenin ortasında (t = 6 s) başlarsa bütün eşikler benzer (S2 boşlukları 10.9–11.6 m), çünkü elde tutulan son mesaj bir fren mesajıdır. Ama h açılmadan ACC'ye düşmek 5 s'lik kesintide S4 boşluğunu <strong>0.24 m</strong>'ye indiriyor. 2 s'lik kısa kesintide yöntemler arasında belirgin fark yok. Bütün satırlar: <code>sonuclar/iletisim_D4_kesinti.csv</code>.</p>
+
+<p><strong>Yanlış alarm:</strong> kayıp yok, gecikme yalnız 10 s boyunca 300 ms'ye çıkıyor (mesaj yaşı en çok ~400 ms). Eşik 0.25 s iken araç 9.95 s boyunca gereksiz yere ACC'ye düşüyor; eşik 0.5 s ve 1 s iken hiç düşmüyor.</p>
+
+<figure><img src="sekiller/rapor_iletisim_kesinti.png" alt="S4'te 20 s'lik tam kesintide en küçük boşluk ve 3. takipçinin h değeri" loading="lazy"><figcaption>S4 dur-kalk, 4–24 s arasında V2V tümden kesik. (a) Eşik yokken boşluk d₀'ın altına iniyor (1.27 m); eşikli türler 1.96 m'de kalıyor. (b) 3. takipçinin h değeri: eşikten sonra 0.05 s/s ile 1.2 s'ye açılıyor, mesaj dönünce iniyor.</figcaption></figure>
+
+<aside class="not iyi"><p><strong>Öneri:</strong> eşik, beklenen en büyük gecikme artı bir mesaj aralığından biraz büyük seçilir. Bizde 300 + 100 ms → <strong>0.5 s (10 Hz'de 5 kaçırılmış mesaj)</strong>; daha temkinli istenirse 1 s. Eşiğin altında geç mesajla CACC sürer, üstünde ACC'ye geçilip h yavaşça (≤ 0.05 s/s, 0.6 → 1.2 s yaklaşık 12 s) açılır. Literatürdeki karşılığı: <a href="#literatur">aşağıda</a>.</p></aside>
+
+<h3 id="literatur">Literatürle karşılaştırma<a class="capa" href="#literatur" aria-label="Bağlantı">#</a></h3>
+<p>İki kaynak, projenin kaynakçasında ([1]–[11]) yok; künye ve özetler DOI/arXiv kayıtlarından doğrulandı (21 Aralık 2026). Yalnız özetler okundu, tam metin okunmadı.</p>
+<div class="tablo"><table>
+<thead><tr><th>Kaynak</th><th>Ne diyor (özetten)</th><th>Bizim bulguyla ilişkisi</th></tr></thead>
+<tbody>
+<tr><td>J. Ploeg, E. Semsar-Kazerooni, G. Lijster, N. van de Wouw, H. Nijmeijer, "Graceful Degradation of Cooperative Adaptive Cruise Control", <em>IEEE T-ITS</em>, 16(1), 488–497, 2015. <a href="https://doi.org/10.1109/TITS.2014.2349498">doi:10.1109/TITS.2014.2349498</a></td><td>Paket kaybında CACC fiilen ACC'ye düşer ve string stability için gereken en küçük araç arası mesafe büyür. Çözüm olarak öncülün ivmesini araç üstü algılayıcılarla kestirip, kalıcı paket kaybında bu stratejiye geçiyorlar; kayıp olmadan gecikme artarsa ayrı bir geçiş ölçütü öneriyorlar. Benzetim ve deneyde ACC'ye düşmeye göre belirgin iyileşme.</td><td>D3 ile örtüşüyor: h = 0.6 s'de ACC'ye düşmek string stability'yi bozuyor. "Gecikme" ile "kalıcı kayıp" için ayrı karar da D4'teki mesaj yaşı eşiğiyle aynı fikir. Fark: onlar boşluğu açmak yerine öncülün ivmesini kestiriyor; biz bunu denemedik.</td></tr>
+<tr><td>J. Böhm, E. Schöneberg, K. Schmidt, W. Fischer, D. Görges, "Cooperative Adaptive Cruise Control with Variable Time Headway for Graceful Degradation under Fluctuating Network Quality of Service", ECC 2026. <a href="https://arxiv.org/abs/2604.01795">arXiv:2604.01795</a></td><td>Ağ kalitesi düşünce istenen aralığın time-headway çarpanı değiştirilerek çevrimiçi uyarlanması gerekiyor; sanal bir öncüle mesafe kontrolüyle ve IQC ile gürbüz kararlılık gösteriliyor.</td><td>D3–D4'teki "kayıpta h'yi açma" fikrinin aynısı. Bizim bulgumuz (h'yi hızlı açmak bozucu, ≤ 0.05 s/s gerekli) bu yöntemde geçişin neden dikkatle yapılması gerektiğini gösteriyor; açılma hızı özette yok.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="matlab-uygulamasi">💻 MATLAB Uygulaması<a class="capa" href="#matlab-uygulamasi" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><a href="kodlar/Gecikme/iletisim_denemeleri.m"><code>Gecikme/iletisim_denemeleri.m</code></a></td><td>D1–D4 tablolarını üretir, <code>sonuclar/iletisim_denemeleri.mat</code> ve <code>iletisim_*.csv</code> dosyalarına yazar (~25 dakika).</td></tr>
+<tr><td><a href="kodlar/Gecikme/iletisim_sekilleri.m"><code>Gecikme/iletisim_sekilleri.m</code></a></td><td>Beş şekli çizer; <code>sekilleri_uret</code> bunu da çalıştırır (~3 dakika).</td></tr>
+<tr><td><a href="kodlar/Gecikme/sicrama_tablosu.m"><code>Gecikme/sicrama_tablosu.m</code></a></td><td>100 ms'den ara ara 300 ms'ye sıçrayan gecikme dizisi.</td></tr>
+<tr><td><a href="kodlar/CACC_Coklu/coklu_olay_sim.m"><code>CACC_Coklu/coklu_olay_sim.m</code></a></td><td>Yeni seçenekler: <code>ol.tauc_tablo</code> (hazır gecikme dizisi), <code>ol.h_kayip</code> ve <code>ol.h_hiz</code> (zaman aşımında h'yi açmak); yeni çıktı <code>h_log</code>. Seçenekler verilmezse sonuçlar öncekiyle birebir aynı (fark 0 m).</td></tr>
+</tbody>
+</table></div>
+
+<pre><code class="dil-matlab">ol = struct('tauc', 0.1, 'f_mesaj', 10, 'kesinti', [4 24], ...
+            'zaman_asimi', 0.5, 'h_kayip', 1.2, 'h_hiz', 0.05);
+o = konvoy_kostur(konvoy_parametreleri(), 0.6, S4, ol, 0.005);   % o.h_log: araç başına h</code></pre>
+
+<h2 id="parametre-tablosu">📊 Parametre Tablosu<a class="capa" href="#parametre-tablosu" aria-label="Bağlantı">#</a></h2>
+
+<div class="tablo"><table>
+<thead><tr><th>Parametre</th><th>Değer</th><th>Açıklama</th></tr></thead>
+<tbody>
+<tr><td><code>h</code></td><td>0.6 s</td><td>CACC time-headway</td></tr>
+<tr><td><code>N</code></td><td>3</td><td>Takipçi sayısı</td></tr>
+<tr><td><code>τc</code></td><td>100 ms, sıçramada 300 ms</td><td>V2V gecikmesi</td></tr>
+<tr><td><code>f_mesaj</code></td><td>10 Hz</td><td>Mesaj hızı (D3, D4)</td></tr>
+<tr><td>Zaman aşımı eşiği</td><td>0.25, 0.5, 1, 2 s</td><td>Önerilen 0.5 s</td></tr>
+<tr><td><code>h_kayip</code></td><td>1.2 s</td><td>Kayıpta hedef h (ACC sınırı 1.02 s)</td></tr>
+<tr><td><code>h_hiz</code></td><td>0.05–0.2 s/s, anında</td><td>h açılma hızı; önerilen ≤ 0.05 s/s</td></tr>
+<tr><td>Sinüs</td><td>±0.3 m/s, 1.2 ve 1.7 rad/s</td><td>Lider hız bozucusu</td></tr>
+<tr><td>Tohum</td><td>1–5</td><td>Sıçrama dizileri</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="kisa-ozet">📝 Kısa Özet<a class="capa" href="#kisa-ozet" aria-label="Bağlantı">#</a></h2>
+<ul>
+<li>h = 0.6 s sabit gecikmede ~205 ms'ye kadar string-stable; 250–300 ms'de dar bir bantta araç başına %5–12 büyütme var.</li>
+<li>100 → 300 ms sıçramalar uzun vadede büyütmüyor; uzun sıçrama süresince konvoy sabit 300 ms gibi davranıyor. S2 ve S4 etkilenmiyor.</li>
+<li>Mesaj gecikince ACC'ye düşmek h = 0.6 s'de zararlı: geç mesaj mesajsızlıktan iyi.</li>
+<li>Gecikme ile kayıp mesaj yaşıyla ayrılır: 0.5 s eşik (5 kaçırılmış mesaj), sonra ACC ve h'nin yavaşça 1.2 s'ye açılması.</li>
+</ul>
+
+<footer class="alt">KOM4321 Tasarım Projesi · Yıldız Teknik Üniversitesi, Kontrol ve Otomasyon Mühendisliği</footer>
+</main>
+<aside id="icindekiler" aria-label="İçindekiler"></aside>
+</div>
+</body>
+</html>

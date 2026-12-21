@@ -6,12 +6,17 @@ function o = coklu_olay_sim(p, h, ol, lider_ivme, T_stop, dt)
 % Haberleşme
 %   ol.tauc          sabit V2V gecikmesi (s); 0 veya en az dt
 %   ol.tauc_rastgele [alt ust] (s): her ol.tutma saniyede yeniden çekilen rastgele gecikme
+%   ol.tauc_tablo    hazır gecikme dizisi (s): satır j, j. tutma aralığı; tek sütun ya da alıcı
+%                    başına sütun. Verilirse tauc_rastgele yerine kullanılır (ör. ani yükselmeler)
 %   ol.arac_bazli    true: her alıcının gecikmesi ayrı, false: hepsi aynı
 %   ol.f_mesaj       mesaj hızı (Hz); 0 = sürekli sinyal, kayıp ve kesinti için 0'dan büyük olmalı
 %   ol.kayip         paket kayıp olasılığı (0-1), alıcı ve gönderici çifti başına bağımsız
 %   ol.kesinti       [t1 t2; ...] (s): bu aralıkta gönderilen hiçbir paket ulaşmaz
 %   ol.zaman_asimi   (s): bundan eski mesaj kullanılmaz, araç o terim için ACC'ye düşer
 %                    (Inf = son gelen mesaj sonsuza kadar tutulur)
+%   ol.h_kayip       zaman aşımında hedef time-headway (s); öncülün mesajı geçersizken aracın h'si
+%                    ol.h_hiz (s/s) hızla buna çıkar, mesaj gelince aynı hızla h'ye iner
+%                    (boş = h değişmez; h_hiz = Inf anında geçiş)
 %   ol.en_yeni_mesaj true: değişken gecikmede alıcı yalnızca şimdiye kadar aldığı en yeni
 %                    mesajı kullanır, gönderim zamanı sigma(t) hiç geri gitmez (rapor Denk. 13)
 % Konvoy
@@ -32,7 +37,7 @@ function o = coklu_olay_sim(p, h, ol, lider_ivme, T_stop, dt)
 %
 % Çıktılar coklu_sim ile aynı, ek olarak x_log, u_log (istenen ivme), tauc_log (alıcı 1'in
 % çekilen gecikmesi), tauc_etkin_log (alıcı 1'in kullandığı mesajın yaşı t - sigma(t)),
-% v2v_log (geçerli V2V mesaj oranı).
+% v2v_log (geçerli V2V mesaj oranı), h_log (araç başına o anki time-headway).
 % Devre dışı araçların x, v, a, d, e değerleri NaN'dır. Araya giren araç son sütundadır.
 
 ol = varsayilan(ol);
@@ -51,6 +56,7 @@ giren_var = ~isempty(ol.giris);
 nv = N + 1 + giren_var;                     % toplam araç sayısı
 t = (0:dt:T_stop)';  n = numel(t);
 d_ss = p.d0 + h*p.v0;
+h_kayip = h;  if ~isempty(ol.h_kayip), h_kayip = ol.h_kayip; end
 
 x = zeros((3 + filtreli)*nv, 1);            % [p; v; a; (z)], 1 = lider; z = süzülmüş mesaj
 x(1:N + 1) = -(0:N)' * (d_ss + p.L);
@@ -61,7 +67,12 @@ akis = RandStream('twister', 'Seed', ol.tohum);
 
 % Rastgele gecikme tablosu (alıcı başına)
 tab_tauc = [];
-if ~isempty(ol.tauc_rastgele)
+if ~isempty(ol.tauc_tablo)
+    tab_tauc = ol.tauc_tablo;
+    if size(tab_tauc, 2) == 1, tab_tauc = repmat(tab_tauc, 1, nv); end
+    if size(tab_tauc, 1) < ceil(T_stop/ol.tutma) + 2, error('tauc_tablo koşu süresini kapsamıyor.'); end
+    if min(tab_tauc, [], 'all') < dt, error('Gecikme tablosunun alt sınırı en az dt olmalı.'); end
+elseif ~isempty(ol.tauc_rastgele)
     n_t = ceil(T_stop/ol.tutma) + 2;
     tab_tauc = ol.tauc_rastgele(1) + diff(ol.tauc_rastgele)*rand(akis, n_t, nv);
     if ~ol.arac_bazli, tab_tauc = repmat(tab_tauc(:, 1), 1, nv); end
@@ -99,6 +110,7 @@ o.tout = t;
 o.x_log = NaN(n, nv);  o.v_log = NaN(n, nv);  o.a_log = NaN(n, nv);  o.u_log = NaN(n, nv);
 o.d_log = NaN(n, nv - 1);  o.e_log = NaN(n, nv - 1);
 o.tauc_log = zeros(n, 1);  o.tauc_etkin_log = zeros(n, 1);  o.v2v_log = ones(n, 1);
+hv = h*ones(nv, 1);  o.h_log = NaN(n, nv);   % araç başına o anki time-headway
 ta = lider_ivme(:, 1);  aa = lider_ivme(:, 2);
 
 zincir = 1:N + 1;                           % o anda şeritte sırayla giden araçlar
@@ -123,7 +135,7 @@ for k = 1:n
         zincir = [zincir(1:yer - 1), nv, zincir(yer:end)];
     end
 
-    [~, u, gecerli, tauc_k] = turev(t(k), x, k);
+    [~, u, gecerli, tauc_k, on_iyi] = turev(t(k), x, k);
     v = x(i_v + 1:i_v + nv);  a = x(i_a + 1:i_a + nv);
     if ~lider_lag, a(1) = u(1); end
     hV(k, :) = v';  hU(k, :) = u';
@@ -136,9 +148,11 @@ for k = 1:n
     for s = 2:numel(akt)
         d_s = x(akt(s - 1)) - x(akt(s)) - p.L;
         o.d_log(k, akt(s) - 1) = d_s;
-        o.e_log(k, akt(s) - 1) = d_s - p.d0 - h*v(akt(s));
+        o.e_log(k, akt(s) - 1) = d_s - p.d0 - hv(akt(s))*v(akt(s));
     end
-    o.tauc_log(k) = tauc_k;  o.v2v_log(k) = gecerli;
+    o.tauc_log(k) = tauc_k;  o.v2v_log(k) = gecerli;  o.h_log(k, :) = hv';
+    hedef = h + (h_kayip - h)*~on_iyi;          % öncülün mesajı yoksa h_kayip'e doğru
+    hv = hv + max(min(hedef - hv, ol.h_hiz*dt), -ol.h_hiz*dt);
     if tauc_k > 0, o.tauc_etkin_log(k) = t(k) - gonderim_zamani(t(k), 2); end
     if k == n, break; end
 
@@ -154,24 +168,24 @@ for k = 1:n
     end
 end
 
-    function [dx, u, gecerli, tauc_k] = turev(ts, xs, ks)
+    function [dx, u, gecerli, tauc_k, on_iyi] = turev(ts, xs, ks)
         pos = xs(1:nv);  vs = xs(i_v + 1:i_v + nv);  as = xs(i_a + 1:i_a + nv);
         if filtreli, z_simdi = xs(3*nv + 1:4*nv); end
         u = zeros(nv, 1);
         u(1) = fren_uygula(lider(ts), 1, ts);
-        n_top = 0;  n_iyi = 0;  tauc_k = tauc_oku(ts, 2);
+        n_top = 0;  n_iyi = 0;  tauc_k = tauc_oku(ts, 2);  on_iyi = true(nv, 1);
         for s = 2:numel(zincir)
             arac = zincir(s);
             ig = 1;
             if size(tab_gd, 1) > 1, ig = floor(ts/ol.gurultu_tutma) + 1; end
             d_i = pos(zincir(s - 1)) - pos(arac) - p.L + tab_gd(ig, arac);
-            ui = p.Kp*(d_i - p.d0 - h*vs(arac)) + p.kv(1)*(vs(zincir(s - 1)) - vs(arac) + tab_gv(ig, arac));
+            ui = p.Kp*(d_i - p.d0 - hv(arac)*vs(arac)) + p.kv(1)*(vs(zincir(s - 1)) - vs(arac) + tab_gv(ig, arac));
             if v2v_var(arac)
                 for j = 1:min(s - 1, M)
                     gon = zincir(s - j);
                     if ~v2v_var(gon) || (p.ka(j) == 0 && (j == 1 || p.kv(j) == 0)), continue; end
                     [vg, ug, iyi] = mesaj(gon, arac, ts, ks, vs, u, as);
-                    n_top = n_top + 1;  n_iyi = n_iyi + iyi;
+                    n_top = n_top + 1;  n_iyi = n_iyi + iyi;  if j == 1, on_iyi(arac) = iyi; end
                     if ~iyi, continue; end
                     if j >= 2, ui = ui + p.kv(j)*(vg - vs(arac)); end
                     ui = ui + p.ka(j)*ug;
@@ -275,10 +289,10 @@ end
 end
 
 function ol = varsayilan(ol)
-v = struct('tauc', 0.1, 'tauc_rastgele', [], 'tutma', 0.5, 'arac_bazli', true, 'f_mesaj', 0, ...
+v = struct('tauc', 0.1, 'tauc_rastgele', [], 'tauc_tablo', [], 'tutma', 0.5, 'arac_bazli', true, 'f_mesaj', 0, ...
     'kayip', 0, 'kesinti', [], 'zaman_asimi', Inf, 'cikis', [], 'giris', [], 'gurultu', [0 0], ...
     'gurultu_tutma', 0.05, 'ariza', [], 'ani_fren', [], 'tohum', 1, ...
-    'en_yeni_mesaj', false, 'dur_korumasi', false);
+    'en_yeni_mesaj', false, 'dur_korumasi', false, 'h_kayip', [], 'h_hiz', Inf);
 for f = fieldnames(v)'
     if ~isfield(ol, f{1}), ol.(f{1}) = v.(f{1}); end
 end

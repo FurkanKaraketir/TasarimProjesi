@@ -15,6 +15,7 @@
 <a href="../teknik/1D_Arac_Dinamigi_Denklemler.html">Denklemler</a>
 <a href="../teknik/Coklu_Oncul_ve_Olay_Senaryolari.html">Çok öncül ve olaylar</a>
 <a href="../teknik/Gecikme_Deneyi_Sonuclari.html">Gecikme deneyi</a>
+<a href="../teknik/Iletisim_Kaybi_Denemeleri.html">İletişim kaybı</a>
 <a href="Kod_Rehberi.html" aria-current="page">Kod rehberi</a>
 <a href="Arac_Modelleme_Aciklamasi.html">1D model kararı</a>
 <a href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html">Literatür ve fikirler</a>
@@ -143,6 +144,8 @@
 <tr><td><code>degisken_gecikme_siniri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Gecikme değişkenken string stability'nin nerede bozulduğunu tarar (~30 dakika).</td></tr>
 <tr><td><code>kontrol_sinyali.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Kontrol sinyalinin uç değerlerini ve sınırlara uzaklığını yazar (<code>ham_komut.m</code> yardımcısıdır).</td></tr>
 <tr><td><code>gecikme_sekilleri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Sonuçlardan on rapor şekli çizer.</td></tr>
+<tr><td><code>iletisim_denemeleri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Gecikme sıçraması, ACC'ye düşme ve tam kesinti denemelerinin tablolarını üretir (~25 dakika). Yorum: <a href="../teknik/Iletisim_Kaybi_Denemeleri.html">İletişim kaybı</a>.</td></tr>
+<tr><td><code>iletisim_sekilleri.m</code></td><td><span class="etiket iyi">çalıştır</span></td><td>Bu denemelerin beş şeklini çizer (<code>sicrama_tablosu.m</code> 100→300 ms gecikme dizisini üretir).</td></tr>
 <tr><td><code>konvoy_senaryolari.m</code><br><code>sinus_senaryosu.m</code></td><td><span class="etiket">yardımcı</span></td><td>Lider hareketleri: S1, S2, S4 ve sinüs biçimli S3.</td></tr>
 <tr><td><code>konvoy_kostur.m</code></td><td><span class="etiket">yardımcı</span></td><td>Bir senaryoyu bir kez koşturur.</td></tr>
 <tr><td><code>konvoy_metrikleri.m</code><br><code>s3_genlik_orani.m</code></td><td><span class="etiket">yardımcı</span></td><td>RMSE, en büyük hata, jerk ve S3 genlik oranı gibi ölçütleri hesaplar.</td></tr>
@@ -186,6 +189,7 @@
 <tr><td><code>olay_arac_cikisi</code>, <code>olay_lider_ani_fren</code></td><td><code>CACC_Coklu/CACC_coklu_olay.m</code></td></tr>
 <tr><td><code>rapor_akis_semasi</code>, <code>rapor_blok_diyagrami</code>, <code>rapor_es_simulasyon</code></td><td><code>rapor_diyagramlari.m</code></td></tr>
 <tr><td>Diğer <code>rapor_gecikme_*</code> şekilleri ve <code>rapor_kazanc_taramasi</code></td><td><code>Gecikme/gecikme_sekilleri.m</code></td></tr>
+<tr><td><code>rapor_iletisim_*</code>, <code>iletisim_h_rampa</code></td><td><code>Gecikme/iletisim_sekilleri.m</code></td></tr>
 </tbody>
 </table></div>
 

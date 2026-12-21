@@ -24,6 +24,7 @@ isler = {
     'CACC',         'CACC_rapor_simulink', '',                               {}   % PNG'yi kendisi yazar (Simulink print)
     '.',            'rapor_diyagramlari',  '',                               {'rapor_akis_semasi', 'rapor_blok_diyagrami', 'rapor_es_simulasyon'}
     'Gecikme',      'gecikme_sekilleri',   '',                               {'rapor_gecikme_asamaA', 'rapor_gecikme_zaman', 'rapor_gecikme_S3', 'rapor_gecikme_asamaB', 'rapor_gecikme_sinir', 'rapor_gecikme_suzgec', 'rapor_kazanc_taramasi', 'rapor_gecikme_harita_sim', 'rapor_gecikme_degisken_sinir', 'rapor_gecikme_kontrol'}
+    'Gecikme',      'iletisim_sekilleri',  '',                               {'rapor_iletisim_h06_sinir', 'rapor_iletisim_sicrama', 'rapor_iletisim_acc_dusus', 'iletisim_h_rampa', 'rapor_iletisim_kesinti'}
 };
 if nargin > 0 && ~isempty(secim)
     isler = isler(ismember(isler(:, 2), cellstr(secim)), :);
