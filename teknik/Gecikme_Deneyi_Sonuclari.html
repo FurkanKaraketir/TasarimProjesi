@@ -36,7 +36,7 @@
 <thead><tr><th>Senaryo</th><th>Lider profili</th><th>Koşular</th></tr></thead>
 <tbody>
 <tr><td><strong>S1</strong> sabit hız</td><td>25 m/s, 60 s; 10–11 s +0.2 m/s², 11–12 s −0.2 m/s²</td><td>ACC h = 0.6 / 1.2 s; CACC h = 0.6 s, <code>τc</code> = 0, 25, 50, 100, 150, 200 ms</td></tr>
-<tr><td><strong>S2</strong> frenleme</td><td>25 m/s'den 5–8 s −3 m/s² (16 m/s'ye); şiddetli türü −4 m/s², 2.25 s</td><td>Aynı</td></tr>
+<tr><td><strong>S2</strong> frenleme</td><td>25 m/s'den 5–8 s −3 m/s² (16 m/s'ye); şiddetli türü −3.5 m/s² (ISO 15622 fren sınırı), 2.57 s</td><td>Aynı</td></tr>
 <tr><td><strong>S3</strong> sinüs</td><td><code>v₀(t) = 20 + sin(ωt)</code>, <code>ω</code> = 0.2, 0.5, 0.8, 1.2, 2.0 rad/s, 120 s</td><td>Aynı; son periyotta genlik oranı ölçülür</td></tr>
 <tr><td><strong>S4</strong> dur-kalk</td><td>İki çevrim: 15 → 0 m/s (−2 m/s²), 5 s dur, 0 → 15 m/s (+1.5 m/s²), 10 s seyir; 70 s</td><td>Aynı; <code>vᵢ ≥ 0</code> koruması açık</td></tr>
 <tr><td><strong>S5</strong> değişken gecikme</td><td>S2 ve S4, <code>τc(t) ~ U[50, 150] ms</code>, 0.5 s tutma, 10 tohum</td><td>CACC h = 0.6 s; sabit 100 ms (ortalama) ve 150 ms (üst sınır) ile karşılaştırma; sınıra yakın iki noktada tekrar</td></tr>
@@ -88,24 +88,24 @@
 <tr><td>S1</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">0</td><td class="sayi">0.016</td><td class="sayi">0.046</td><td class="sayi">17.0</td><td class="sayi">0</td><td class="sayi">0.75</td><td class="sayi">0.61</td></tr>
 <tr><td>S1</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">100</td><td class="sayi">0.015</td><td class="sayi">0.040</td><td class="sayi">17.0</td><td class="sayi">0</td><td class="sayi">0.81</td><td class="sayi">0.61</td></tr>
 <tr><td>S1</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">200</td><td class="sayi">0.015</td><td class="sayi">0.035</td><td class="sayi">17.0</td><td class="sayi">0</td><td class="sayi">0.88</td><td class="sayi">0.62</td></tr>
-<tr><td>S2</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">2.03</td><td class="sayi">3.14</td><td class="sayi">7.80</td><td class="sayi">16.0</td><td class="sayi"><strong>1.28</strong></td><td class="sayi">5.07</td></tr>
+<tr><td>S2</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">2.88</td><td class="sayi">5.80</td><td class="sayi">7.24</td><td class="sayi">15.0</td><td class="sayi"><strong>1.97</strong></td><td class="sayi">4.90</td></tr>
 <tr><td>S2</td><td>ACC</td><td class="sayi">1.2</td><td class="sayi">–</td><td class="sayi">0.45</td><td class="sayi">0.69</td><td class="sayi">21.2</td><td class="sayi">5.3</td><td class="sayi">0.88</td><td class="sayi">1.73</td></tr>
 <tr><td>S2</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">0</td><td class="sayi">0.61</td><td class="sayi">1.05</td><td class="sayi">11.47</td><td class="sayi">4.9</td><td class="sayi">0.81</td><td class="sayi">4.78</td></tr>
 <tr><td>S2</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">100</td><td class="sayi">0.60</td><td class="sayi">0.99</td><td class="sayi">11.51</td><td class="sayi">4.2</td><td class="sayi">0.82</td><td class="sayi">4.80</td></tr>
 <tr><td>S2</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">200</td><td class="sayi">0.60</td><td class="sayi">0.96</td><td class="sayi">11.52</td><td class="sayi">4.9</td><td class="sayi">0.84</td><td class="sayi">4.91</td></tr>
-<tr><td>S2 şiddetli</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">2.93</td><td class="sayi">5.33</td><td class="sayi">6.60</td><td class="sayi">17.1</td><td class="sayi"><strong>1.61</strong></td><td class="sayi">5.99</td></tr>
-<tr><td>S2 şiddetli</td><td>ACC</td><td class="sayi">1.2</td><td class="sayi">–</td><td class="sayi">0.56</td><td class="sayi">0.92</td><td class="sayi">21.2</td><td class="sayi">8.5</td><td class="sayi">0.85</td><td class="sayi">2.43</td></tr>
-<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">0</td><td class="sayi">0.69</td><td class="sayi">1.41</td><td class="sayi">11.38</td><td class="sayi">5.5</td><td class="sayi">0.72</td><td class="sayi">6.38</td></tr>
-<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">100</td><td class="sayi">0.67</td><td class="sayi">1.32</td><td class="sayi">11.44</td><td class="sayi">5.4</td><td class="sayi">0.78</td><td class="sayi">6.40</td></tr>
-<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">200</td><td class="sayi">0.67</td><td class="sayi">1.27</td><td class="sayi">11.47</td><td class="sayi">5.4</td><td class="sayi">0.85</td><td class="sayi">6.55</td></tr>
-<tr><td>S4</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">2.31</td><td class="sayi">2.46</td><td class="sayi"><strong>1.27</strong></td><td class="sayi">yerleşmedi</td><td class="sayi"><strong>1.56</strong></td><td class="sayi">2.34</td></tr>
+<tr><td>S2 şiddetli</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">3.81</td><td class="sayi">7.76</td><td class="sayi">6.59</td><td class="sayi">14.7</td><td class="sayi"><strong>2.35</strong></td><td class="sayi">5.07</td></tr>
+<tr><td>S2 şiddetli</td><td>ACC</td><td class="sayi">1.2</td><td class="sayi">–</td><td class="sayi">0.51</td><td class="sayi">0.80</td><td class="sayi">21.2</td><td class="sayi">5.3</td><td class="sayi">0.87</td><td class="sayi">2.09</td></tr>
+<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">0</td><td class="sayi">0.65</td><td class="sayi">1.23</td><td class="sayi">11.41</td><td class="sayi">5.2</td><td class="sayi">0.75</td><td class="sayi">5.58</td></tr>
+<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">100</td><td class="sayi">0.64</td><td class="sayi">1.16</td><td class="sayi">11.47</td><td class="sayi">5.1</td><td class="sayi">0.79</td><td class="sayi">5.60</td></tr>
+<tr><td>S2 şiddetli</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">200</td><td class="sayi">0.64</td><td class="sayi">1.13</td><td class="sayi">11.49</td><td class="sayi">5.1</td><td class="sayi">0.84</td><td class="sayi">5.73</td></tr>
+<tr><td>S4</td><td>ACC</td><td class="sayi">0.6</td><td class="sayi">–</td><td class="sayi">4.26</td><td class="sayi">6.53</td><td class="sayi"><strong>1.27</strong></td><td class="sayi">yerleşmedi</td><td class="sayi"><strong>2.43</strong></td><td class="sayi">3.03</td></tr>
 <tr><td>S4</td><td>ACC</td><td class="sayi">1.2</td><td class="sayi">–</td><td class="sayi">0.46</td><td class="sayi">0.46</td><td class="sayi">2.14</td><td class="sayi">5.2</td><td class="sayi">0.88</td><td class="sayi">1.15</td></tr>
 <tr><td>S4</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">0</td><td class="sayi">0.98</td><td class="sayi">0.70</td><td class="sayi">1.93</td><td class="sayi">3.2</td><td class="sayi">1.00</td><td class="sayi">3.19</td></tr>
 <tr><td>S4</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">100</td><td class="sayi">0.97</td><td class="sayi">0.66</td><td class="sayi">1.96</td><td class="sayi">3.4</td><td class="sayi">1.00</td><td class="sayi">3.20</td></tr>
 <tr><td>S4</td><td>CACC</td><td class="sayi">0.6</td><td class="sayi">200</td><td class="sayi">0.97</td><td class="sayi">0.64</td><td class="sayi">1.96</td><td class="sayi">2.5</td><td class="sayi">1.01</td><td class="sayi">3.28</td></tr>
 </tbody>
 </table></div>
-<p>Hata oranı: <code>maxᵢ ‖eᵢ‖∞ / ‖eᵢ₋₁‖∞</code>, takipçiler arası; 1'in belirgin üstü (kalın) bozucunun konvoy boyunca büyüdüğünü gösterir. Yerleşme: son lider manevrasından sonra her <code>|eᵢ| &lt; 0.1 m</code> olana kadar geçen süre. 25, 50 ve 150 ms satırları ile hız hatası, ivme oranı ve enerji oranı <a href="kodlar/Gecikme/sonuclar/asamaA_senaryolar.csv"><code>asamaA_senaryolar.csv</code></a> içindedir. ACC h = 0.6 s koşuları S2, S2 şiddetli ve S4'te −4 m/s² ivme sınırına ulaşır; bu koşularda lineer analiz geçerli değildir.</p>
+<p>Hata oranı: <code>maxᵢ ‖eᵢ‖∞ / ‖eᵢ₋₁‖∞</code>, takipçiler arası; 1'in belirgin üstü (kalın) bozucunun konvoy boyunca büyüdüğünü gösterir. Yerleşme: son lider manevrasından sonra her <code>|eᵢ| &lt; 0.1 m</code> olana kadar geçen süre. 25, 50 ve 150 ms satırları ile hız hatası, ivme oranı ve enerji oranı <a href="kodlar/Gecikme/sonuclar/asamaA_senaryolar.csv"><code>asamaA_senaryolar.csv</code></a> içindedir. ACC h = 0.6 s koşuları S2, S2 şiddetli ve S4'te ivme sınırlarına (ISO 15622: −3.5 / +2 m/s²) ulaşır; bu koşularda lineer analiz geçerli değildir.</p>
 
 <figure><a href="sekiller/rapor_gecikme_zaman.png"><img src="sekiller/rapor_gecikme_zaman.png" alt="S2 mesafe hataları" loading="lazy"></a><figcaption>S2 frenlemesinde takipçilerin mesafe hataları (5–8 s arası frenleme). (a) ACC h = 0.6 s: hata konvoy boyunca büyüyor. (b)–(d) CACC h = 0.6 s, <code>τc</code> = 0, 100, 200 ms.</figcaption></figure>
 
@@ -114,14 +114,14 @@
 <div class="tablo"><table class="siralanabilir">
 <thead><tr><th>Yapı</th><th>τc (ms)</th><th>ω = 0.2</th><th>ω = 0.5</th><th>ω = 0.8</th><th>ω = 1.2</th><th>ω = 2.0</th></tr></thead>
 <tbody>
-<tr><td>ACC h = 0.6 s</td><td class="sayi">–</td><td class="sayi"><strong>1.014</strong></td><td class="sayi"><strong>1.094</strong></td><td class="sayi"><strong>1.268</strong></td><td class="sayi"><strong>1.466</strong></td><td class="sayi">0.584</td></tr>
+<tr><td>ACC h = 0.6 s</td><td class="sayi">–</td><td class="sayi"><strong>1.014</strong></td><td class="sayi"><strong>1.094</strong></td><td class="sayi"><strong>1.268</strong></td><td class="sayi"><strong>1.165</strong></td><td class="sayi">0.584</td></tr>
 <tr><td>ACC h = 1.2 s</td><td class="sayi">–</td><td class="sayi">0.975</td><td class="sayi">0.897</td><td class="sayi">0.853</td><td class="sayi">0.868</td><td class="sayi">0.629</td></tr>
 <tr><td>CACC</td><td class="sayi">0</td><td class="sayi">0.982</td><td class="sayi">0.887</td><td class="sayi">0.699</td><td class="sayi">0.333</td><td class="sayi">0.842</td></tr>
 <tr><td>CACC</td><td class="sayi">100</td><td class="sayi">0.982</td><td class="sayi">0.889</td><td class="sayi">0.718</td><td class="sayi">0.507</td><td class="sayi">0.902</td></tr>
 <tr><td>CACC</td><td class="sayi">200</td><td class="sayi">0.982</td><td class="sayi">0.892</td><td class="sayi">0.743</td><td class="sayi">0.679</td><td class="sayi">0.989</td></tr>
 </tbody>
 </table></div>
-<p>Ölçülen <code>|V₃|/|V₂|</code>. CACC koşularında analitik değerden en çok 0.006 farklı. Tek büyük fark ACC h = 0.6 s, 1.2 rad/s'de (1.466'ya karşı 1.495): üç takipçi boyunca büyüyen genlik ivme sınırına dayanıyor.</p>
+<p>Ölçülen <code>|V₃|/|V₂|</code>. CACC koşularında analitik değerden en çok 0.006 farklı. Tek büyük fark ACC h = 0.6 s, 1.2 rad/s'de (1.165'e karşı 1.495): üç takipçi boyunca büyüyen genlik +2 m/s² ivme sınırına dayanıyor ve kırpılıyor.</p>
 
 <h2 id="harita-simulasyon">🗺️ İP6 Simülasyon Haritası<a class="capa" href="#harita-simulasyon" aria-label="Bağlantı">#</a></h2>
 <p>h = 0.1–1.6 s (0.1 s adım) ve <code>τc</code> = 0–300 ms (25 ms adım), 208 noktada S2 ve S3 koşuldu. S3 frekansı: <code>|Γ(jω)|</code>'nin iç tepesi varsa tepe frekansı (en çok 2 rad/s), yoksa {0.2, 0.5, 0.8, 1.2, 2.0} rad/s içinden en az sönümlenen frekans. Raporda yalnız sabit küme vardı; dar bir kararsız bant iki küme frekansının arasına düştüğünde S3 onu kaçırıyordu. Ölçülen en büyük genlik oranı 1.01'i aşmıyorsa nokta simülasyonda string-stable sayılır.</p>
@@ -219,26 +219,29 @@
 <h2 id="kontrol-sinyali">🎚️ Kontrol Sinyali<a class="capa" href="#kontrol-sinyali" aria-label="Bağlantı">#</a></h2>
 <p>Kontrolörün istediği ivme komutu <code>uᵢ</code> gerçekçi sınırlarda mı kalıyor? Sınırlayıcı komutu kırptığı için yalnızca araca giden <code>uᵢ</code>'ye bakmak yetmez; sınırlayıcıdan önceki komut da hesaplandı:</p>
 <pre class="denklem"><code>u_ham,i = Kp·eᵢ + Kd·(vᵢ₋₁ − vᵢ) + Kf·uᵢ₋₁(σ(t))
-uᵢ = min( max( u_ham,i , u_min ), u_max ),   u_min = −4 m/s²,  u_max = 3 m/s²</code></pre>
+uᵢ = min( max( u_ham,i , u_min ), u_max ),   u_min = −3.5 m/s²,  u_max = 2 m/s²   (ISO 15622:2018)</code></pre>
 <p><code>u</code> (m/s²): istenen ivme; <code>eᵢ</code> (m): mesafe hatası; <code>vᵢ</code> (m/s): hız; <code>σ(t)</code> (s): kullanılan mesajın gönderim zamanı.</p>
-<aside class="not iyi"><p><strong>CACC h = 0.6 s hiçbir koşuda sınıra değmiyor.</strong> En büyük komut −3.55 m/s² (200 ms gecikme, lider −4 m/s² ile frenlerken), yani fren sınırının %89'u. Normal frenlemede (S2, 100 ms) −2.84 m/s², sınırın %71'i.</p></aside>
+<aside class="not"><p><strong>Sınırlar ISO 15622:2018'e göre:</strong> ACC'nin otomatik freni 2 s ortalamasında 3.5 m/s²'yi, hızlanması 1 s ortalamasında 2 m/s²'yi geçemez; fren jerk'i yüksek hızda (&gt; 20 m/s) 2.5 m/s³ ile sınırlıdır. ISO 20035:2019 (CACC) ivme sınırları için ISO 15622'ye dayanır. Önceki sınırlar −4 / +3 m/s² idi (Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>). Değerler standardı alıntılayan yayınlardan alındı; düşük hızdaki gevşek sınırlar (5 m/s altında fren 5 m/s², jerk 5 m/s³) <mark class="dogrulanacak">doğrulanacak</mark>. Kodda her hızda sıkı değerler kullanılır; jerk sınırlanmaz, yalnız ölçülür.</p></aside>
+<aside class="not iyi"><p><strong>CACC h = 0.6 s'nin fren komutu her koşuda sınırın içinde.</strong> En büyük fren komutu −3.16 m/s² (10–190 ms değişken gecikme, lider −3.5 m/s² ile frenlerken), sınırın %90'ı. Normal frenlemede (S2, 100 ms) −2.84 m/s², %81. Gaz tarafında S3'te payı kalmıyor: 200 ms'de +2.00 m/s², 10–190 ms değişken gecikmede +2.08 m/s² istiyor ve 0.38 s kırpılıyor.</p></aside>
 <figure><a href="sekiller/rapor_gecikme_kontrol.png"><img src="sekiller/rapor_gecikme_kontrol.png" alt="Lider ve takipçilerin kontrol sinyalleri" loading="lazy"></a><figcaption>Kontrol sinyali <code>uᵢ</code>, h = 0.6 s; kırmızı çizgiler <code>u_min</code> ve <code>u_max</code>. Kesikli çizgi sınırlayıcıdan önceki komut; CACC'de düz çizgiyle çakışıyor. (d) Aynı h'deki ACC karşılaştırma içindir: sınıra dayanıyor.</figcaption></figure>
 <div class="tablo"><table>
 <thead><tr><th>Yapı</th><th>S1</th><th>S2</th><th>S2 şiddetli</th><th>S3</th><th>S4</th></tr></thead>
 <tbody>
-<tr><td>CACC, 100 ms</td><td class="sayi">+0.17 (%6)</td><td class="sayi">−2.84 (%71)</td><td class="sayi">−3.33 (%83)</td><td class="sayi">+1.83 (%61)</td><td class="sayi">−2.09 (%52)</td></tr>
-<tr><td>CACC, 200 ms</td><td class="sayi">+0.18 (%6)</td><td class="sayi">−2.74 (%69)</td><td class="sayi">−3.55 (%89)</td><td class="sayi">+2.00 (%67)</td><td class="sayi">+1.56 (%52)</td></tr>
-<tr><td>CACC, 50–150 ms değişken</td><td class="sayi">+0.17 (%6)</td><td class="sayi">−2.89 (%72)</td><td class="sayi">−3.36 (%84)</td><td class="sayi">+1.97 (%66)</td><td class="sayi">−2.11 (%53)</td></tr>
-<tr><td>CACC, 10–190 ms değişken</td><td class="sayi">+0.17 (%6)</td><td class="sayi">−2.92 (%73)</td><td class="sayi">−3.41 (%85)</td><td class="sayi">+2.17 (%72)</td><td class="sayi">−2.12 (%53)</td></tr>
-<tr><td>ACC, h = 0.6 s</td><td class="sayi">+0.14 (%5)</td><td class="sayi"><strong>+4.95 (%165)</strong></td><td class="sayi"><strong>+7.70 (%257)</strong></td><td class="sayi"><strong>+4.49 (%150)</strong></td><td class="sayi"><strong>+4.21 (%140)</strong></td></tr>
-<tr><td>ACC, h = 1.2 s</td><td class="sayi">+0.12 (%4)</td><td class="sayi">−2.97 (%74)</td><td class="sayi">−3.95 (%99)</td><td class="sayi">+1.26 (%42)</td><td class="sayi">+1.50 (%50)</td></tr>
+<tr><td>CACC, 100 ms</td><td class="sayi">+0.17 (%8)</td><td class="sayi">−2.84 (%81)</td><td class="sayi">−3.09 (%88)</td><td class="sayi">+1.83 (%91)</td><td class="sayi">+1.56 (%78)</td></tr>
+<tr><td>CACC, 200 ms</td><td class="sayi">+0.18 (%9)</td><td class="sayi">−2.74 (%78)</td><td class="sayi">−3.11 (%89)</td><td class="sayi">+2.00 (%100)</td><td class="sayi">+1.56 (%78)</td></tr>
+<tr><td>CACC, 50–150 ms değişken</td><td class="sayi">+0.17 (%8)</td><td class="sayi">−2.89 (%82)</td><td class="sayi">−3.12 (%89)</td><td class="sayi">+1.97 (%98)</td><td class="sayi">+1.57 (%79)</td></tr>
+<tr><td>CACC, 10–190 ms değişken</td><td class="sayi">+0.17 (%9)</td><td class="sayi">−2.92 (%84)</td><td class="sayi">−3.16 (%90)</td><td class="sayi"><strong>+2.08 (%104)</strong></td><td class="sayi">+1.58 (%79)</td></tr>
+<tr><td>ACC, h = 0.6 s</td><td class="sayi">+0.14 (%7)</td><td class="sayi"><strong>+7.56 (%378)</strong></td><td class="sayi"><strong>+9.61 (%480)</strong></td><td class="sayi"><strong>+4.87 (%244)</strong></td><td class="sayi"><strong>+7.78 (%389)</strong></td></tr>
+<tr><td>ACC, h = 1.2 s</td><td class="sayi">+0.12 (%6)</td><td class="sayi">−2.97 (%85)</td><td class="sayi">−3.47 (%99)</td><td class="sayi">+1.27 (%63)</td><td class="sayi">+1.50 (%75)</td></tr>
 </tbody>
 </table></div>
-<p>Sınırına en çok yaklaşan <code>u_ham</code> (m/s²) ve sınırın yüzdesi; eksi değer fren (−4), artı değer gaz (+3) sınırına göredir. %100'ün üstü (kalın) kırpılan komuttur. CACC'de h = 0.6 s. Üç takipçinin, değişken gecikmede 10 tohumun, S3'te 0.2–2 rad/s arasındaki beş frekansın en kötüsü.</p>
+<p>Sınırına en çok yaklaşan <code>u_ham</code> (m/s²) ve sınırın yüzdesi; eksi değer fren (−3.5), artı değer gaz (+2) sınırına göredir. %100'ün üstü (kalın) kırpılan komuttur. CACC'de h = 0.6 s. Üç takipçinin, değişken gecikmede 10 tohumun, S3'te 0.2–2 rad/s arasındaki beş frekansın en kötüsü.</p>
 <ul>
-<li><strong>Gecikme komutu az değiştiriyor:</strong> şiddetli frenlemede 100 → 200 ms, −3.33 → −3.55 m/s². 10–190 ms arasında değişen gecikmede −3.41 m/s².</li>
-<li><strong>ACC aynı h'de sınıra dayanıyor:</strong> S2'de üçüncü araç −5.43 ile +4.95 m/s² istiyor. h = 1.2 s'de ACC de sınırın içinde, ama şiddetli frenlemede payı kalmıyor (%99).</li>
+<li><strong>Gecikme fren komutunu az değiştiriyor:</strong> şiddetli frenlemede 100 → 200 ms, −3.09 → −3.11 m/s². 10–190 ms arasında değişen gecikmede −3.16 m/s².</li>
+<li><strong>Dar olan gaz sınırı:</strong> +2 m/s², S3'te (1 m/s genlikli sinüs, 2 rad/s) gecikme büyüdükçe doluyor. Kırpma kısa ve ISO'nun 1 s ortalamalı sınırını aşmıyor, ama payın kalmadığını gösteriyor.</li>
+<li><strong>ACC aynı h'de sınıra dayanıyor:</strong> S2'de üçüncü araç −5.43 ile +7.56 m/s² istiyor. h = 1.2 s'de ACC sınırın içinde, ama şiddetli frenlemede payı kalmıyor (%99).</li>
 <li><strong>Komut sıçramalı:</strong> lider basamak komut verdiği için feedforward <code>Kf</code> katını bir anda geçiriyor (S2'de 0.8 · 3 = 2.4 m/s²). Genlik sınırın içinde, ama tepe jerk'in kaynağı budur; bkz. <a href="#asama-c">Aşama C</a>.</li>
+<li><strong>Jerk ISO sınırının üstünde:</strong> CACC'nin tepe jerk'i S2'de 4.8, şiddetli frenlemede 5.6, S3 ve S4'te 3.2 m/s³; ISO 15622'nin yüksek hızdaki 2.5 m/s³ fren jerk sınırını aşıyor. <code>τ_f = 0.5 s</code> süzgeç S2'yi 2.6, S4'ü 1.7 m/s³'e indiriyor ama string stability'yi bozuyor (<a href="#asama-c">Aşama C</a>).</li>
 </ul>
 <p>Bütün koşular: <a href="kodlar/Gecikme/sonuclar/kontrol_sinyali.csv"><code>kontrol_sinyali.csv</code></a>. Başka manevralar ve paket kaybı bu taramada yoktur.</p>
 
@@ -312,11 +315,11 @@ uᵢ = min( max( u_ham,i , u_min ), u_max ),   u_min = −4 m/s²,  u_max = 3 m/
 
 <h3 id="ogrenilen-s2">S2: Frenleme<a class="capa" href="#ogrenilen-s2" aria-label="Bağlantı">#</a></h3>
 <ul>
-<li><strong>RQ1:</strong> h = 0.6 s'de CACC (100 ms) Σ RMSE'yi 2.03'ten 0.60 m'ye indiriyor (−%71), en küçük boşluğu 7.8'den 11.5 m'ye çıkarıyor, yerleşmeyi 16.0 s'den 4.2 s'ye kısaltıyor.</li>
-<li>ACC h = 0.6 s frenlemede −4 m/s² sınırına dayanıyor ve hatayı büyütüyor (oran 1.28). ACC h = 1.2 s'nin RMSE'si (0.45 m) CACC'den biraz küçük ama iki kat aralık kullanıyor.</li>
+<li><strong>RQ1:</strong> h = 0.6 s'de CACC (100 ms) Σ RMSE'yi 2.88'den 0.60 m'ye indiriyor (−%79), en küçük boşluğu 7.2'den 11.5 m'ye çıkarıyor, yerleşmeyi 15.0 s'den 4.2 s'ye kısaltıyor. ISO sınırlarından önce (−4 / +3 m/s²) fark %71 idi; CACC değişmedi, sıkı sınırlar ACC'yi kötüleştirdi.</li>
+<li>ACC h = 0.6 s frenlemede −3.5 m/s² sınırına, toparlanırken +2 m/s² sınırına dayanıyor ve hatayı büyütüyor (oran 1.97). ACC h = 1.2 s'nin RMSE'si (0.45 m) CACC'den biraz küçük ama iki kat aralık kullanıyor.</li>
 <li><strong>RQ2:</strong> 0 → 200 ms arasında güvenlik ölçütleri değişmiyor; hata oranı 0.81 → 0.84, tepe hata 1.05 → 0.96 m. Yerleşme süresi 4.2–4.9 s arasında ve gecikmeyle düzenli değişmiyor.</li>
-<li>CACC'nin bedeli konfor: tepe jerk 4.8 m/s³. Bu değer liderin basamak komutunun feedforward üzerinden geçmesinden geliyor (<code>Kf·Δu/τ = 0.8·3/0.5 = 4.8</code>), gecikmeden değil. Not: bu kazançlarla ACC h = 0.6 s'nin jerk'i de 5.1 m/s³.</li>
-<li>Şiddetli türde (−4 m/s²) CACC takipçilerinin ivmesi en çok 3.3 m/s²; −4 m/s² sınırına dayanmadan doğrusal bölgede kalıyor.</li>
+<li>CACC'nin bedeli konfor: tepe jerk 4.8 m/s³. Bu değer liderin basamak komutunun feedforward üzerinden geçmesinden geliyor (<code>Kf·Δu/τ = 0.8·3/0.5 = 4.8</code>), gecikmeden değil. ISO 15622'nin 2.5 m/s³ fren jerk sınırının yaklaşık iki katı. Not: bu kazançlarla ACC h = 0.6 s'nin jerk'i de 4.9 m/s³.</li>
+<li>Şiddetli türde (lider −3.5 m/s², tam ISO fren sınırında) CACC takipçilerinin ivmesi en çok 2.9 m/s²; sınıra dayanmadan doğrusal bölgede kalıyor.</li>
 </ul>
 
 <h3 id="ogrenilen-s3">S3: Sinüzoidal hız bozucusu<a class="capa" href="#ogrenilen-s3" aria-label="Bağlantı">#</a></h3>
@@ -328,8 +331,8 @@ uᵢ = min( max( u_ham,i , u_min ), u_max ),   u_min = −4 m/s²,  u_max = 3 m/
 
 <h3 id="ogrenilen-s4">S4: Dur-kalk<a class="capa" href="#ogrenilen-s4" aria-label="Bağlantı">#</a></h3>
 <ul>
-<li>ACC h = 0.6 s ivme sınırına dayanıyor, yerleşmiyor ve en küçük boşluk 1.27 m'ye iniyor (hata oranı 1.56). Ara rapor kazançlarıyla aynı koşuda çarpışıyordu (−0.41 m); daha büyük Kp ACC'yi bu senaryoda biraz iyileştiriyor.</li>
-<li>CACC Σ RMSE'yi 2.31'den 0.97 m'ye indiriyor (−%58), ama en küçük boşluk 1.96 m ile d₀'ın 4 cm altında (bkz. <a href="#d0-marji">d₀ marjı</a>).</li>
+<li>ACC h = 0.6 s ivme sınırına dayanıyor, yerleşmiyor ve en küçük boşluk 1.27 m'ye iniyor (hata oranı 2.43). Ara rapor kazançlarıyla aynı koşuda çarpışıyordu (−0.41 m); daha büyük Kp ACC'yi bu senaryoda biraz iyileştiriyor.</li>
+<li>CACC Σ RMSE'yi 4.26'dan 0.97 m'ye indiriyor (−%77), ama en küçük boşluk 1.96 m ile d₀'ın 4 cm altında (bkz. <a href="#d0-marji">d₀ marjı</a>).</li>
 <li>Dur-kalk CACC için sınırda: hata oranı 1.00–1.01, ivme oranı 1.03–1.05. Frekans alanı ölçütünü sağlamak her geçici rejim tepe oranının 1'in altında kalacağı anlamına gelmiyor (rapor 2.6'daki uyarı); ardışık iki manevra bozucuyu taşıyor.</li>
 <li>Gecikmenin RMSE'ye etkisi yok denecek kadar az (0.97–0.98 m).</li>
 </ul>
@@ -384,7 +387,8 @@ cacc_dogrulama                          % Simulink kabul testleri</code></pre>
 <tr><td><code>Kp</code>, <code>Kd</code>, <code>Kf</code></td><td>1.0 1/s², 0.8 1/s, 0.8</td><td>İP3 taraması, 3 Aralık 2026'da donduruldu</td></tr>
 <tr><td>V2V mesajı</td><td>öncülün istenen ivmesi <code>u</code></td><td>ara rapor 2.3</td></tr>
 <tr><td><code>h</code></td><td>CACC 0.6 s; ACC 0.6 ve 1.2 s</td><td>tasarım; ACC sınırı 1.02 s</td></tr>
-<tr><td><code>L</code>, <code>d₀</code>, <code>u</code> sınırları</td><td>5 m, 2 m, −4 / +3 m/s²</td><td>Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></td></tr>
+<tr><td><code>L</code>, <code>d₀</code></td><td>5 m, 2 m</td><td>Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a></td></tr>
+<tr><td><code>u</code> sınırları</td><td>−3.5 / +2 m/s²; jerk 2.5 m/s³ (yalnız ölçülür)</td><td>ISO 15622:2018 (ACC); ISO 20035:2019 (CACC) bu sınırlara dayanır</td></tr>
 <tr><td><code>τc</code> (Aşama A)</td><td>0, 25, 50, 100, 150, 200 ms</td><td>öneri metni</td></tr>
 <tr><td><code>τc(t)</code> (Aşama B)</td><td>U[50, 150] ms, 0.5 s tutma, tohum 1–10</td><td>ara rapor Denk. 12</td></tr>
 <tr><td><code>τc(t)</code> (sınır taraması)</td><td>ortalama 50–250 ms, g = 0–100 ms, tutma 0.05–5 s, h = 0.3–1.0 s, ω = 0.5–10 rad/s</td><td>bu not</td></tr>
@@ -398,14 +402,14 @@ cacc_dogrulama                          % Simulink kabul testleri</code></pre>
 
 <h2 id="kisa-ozet">📝 Kısa Özet<a class="capa" href="#kisa-ozet" aria-label="Bağlantı">#</a></h2>
 <ul>
-<li>Kazançlar İP3 taramasıyla donduruldu (<code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code>); İP3 kabul ölçütlerinin dördü geçti, S2'de RMSE ACC'den %71 düşük.</li>
+<li>Kazançlar İP3 taramasıyla donduruldu (<code>Kp = 1.0</code>, <code>Kd = 0.8</code>, <code>Kf = 0.8</code>); İP3 kabul ölçütlerinin dördü geçti, S2'de RMSE ACC'den %79 düşük (ISO 15622 sınırlarıyla; önceki −4 / +3 m/s² ile %71).</li>
 <li>h = 0.6 s'de ACC bütün senaryolarda bozucuyu büyütüyor; CACC 0–205 ms boyunca string-stable. Kararlı bölge gecikmeyle iki taraftan daralıp yaklaşık 225 ms'de kapanıyor.</li>
 <li>Simülasyon haritası analitik sınırı doğruluyor; katı ölçüt yalnız 225 ms'de, eşik farkı nedeniyle kalıyor.</li>
 <li>Gecikmenin etkisi RMSE'de görünmüyor; raporda oran ölçütleri, <code>|Γ(jω)|</code> ve haritalarla anlatılmalı.</li>
 <li>S2 ve S4'te değişken gecikme sınırdan uzakta sabit ortalamayla aynı; sınıra yakında tracking hatasını anlamlı artırıyor. Sabit üst sınır güvenli taraf değil.</li>
-<li>CACC h = 0.6 s'nin kontrol sinyali bütün koşularda sınırların içinde: en büyük komut −3.55 m/s², sınır −4 m/s².</li>
+<li>İvme sınırları ISO 15622:2018 değerleri (−3.5 / +2 m/s²). CACC h = 0.6 s'nin fren komutu bütün koşularda sınırın içinde (en çok −3.16 m/s²); gaz tarafında yalnız S3'te, 200 ms ve üstü gecikmede +2 m/s²'ye dayanıyor. Kazançlar, string stability sınırları ve haritalar değişmedi.</li>
 <li>Ortalama 200 ms'ye kadar string stability'yi sıçramanın büyüklüğü belirliyor: ±10 ms'de 10 rad/s'ye kadar büyütme yok, ±50 ms'de 4–4.5 rad/s'den sonra başlıyor.</li>
-<li>Bilinen zayıflıklar: S2'de 4.8 m/s³ jerk (yalnız feedforward süzgeci çözüm değil), S4'te d₀'ın 4 cm altına inen boşluk, 200 ms'de kararlılık payının dar olması.</li>
+<li>Bilinen zayıflıklar: S2'de 4.8 m/s³ jerk, ISO'nun 2.5 m/s³ sınırının üstünde (yalnız feedforward süzgeci çözüm değil), S4'te d₀'ın 4 cm altına inen boşluk, 200 ms'de kararlılık payının dar olması.</li>
 <li>Açık noktalar: d₀ marjı için çözüm denemesi; Ploeg tipi tam süzgeçli kontrol kanunu; RoadRunner demosu (İP5).</li>
 </ul>
 

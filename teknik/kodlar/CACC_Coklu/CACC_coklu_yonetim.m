@@ -16,8 +16,8 @@ p.ka    = [0.5 0.2 0.1];   % İvme kazançları (-): [Kf, 2. öncül, 3. öncül
 p.ff_u  = 1;       % V2V mesajı: 1 = öncülün istenen ivmesi u, 0 = ölçülen ivmesi a
 p.d0    = 2;       % Durma mesafesi (m), Razzaghpour et al. (2023) [2], Tablo 1
 p.L     = 5;       % Araç uzunluğu (m), Razzaghpour et al. (2023) [2], Tablo 1
-p.u_min = -4;      % En büyük frenleme (m/s^2), Razzaghpour et al. (2023) [2], Tablo 1
-p.u_max = 3;       % En büyük hızlanma (m/s^2)
+p.u_min = -3.5;    % En büyük frenleme (m/s^2), ISO 15622:2018 ACC sınırı
+p.u_max = 2;       % En büyük hızlanma (m/s^2), ISO 15622:2018
 p.v0    = 15;      % Başlangıç hızı, bütün araçlar (m/s)
 p.N     = 3;       % Takipçi sayısı
 p.lider_lag = 0;   % 0 = liderde a = u (CACC_konvoy.slx gibi), 1 = lider de tau gecikmeli

@@ -386,7 +386,7 @@ for k = 1:4
     for i = 1:p.N, plot(ax, o.tout, ham(:, i), '--', 'Color', renk(i + 1, :), 'LineWidth', 0.9); end
     for i = 1:p.N + 1, l(i) = plot(ax, o.tout, o.u_log(:, i), 'Color', renk(i, :), 'LineWidth', 1.2); end
     l(6) = plot(ax, NaN, NaN, 'k--', 'LineWidth', 0.9);
-    xlim(ax, xl);  ylim(ax, [-6 5.5]);  yticks(ax, -6:2:4);
+    xlim(ax, xl);  ylim(ax, [-6 8.5]);  yticks(ax, -6:2:8);
     xlabel(ax, 'Time (s)');  ylabel(ax, 'u_i (m/s^2)');  title(ax, baslik);  bicim(ax);
 end
 alt_lejant(ax, l, {'Leader', 'Follower 1', 'Follower 2', 'Follower 3', 'limits u_{min}, u_{max}', 'before limiter'}, 3);

@@ -105,17 +105,17 @@
 <tr><td><code>rastgele_gecikme</code></td><td class="sayi">1.70</td><td class="sayi">0.67</td><td class="sayi"><strong>0.46</strong></td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.30</td></tr>
 <tr><td><code>paket_kaybi</code></td><td class="sayi">1.70</td><td class="sayi">0.67</td><td class="sayi"><strong>0.46</strong></td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.28</td></tr>
 <tr><td><code>haberlesme_kesintisi</code></td><td class="sayi">1.70</td><td class="sayi"><strong>0.69</strong></td><td class="sayi">0.80</td><td class="sayi">7.99</td><td class="sayi"><strong>9.40</strong></td><td class="sayi">8.98</td></tr>
-<tr><td><code>kesinti_son_deger</code></td><td class="sayi"><strong>1.70</strong></td><td class="sayi">2.60</td><td class="sayi">1.76</td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.39</td></tr>
-<tr><td><code>arac_cikisi</code></td><td class="sayi">4.19</td><td class="sayi">3.86</td><td class="sayi"><strong>3.49</strong></td><td class="sayi">8.02</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.29</td></tr>
-<tr><td><code>araya_girme</code></td><td class="sayi">5.01</td><td class="sayi">4.18</td><td class="sayi"><strong>3.83</strong></td><td class="sayi">1.97</td><td class="sayi"><strong>2.80</strong></td><td class="sayi">2.67</td></tr>
+<tr><td><code>kesinti_son_deger</code></td><td class="sayi"><strong>1.70</strong></td><td class="sayi">2.87</td><td class="sayi">1.83</td><td class="sayi">7.99</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.39</td></tr>
+<tr><td><code>arac_cikisi</code></td><td class="sayi">4.59</td><td class="sayi">4.14</td><td class="sayi"><strong>3.77</strong></td><td class="sayi">8.02</td><td class="sayi"><strong>10.40</strong></td><td class="sayi">10.29</td></tr>
+<tr><td><code>araya_girme</code></td><td class="sayi">5.08</td><td class="sayi">4.18</td><td class="sayi"><strong>3.83</strong></td><td class="sayi">1.97</td><td class="sayi"><strong>2.80</strong></td><td class="sayi">2.67</td></tr>
 <tr><td><code>radar_gurultu</code></td><td class="sayi">1.69</td><td class="sayi">0.69</td><td class="sayi"><strong>0.50</strong></td><td class="sayi">8.01</td><td class="sayi"><strong>10.31</strong></td><td class="sayi">10.27</td></tr>
-<tr><td><code>aktuator_ariza</code></td><td class="sayi">4.82</td><td class="sayi"><strong>2.71</strong></td><td class="sayi">2.95</td><td class="sayi">5.46</td><td class="sayi">7.83</td><td class="sayi"><strong>8.03</strong></td></tr>
-<tr><td><code>ani_fren</code></td><td class="sayi">11.50</td><td class="sayi">6.46</td><td class="sayi"><strong>6.26</strong></td><td class="sayi">2.98</td><td class="sayi"><strong>8.17</strong></td><td class="sayi">6.57</td></tr>
-<tr><td><code>lider_ani_fren</code></td><td class="sayi">3.13</td><td class="sayi">1.35</td><td class="sayi"><strong>0.91</strong></td><td class="sayi">0.98</td><td class="sayi"><strong>5.60</strong></td><td class="sayi">5.38</td></tr>
-<tr><td><code>hepsi</code></td><td class="sayi">4.19</td><td class="sayi">3.86</td><td class="sayi"><strong>3.50</strong></td><td class="sayi">8.03</td><td class="sayi"><strong>10.36</strong></td><td class="sayi">10.31</td></tr>
+<tr><td><code>aktuator_ariza</code></td><td class="sayi">5.39</td><td class="sayi"><strong>2.72</strong></td><td class="sayi">3.00</td><td class="sayi">5.44</td><td class="sayi">7.85</td><td class="sayi"><strong>8.07</strong></td></tr>
+<tr><td><code>ani_fren</code></td><td class="sayi">17.56</td><td class="sayi"><strong>9.18</strong></td><td class="sayi">9.35</td><td class="sayi">2.69</td><td class="sayi"><strong>7.78</strong></td><td class="sayi">6.28</td></tr>
+<tr><td><code>lider_ani_fren</code></td><td class="sayi">3.31</td><td class="sayi">1.35</td><td class="sayi"><strong>0.92</strong></td><td class="sayi">0.59</td><td class="sayi"><strong>5.60</strong></td><td class="sayi">5.34</td></tr>
+<tr><td><code>hepsi</code></td><td class="sayi">4.58</td><td class="sayi">4.14</td><td class="sayi"><strong>3.78</strong></td><td class="sayi">8.03</td><td class="sayi"><strong>10.36</strong></td><td class="sayi">10.31</td></tr>
 </tbody>
 </table></div>
-<p>Kalın değer satırdaki en iyi sonuçtur (en küçük RMSE, en büyük mesafe). Sütun başlığına tıklayınca tablo sıralanır.</p>
+<p>Takipçi komutları ISO 15622:2018 sınırlarıyla (−3.5 / +2 m/s²) kırpılır; önceki −4 / +3 m/s² sınırlarına göre olaylı senaryolarda RMSE %0–53 arttı, en çok <code>ani_fren</code>'de. Olaylardaki −4 m/s² fren sürücü ya da arıza frenidir, bu sınıra tabi değildir. Kalın değer satırdaki en iyi sonuçtur (en küçük RMSE, en büyük mesafe). Sütun başlığına tıklayınca tablo sıralanır.</p>
 <div class="izgara"><figure><a href="sekiller/olay_arac_cikisi.png"><img src="sekiller/olay_arac_cikisi.png" alt="Araç çıkışı olayı" loading="lazy"></a><figcaption><code>arac_cikisi</code>: T2 18 s'de çıkar.</figcaption></figure><figure><a href="sekiller/olay_lider_ani_fren.png"><img src="sekiller/olay_lider_ani_fren.png" alt="Lider ani fren olayı" loading="lazy"></a><figcaption><code>lider_ani_fren</code>: lider 18–20 s arasında −4 m/s² frenler.</figcaption></figure></div>
 <details><summary>Unreal videoları (yerel, Git'e girmez)</summary>
 <p>Videolar <code>CACC_coklu_video</code> ile üretilir. Dosya yoksa oynatıcı boş kalır.</p>
@@ -129,8 +129,9 @@
 <ul>
 <li>Hiçbir senaryoda çarpışma olmadı.</li>
 <li>Rastgele gecikme ve paket kaybı sonucu çok az değiştirirken, tam V2V kesintisi belirgin etki yapıyor.</li>
-<li>Kesintide son mesajı tutmak tek öncülde ACC'den kötü sonuç veriyor (2.60 ve 1.70); ACC'ye düşüş bu nedenle gerekli.</li>
-<li>Çok öncül, kesinti ve aktüatör arızasında tek öncülden biraz kötü.</li>
+<li>Kesintide son mesajı tutmak tek öncülde ACC'den kötü sonuç veriyor (2.87 ve 1.70); ACC'ye düşüş bu nedenle gerekli.</li>
+<li>Çok öncül, kesinti, aktüatör arızası ve T2'nin ani freninde tek öncülden biraz kötü.</li>
+<li>ISO sınırlarıyla ACC, liderin −4 m/s²'lik ani freninde en küçük boşluğu 0.59 m'ye indiriyor (önce 0.98 m); CACC 5.3 m'nin üstünde kalıyor.</li>
 <li>Sonuçlar tek kazanç seti ve tek manevra içindir; raporda genelleme yapılmadan önce <mark class="dogrulanacak">doğrulanacak</mark>.</li>
 </ul>
 

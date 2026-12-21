@@ -188,7 +188,7 @@ v̇ᵢ = aᵢ                    (Hız denklemi)
 <p><strong>Seçenek 1: İvme Komutu</strong></p>
 <pre class="denklem"><code>uᵢ = istenen ivme (m/s²)</code></pre>
 <ul>
-<li>Projede: −4 m/s² (en sert fren) ile +3 m/s² (en büyük hızlanma), Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>, Tablo 1 (<code>u_min</code>, <code>u_max</code>) ile aynı</li>
+<li>Projede: −3.5 m/s² (en sert otomatik fren) ile +2 m/s² (en büyük hızlanma), ISO 15622:2018 (ACC) sınırları; ISO 20035:2019 (CACC) bu sınırlara dayanır. Fren jerk'i için ISO'nun yüksek hızdaki 2.5 m/s³ sınırı yalnız ölçülür, uygulanmaz. Ara rapordaki −4 / +3 m/s² değerleri Razzaghpour et al. (2023) <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>, Tablo 1'den geliyordu.</li>
 </ul>
 
 <p><strong>Seçenek 2: Throttle/Brake Yüzdesi</strong></p>
@@ -199,7 +199,7 @@ Pozitif → gaz</code></pre>
 <li>Motor/fren modeli ile ivmeye çevrilir</li>
 </ul>
 
-<p><strong>Projede:</strong> Doğrudan ivme komutu kullanılır; <code>CACC_konvoy.slx</code> içinde <code>u_min = −4</code>, <code>u_max = 3 m/s²</code> ile sınırlanır <a class="atif" href="../literatur/Yenilikci_Fikirler_ve_Gelismeler.html#k2" title="Razzaghpour et al. (2023) - IEEE OJITS">[2]</a>. Varsayılan lider profilinde (en fazla −2 m/s² fren) bu sınıra ulaşılmaz; olay senaryolarında yalnızca <code>ani_fren</code> sınırda çalışır (T2'nin −4 m/s² freni).</p>
+<p><strong>Projede:</strong> Doğrudan ivme komutu kullanılır; <code>CACC_konvoy.slx</code> içinde <code>u_min = −3.5</code>, <code>u_max = 2 m/s²</code> (ISO 15622:2018) ile sınırlanır; değerler <code>konvoy_parametreleri.m</code>'den gelir. Varsayılan lider profilinde (en fazla −2 m/s² fren) bu sınıra ulaşılmaz; gecikme deneyinde CACC fren komutu en çok −3.16 m/s²'ye çıkar (<a href="Gecikme_Deneyi_Sonuclari.html#kontrol-sinyali">kontrol sinyali</a>). Olay senaryolarındaki −4 m/s² frenler (<code>ani_fren</code>, <code>lider_ani_fren</code>) sürücü ya da arıza frenidir, ACC sınırına tabi değildir.</p>
 <h2 id="durum-uzayi-formu-konvoy-icin">📊 DURUM UZAYI FORMU (KONVOY İÇİN)<a class="capa" href="#durum-uzayi-formu-konvoy-icin" aria-label="Bağlantı">#</a></h2>
 <h3 id="tek-arac">Tek Araç<a class="capa" href="#tek-arac" aria-label="Bağlantı">#</a></h3>
 <p><strong>Durum vektörü:</strong></p>

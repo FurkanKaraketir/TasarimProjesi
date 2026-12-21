@@ -50,7 +50,8 @@ kutu(3.6, 3.5, 2.4, 1.3, {'d_i = p_{i-1} - p_i - L', '\Delta v_i = v_{i-1} - v_i
 kutu(6.6, 3.5, 2.6, 1.3, {'K_p (d_i - d_0 - h v_i)', '+ K_d \Delta v_i'}, renk_m);
 toplam(8.7, 3.5);
 kutu(10.8, 3.5, 1.4, 0.9, {''}, [1 1 1]);  doyum_ikonu(10.8, 3.5);
-yazi(10.8, 1.95, {'Saturation', '[-4, 3] m/s^2'}, 8);
+pp = konvoy_parametreleri();
+yazi(10.8, 1.95, {'Saturation', sprintf('[%g, %g] m/s^2', pp.u_min, pp.u_max)}, 8);
 kutu(12.9, 3.5, 1.9, 0.9, {'1 / (\tau s + 1)'}, renk_m);
 kutu(14.8, 3.5, 0.9, 0.9, {'1/s'}, renk_m);
 kutu(16.4, 3.5, 0.9, 0.9, {'1/s'}, renk_m);

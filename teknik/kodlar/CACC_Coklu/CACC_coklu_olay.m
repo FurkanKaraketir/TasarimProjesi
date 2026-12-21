@@ -19,7 +19,7 @@ dt      = 0.01;    % Sabit adım (s)
 h       = 0.6;     % Zaman aralığı (s)
 
 b.tau = 0.5;  b.Kp = 0.4;  b.ff_u = 1;  b.d0 = 2;  b.L = 5;
-b.u_min = -4;  b.u_max = 3;  b.v0 = 15;  b.N = 3;
+b.u_min = -3.5;  b.u_max = 2;  b.v0 = 15;  b.N = 3;   % ivme sınırları: ISO 15622:2018
 b.lider_lag = 1;   % 1 = lider de tau gecikmeli, 0 = liderde a = u (CACC_konvoy.slx gibi)
 
 lider_profil = [ 5   8   1     % [başlangıç(s) bitiş(s) ivme(m/s^2)]
