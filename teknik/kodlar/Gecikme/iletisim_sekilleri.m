@@ -149,23 +149,24 @@ end
 function sekil_kesinti(G)
 % Şekil 5: S4'te 4-24 s tam kesinti, son mesajı tutmak ile zaman aşımı eşikleri
 p = G.p;  s = G.S4;
-Y = {'Hold last message (no timeout)', Inf, []; 'Timeout 0.25 s', 0.25, 1.2; 'Timeout 1 s', 1, 1.2; 'Timeout 2 s', 2, 1.2};
-r = [0.40 0.40 0.40; 0.17 0.63 0.17; 0.13 0.47 0.71; 0.84 0.15 0.16];
+Y = {'Hold last message (no timeout)', Inf, []; 'Timeout 0.25 s', 0.25, 1.2; 'Timeout 0.5 s (recommended)', 0.5, 1.2; ...
+    'Timeout 1 s', 1, 1.2; 'Timeout 2 s', 2, 1.2};
+r = [0.40 0.40 0.40; 0.17 0.63 0.17; 1.00 0.50 0.05; 0.13 0.47 0.71; 0.84 0.15 0.16];
 f = figure('Name', 'Full V2V outage', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 17 12]);
 tl = tiledlayout(f, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 a1 = eksen(nexttile(tl));  a2 = eksen(nexttile(tl));
 golge(a1, [4 24], [1 1], [0 16], [1 0.9 0.8]);  golge(a2, [4 24], [1 1], [0.5 1.3], [1 0.9 0.8]);
-hl = gobjects(1, 4);
-for m = 1:4
+hl = gobjects(1, size(Y, 1));
+for m = 1:size(Y, 1)
     o = konvoy_kostur(p, G.h, s, struct('tauc', 0.1, 'f_mesaj', 10, 'kesinti', [4 24], ...
         'zaman_asimi', Y{m, 2}, 'h_kayip', Y{m, 3}, 'h_hiz', 0.05), G.dt);
-    hl(m) = plot(a1, o.tout, min(o.d_log, [], 2), 'Color', r(m, :), 'LineWidth', 1.2);
-    plot(a2, o.tout, o.h_log(:, end), 'Color', r(m, :), 'LineWidth', 1.2);
+    plot(a1, o.tout, min(o.d_log, [], 2), 'Color', r(m, :), 'LineWidth', 1.2);
+    hl(m) = plot(a2, o.tout, o.h_log(:, end), 'Color', r(m, :), 'LineWidth', 1.2);
 end
 yline(a1, p.d0, 'k--', 'd_0');  xlim(a1, [0 s.T]);  ylim(a1, [0 16]);  ylabel(a1, 'Smallest gap (m)');
 title(a1, '(a) S4 stop-and-go, V2V completely lost 4-24 s (shaded)');
-legend(a1, hl, Y(:, 1), 'Location', 'northeast');
 xlim(a2, [0 s.T]);  ylim(a2, [0.5 1.3]);  ylabel(a2, 'h of follower 3 (s)');  xlabel(a2, 'Time (s)');
+legend(a2, hl, Y(:, 1), 'Location', 'northeast');       % sağ üst köşe boş, eğrileri örtmez
 title(a2, '(b) Time-headway: after the timeout h opens slowly (0.05 s/s) to 1.2 s');
 end
 
