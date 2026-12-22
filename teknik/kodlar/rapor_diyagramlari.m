@@ -39,34 +39,38 @@ ok([xc 3.75], [xc 3.15]);
 cizgi([12.3 5.3; 12.3 2.7]);     ok([12.3 2.7], [10.25 2.7]);
 
 %% 2) Takipçi i için CACC blok diyagramı
-yeni_sekil('Report: CACC block diagram', 16, 6.06, [-0.4 18.6], [0 7.2]);
-cerceve(1.7, 1.9, 7.45, 5.0, 'CACC controller, follower i');
-cerceve(10.05, 2.3, 7.15, 2.2, 'Vehicle i');
+% V2V gecikmesi kanalın parçasıdır, bu yüzden kontrolcü çerçevesinin dışında
+% çizilir. Radar d_i ve Delta v_i'yi doğrudan ölçer; e_i = d_i - d0 - h v_i
+% için v_i geri beslenir. Komut önce sınırlanır, sonra arkadaki araca gönderilir
+% (coklu_sim/coklu_olay_sim de sınırlanmış u'yu saklayıp gönderir).
+yeni_sekil('Report: CACC block diagram', 16, 5.91, [-0.4 19.1], [0 7.2]);
+cerceve(3.65, 1.9, 8.4, 5.0, 'CACC controller, follower i');
+cerceve(12.8, 2.3, 5.4, 2.2, 'Vehicle i');
 yazi(0.2, 6.0, {'u_{i-1}', '(V2V)'}, 9);
-kutu(3.6, 6.0, 2.0, 0.9, {'e^{-\tau_c s}'}, beyaz);
-kutu(6.6, 6.0, 1.2, 0.9, {'K_f'}, beyaz);
-yazi(0.2, 3.5, {'p_{i-1}, v_{i-1}', '(radar)'}, 9);
-kutu(3.6, 3.5, 2.0, 0.9, {'d_i, \Delta v_i'}, beyaz);
-kutu(6.4, 3.5, 2.9, 0.9, {'K_p e_i + K_d \Delta v_i'}, beyaz);
-toplam(8.6, 3.5);
-kutu(11.0, 3.5, 1.4, 0.9, {''}, beyaz);  doyum_ikonu(11.0, 3.5);
+kutu(2.55, 6.0, 1.7, 0.9, {'e^{-\tau_c s}'}, beyaz);
+kutu(7.6, 6.0, 1.2, 0.9, {'K_f'}, beyaz);
+yazi(0.5, 3.5, {'d_i, \Delta v_i', '(radar)'}, 9);
+kutu(4.95, 3.5, 1.7, 0.9, {'e_i, \Delta v_i'}, beyaz);
+kutu(7.6, 3.5, 2.8, 0.9, {'K_p e_i + K_d \Delta v_i'}, beyaz);
+toplam(9.7, 3.5);
+kutu(11.0, 3.5, 1.3, 0.9, {''}, beyaz);  doyum_ikonu(11.0, 3.5);
 pp = konvoy_parametreleri();
-yazi(11.0, 2.75, sprintf('[%g, %g] m/s^2', pp.u_min, pp.u_max), 8);
-kutu(12.9, 3.5, 1.9, 0.9, {'1 / (\tau s + 1)'}, beyaz);
-kutu(14.8, 3.5, 0.9, 0.9, {'1/s'}, beyaz);
-kutu(16.4, 3.5, 0.9, 0.9, {'1/s'}, beyaz);
-ok([1.3 6.0], [2.6 6.0]);  ok([4.6 6.0], [6.0 6.0]);
-cizgi([7.2 6.0; 8.6 6.0]); ok([8.6 6.0], [8.6 3.85]);
-ok([1.3 3.5], [2.6 3.5]);  ok([4.6 3.5], [4.95 3.5]);  ok([7.85 3.5], [8.25 3.5]);
-ok([8.95 3.5], [10.3 3.5]); yazi(9.75, 3.85, 'u_i', 9);
-ok([11.7 3.5], [11.95 3.5]); ok([13.85 3.5], [14.35 3.5]); yazi(14.1, 3.85, 'a_i', 9);
-ok([15.25 3.5], [15.95 3.5]); yazi(15.6, 3.85, 'v_i', 9);
-ok([16.85 3.5], [18.1 3.5]); yazi(17.75, 3.85, 'p_i', 9);
-cizgi([9.45 3.5; 9.45 6.3; 10.6 6.3]); ok([10.6 6.3], [11.2 6.3]);
-yazi(13.4, 6.3, 'u_i to follower i+1', 9);
-cizgi([15.6 3.5; 15.6 1.3; 6.4 1.3]); ok([6.4 1.3], [6.4 3.05]);
-cizgi([17.6 3.5; 17.6 0.5; 3.6 0.5]); ok([3.6 0.5], [3.6 3.05]);
-yazi(11.5, 1.0, 'v_i', 9); yazi(11.5, 0.2, 'p_i', 9);
+yazi(11.0, 2.7, sprintf('[%g, %g] m/s^2', pp.u_min, pp.u_max), 8);
+kutu(14.15, 3.5, 2.0, 0.9, {'1 / (\tau s + 1)'}, beyaz);
+kutu(16.05, 3.5, 0.9, 0.9, {'1/s'}, beyaz);
+kutu(17.5, 3.5, 0.9, 0.9, {'1/s'}, beyaz);
+ok([0.9 6.0], [1.7 6.0]);  ok([3.4 6.0], [7.0 6.0]);
+cizgi([8.2 6.0; 9.7 6.0]); ok([9.7 6.0], [9.7 3.85]);
+ok([1.5 3.5], [4.1 3.5]);  ok([5.8 3.5], [6.2 3.5]);  ok([9.0 3.5], [9.35 3.5]);
+ok([10.05 3.5], [10.35 3.5]);
+ok([11.65 3.5], [13.15 3.5]); yazi(12.35, 3.85, 'u_i', 9);
+ok([15.15 3.5], [15.6 3.5]); yazi(15.37, 3.85, 'a_i', 9);
+ok([16.5 3.5], [17.05 3.5]); yazi(16.77, 3.85, 'v_i', 9);
+ok([17.95 3.5], [18.85 3.5]); yazi(18.55, 3.85, 'p_i', 9);
+cizgi([12.65 3.5; 12.65 6.3; 13.5 6.3]); ok([13.5 6.3], [14.1 6.3]);
+yazi(16.0, 6.3, 'u_i to follower i+1', 9);
+cizgi([16.77 3.5; 16.77 1.3; 4.95 1.3]); ok([4.95 1.3], [4.95 3.05]);
+yazi(10.8, 1.0, 'v_i', 9);
 
 %% 3) Eş-simülasyon mimarisi
 yeni_sekil('Report: co-simulation architecture', 16, 5.83, [-0.2 18.2], [-0.1 6.6]);
