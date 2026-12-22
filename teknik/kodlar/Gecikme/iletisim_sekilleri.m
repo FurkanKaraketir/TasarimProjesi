@@ -89,7 +89,7 @@ for c = 1:2
     yline(ax, sabit(2), ':', 'constant 300 ms', 'LabelHorizontalAlignment', 'left', 'FontSize', 8);
     yline(ax, sabit(1), ':', 'constant 100 ms', 'LabelHorizontalAlignment', 'left', 'FontSize', 8);
     xlim(ax, [30 T]);  ylim(ax, yl);  xlabel(ax, 'Time (s)');  ylabel(ax, 'Follower 3 / leader amplitude');
-    title(ax, sprintf('(%s) Wave growth along the platoon (shaded: 300 ms)', char('c' + c - 1)), 'FontSize', 9);
+    title(ax, sprintf('(%s) Amplitude ratio (shaded: 300 ms)', char('c' + c - 1)), 'FontSize', 9);
 end
 end
 
