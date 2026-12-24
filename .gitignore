@@ -50,3 +50,7 @@ literatur/kaynaklar/
 
 # Word raporları (kapakta öğrenci numaraları var, depo herkese açık)
 rapor/*.docx
+
+# WP5 rapor eki (Word/PDF raporlar depoya eklenmez)
+teknik/WP5_RoadRunner/report/*.docx
+teknik/WP5_RoadRunner/report/*.pdf

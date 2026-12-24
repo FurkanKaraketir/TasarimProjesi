@@ -1,0 +1,18 @@
+    Scenario    Control       Actor         Max_m         RMS_m       MinGap_m    PeakSpacingError_m    Acceptance
+    ________    _______    ___________    __________    __________    ________    __________________    __________
+
+      "S2"       "ACC"     "Vehicle_0"         0.101         0.101        NaN              NaN            "FAIL"  
+      "S2"       "ACC"     "Vehicle_1"    5.6843e-14    1.9516e-14     10.243           2.1994            "PASS"  
+      "S2"       "ACC"     "Vehicle_2"    5.6843e-14    1.9672e-14     8.6443            2.938            "PASS"  
+      "S2"       "ACC"     "Vehicle_3"    5.6843e-14    1.9455e-14     7.2395           5.8001            "PASS"  
+
+Rejected time shift, missing endpoint, swapped IDs, reverse motion and 0.101 m error.
+Reopened S2_ACC, four R2026a behavior models, 40 s
+Reopened S2_CACC, four R2026a behavior models, 40 s
+Reopened S4_ACC, four R2026a behavior models, 70 s
+Reopened S4_CACC, four R2026a behavior models, 70 s
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a
+href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this message again.] 
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a
+href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this message again.] 
+QA complete

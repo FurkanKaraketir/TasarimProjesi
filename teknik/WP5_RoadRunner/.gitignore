@@ -1,0 +1,15 @@
+# RoadRunner default library and local recordings must stay with the local installation.
+/scenes/WP5/Exports/
+/scenes/WP5/Assets/
+/scenes/WP5/Project/
+*.rrsimlog
+*.avi
+*.mp4
+*.slxc
+/slprj/
+/results/*.mat
+/scenes/WP5/Scenes/*
+!/scenes/WP5/Scenes/Highway.rrscene
+/scenes/WP5/Scenarios/*
+!/scenes/WP5/Scenarios/S2*.rrscenario
+!/scenes/WP5/Scenarios/S4*.rrscenario

@@ -1,0 +1,551 @@
+[Warning: The model name 'Base_S2_ACC' is shadowing another name in the MATLAB workspace or path. Type "which -all Base_S2_ACC" at the command line to find the other uses of this
+name. You should change the name of the model to avoid problems.] 
+[> In konvoy_model_olustur (line 18)
+In wp5_base (line 24)
+In run_WP5 (line 17)] 
+Base_S2_ACC kuruldu: C:\Users\<kullanici>\OneDrive\Masaüstü\RoadRunner\TasarimProjesi\teknik\WP5_RoadRunner\models\Base_S2_ACC.slx
+S2_ACC raw minV=11.6147 minD=7.23953 maxE=5.80013 guarded minD=7.23953 maxE=5.80013
+[Warning: The model name 'Base_S2_CACC' is shadowing another name in the MATLAB workspace or path. Type "which -all Base_S2_CACC" at the command line to find the other
+uses of this name. You should change the name of the model to avoid problems.] 
+[> In konvoy_model_olustur (line 18)
+In wp5_base (line 24)
+In run_WP5 (line 17)] 
+Base_S2_CACC kuruldu: C:\Users\<kullanici>\OneDrive\Masaüstü\RoadRunner\TasarimProjesi\teknik\WP5_RoadRunner\models\Base_S2_CACC.slx
+S2_CACC raw minV=15.8723 minD=11.508 maxE=0.991466 guarded minD=11.508 maxE=0.991466
+[Warning: The model name 'Base_S4_ACC' is shadowing another name in the MATLAB workspace or path. Type "which -all Base_S4_ACC" at the command line to find the other
+uses of this name. You should change the name of the model to avoid problems.] 
+[> In konvoy_model_olustur (line 18)
+In wp5_base (line 24)
+In run_WP5 (line 17)] 
+Base_S4_ACC kuruldu: C:\Users\<kullanici>\OneDrive\Masaüstü\RoadRunner\TasarimProjesi\teknik\WP5_RoadRunner\models\Base_S4_ACC.slx
+S4_ACC raw minV=-1.65639 minD=0.651945 maxE=3.88251 guarded minD=1.27234 maxE=6.52567
+[Warning: The model name 'Base_S4_CACC' is shadowing another name in the MATLAB workspace or path. Type "which -all Base_S4_CACC" at the command line to find the other
+uses of this name. You should change the name of the model to avoid problems.] 
+[> In konvoy_model_olustur (line 18)
+In wp5_base (line 24)
+In run_WP5 (line 17)] 
+Base_S4_CACC kuruldu: C:\Users\<kullanici>\OneDrive\Masaüstü\RoadRunner\TasarimProjesi\teknik\WP5_RoadRunner\models\Base_S4_CACC.slx
+S4_CACC raw minV=-0.0661226 minD=1.95682 maxE=0.662176 guarded minD=1.955 maxE=0.66218
+Stop_S4_ACC minV=0 minDx=0 minD=1.27233 maxE=6.50213 maxRefDiff=0.0944201
+Stop_S4_CACC minV=0 minDx=0 minD=1.95682 maxE=0.66218 maxRefDiff=0.0582564
+  roadrunner with properties:
+
+    InstallationFolder: "C:/Program Files/RoadRunner R2026a/bin/win64"
+               Version: "R2026a Update 4 (1.12.4.abec15e9323)"
+             NoDisplay: 0
+             NoDesktop: 1
+
+          2.12681341171265          5.00000905990601           1.3872999548912
+
+  VehicleAsset with properties:
+
+               Size: [2.12681341171265 5.00000905990601 1.3872999548912]
+          HeightGap: -0.168766409158707
+      ForwardOffset: -0.00775051116943359
+      LateralOffset: -1.19209289550781e-07
+      FrontOverhang: 0.973411321640015
+       RearOverhang: 1.04860079288483
+        WheelRadius: 0.377721637487411
+         WheelWidth: 0.284567952156067
+         WheelInset: 0.156339526176453
+          WheelBase: 2.97799694538116
+    AssetDetailType: "articulated"
+       CollisionBox: [1×1 matlabshared.datamodel.AlignedBox]
+           FilePath: "<PROJECT>/Assets/Vehicles/Sedan.fbx"
+
+  AlignedBox with properties:
+
+        Min: [-1.06340682506561 -2.50775504112244 0.000609844923019409]
+        Max: [1.06340658664703 2.49225401878357 1.59625518321991]
+     Center: [-1.19209289550781e-07 -0.00775051116943359 0.798432514071465]
+    Extents: [2.12681341171265 5.00000905990601 1.59564533829689]
+
+  ParallelPhase with properties:
+
+      ChildPhases: [1×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 1
+    Name: ""
+
+Connection status: 1
+Connected to RoadRunner Scenario server on localhost:60729, with client id {4d538255-286a-4696-811c-7a8751c45ef4}
+Starting S2_ACC_1
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '1' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 30)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 30)
+
+               Time: 1
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1
+
+                         0                         0                        25
+                      0.01                      0.25                        25
+                      0.02                       0.5                        25
+                      0.03                      0.75                        25
+
+     1
+
+    Scenario    Control       Actor       Max_m    RMS_m    MinGap_m    PeakSpacingError_m    Acceptance
+    ________    _______    ___________    _____    _____    ________    __________________    __________
+
+      "S2"       "ACC"     "Vehicle_0"      0        0        NaN              NaN              "PASS"  
+
+  ParallelPhase with properties:
+
+      ChildPhases: [2×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 1
+    Name: ""
+
+Starting S2_ACC_2
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '1' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 30)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 30)
+
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V1' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '1' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 30)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 30)
+
+               Time: 1
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1   2
+
+                         0                         0                       -22                        25                        25
+                      0.01                      0.25                    -21.75                        25                        25
+                      0.02                       0.5                     -21.5                        25                        25
+                      0.03                      0.75                    -21.25                        25                        25
+
+     1
+
+    Scenario    Control       Actor       Max_m    RMS_m    MinGap_m    PeakSpacingError_m    Acceptance
+    ________    _______    ___________    _____    _____    ________    __________________    __________
+
+      "S2"       "ACC"     "Vehicle_0"      0        0        NaN              NaN              "PASS"  
+      "S2"       "ACC"     "Vehicle_1"      0        0         17                0              "PASS"  
+
+  ParallelPhase with properties:
+
+      ChildPhases: [4×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 40
+    Name: ""
+
+Starting S2_ACC
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V1' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V2' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_ACC_V3' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+               Time: 40
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1   2   3   4
+
+  Columns 1 through 6
+
+                         0                         0                       -22                       -44                       -66                        25
+                      0.01                      0.25                    -21.75                    -43.75                    -65.75                        25
+                      0.02                       0.5                     -21.5                     -43.5                     -65.5                        25
+                      0.03                      0.75                    -21.25                    -43.25                    -65.25                        25
+
+  Columns 7 through 9
+
+                        25                        25                        25
+                        25                        25                        25
+                        25                        25                        25
+                        25                        25                        25
+
+    40
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S2"       "ACC"     "Vehicle_0"    5.6843418860808e-14     1.9500634019284e-14                 NaN                  NaN       "PASS"  
+      "S2"       "ACC"     "Vehicle_1"    5.6843418860808e-14    1.95161579442735e-14    10.2433785814991      2.1993694661946       "PASS"  
+      "S2"       "ACC"     "Vehicle_2"    5.6843418860808e-14    1.96720063263222e-14    8.64427417898634     2.93804082229592       "PASS"  
+      "S2"       "ACC"     "Vehicle_3"    5.6843418860808e-14    1.94549608521382e-14    7.23952930986042      5.8001283934099       "PASS"  
+
+Exporting S2_ACC
+Exported S2_ACC, 40.010 s
+  ParallelPhase with properties:
+
+      ChildPhases: [4×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 40
+    Name: ""
+
+Starting S2_CACC
+[Warning: The start and stop times for the agent model 'RR_S2_CACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_CACC_V1' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_CACC_V2' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S2_CACC_V3' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '40' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+               Time: 40
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1   2   3   4
+
+  Columns 1 through 6
+
+                         0                         0                       -22                       -44                       -66                        25
+                      0.01                      0.25                    -21.75                    -43.75                    -65.75                        25
+                      0.02                       0.5                     -21.5                     -43.5                     -65.5                        25
+                      0.03                      0.75                    -21.25                    -43.25                    -65.25                        25
+
+  Columns 7 through 9
+
+                        25                        25                        25
+                        25                        25                        25
+                        25                        25                        25
+                        25                        25                        25
+
+    40
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S2"      "CACC"     "Vehicle_0"    5.6843418860808e-14     1.9500634019284e-14                 NaN                  NaN       "PASS"  
+      "S2"      "CACC"     "Vehicle_1"    5.6843418860808e-14    1.90038127620205e-14    11.5080158609039    0.991465535031976       "PASS"  
+      "S2"      "CACC"     "Vehicle_2"    5.6843418860808e-14    1.91321960053576e-14    11.5844072548672    0.776367021774139       "PASS"  
+      "S2"      "CACC"     "Vehicle_3"    5.6843418860808e-14    1.98876348494984e-14    11.5969308044648    0.634960707510354       "PASS"  
+
+Exporting S2_CACC
+Exported S2_CACC, 40.010 s
+  ParallelPhase with properties:
+
+      ChildPhases: [4×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 70
+    Name: ""
+
+Starting S4_ACC
+[Warning: The start and stop times for the agent model 'RR_S4_ACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_ACC_V1' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_ACC_V2' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_ACC_V3' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+               Time: 70
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1   2   3   4
+
+  Columns 1 through 6
+
+                         0                         0                       -16                       -32                       -48                        15
+                      0.01         0.150000000000006                    -15.85                    -31.85                    -47.85                        15
+                      0.02         0.299999999999997                     -15.7                     -31.7                     -47.7                        15
+                      0.03         0.450000000000003                    -15.55                    -31.55                    -47.55                        15
+
+  Columns 7 through 9
+
+                        15                        15                        15
+                        15                        15                        15
+                        15                        15                        15
+                        15                        15                        15
+
+    70
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S4"       "ACC"     "Vehicle_0"    5.6843418860808e-14    2.42142089584235e-14                 NaN                  NaN       "PASS"  
+      "S4"       "ACC"     "Vehicle_1"    5.6843418860808e-14    2.07547041276823e-14    1.43687778382929     1.32970327137157       "PASS"  
+      "S4"       "ACC"     "Vehicle_2"    5.6843418860808e-14    2.07680312141686e-14    1.27489831308628     3.21597905948639       "PASS"  
+      "S4"       "ACC"     "Vehicle_3"    5.6843418860808e-14    2.58737281685381e-14    1.27232847729336     6.50213255122338       "PASS"  
+
+Exporting S4_ACC
+Exported S4_ACC, 70.010 s
+  ParallelPhase with properties:
+
+      ChildPhases: [4×1 roadrunner.api.ActorActionPhase]
+             Name: ""
+      ParentPhase: []
+     EndCondition: [1×1 roadrunner.api.SimulationTimeCondition]
+    FailCondition: [1×1 roadrunner.api.CollisionCondition]
+
+  SimulationTimeCondition with properties:
+
+    Time: 60
+    Name: ""
+
+  SimulationTimeCondition with properties:
+
+    Time: 70
+    Name: ""
+
+Starting S4_CACC
+[Warning: The start and stop times for the agent model 'RR_S4_CACC_V0' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_CACC_V1' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_CACC_V2' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+[Warning: The start and stop times for the agent model 'RR_S4_CACC_V3' do not match the start and stop times of the scenario. Overriding the agent model start and stop
+times from '0.0' and 'T_stop' to '0' and '70' to match the scenario simulation.] 
+[> In wp5_live (line 43)
+In run_WP5 (line 39)] 
+> In Simulink.AgentManagerUtils.setUpInSessionModel
+In wp5_live (line 43)
+In run_WP5 (line 39)
+
+               Time: 70
+        MessageType: Information
+            Message: "Simulation ended: Simulation time condition was met."
+    SimulationStage: Run
+
+   0   1   2   3   4
+
+  Columns 1 through 6
+
+                         0                         0                       -16                       -32                       -48                        15
+                      0.01         0.150000000000006                    -15.85                    -31.85                    -47.85                        15
+                      0.02         0.299999999999997                     -15.7                     -31.7                     -47.7                        15
+                      0.03         0.450000000000003                    -15.55                    -31.55                    -47.55                        15
+
+  Columns 7 through 9
+
+                        15                        15                        15
+                        15                        15                        15
+                        15                        15                        15
+                        15                        15                        15
+
+    70
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S4"      "CACC"     "Vehicle_0"    5.6843418860808e-14    2.42142089584235e-14                 NaN                  NaN       "PASS"  
+      "S4"      "CACC"     "Vehicle_1"    5.6843418860808e-14    2.31138210214074e-14    1.95682471479751    0.662179673502283       "PASS"  
+      "S4"      "CACC"     "Vehicle_2"    5.6843418860808e-14    2.31867205061745e-14    2.08815665227361    0.578081489037888       "PASS"  
+      "S4"      "CACC"     "Vehicle_3"    5.6843418860808e-14    2.31166795307968e-14    2.04368483397096    0.579996387612908       "PASS"  
+
+Exporting S4_CACC
+Exported S4_CACC, 70.010 s
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S2"       "ACC"     "Vehicle_0"    5.6843418860808e-14     1.9500634019284e-14                 NaN                  NaN       "PASS"  
+      "S2"       "ACC"     "Vehicle_1"    5.6843418860808e-14    1.95161579442735e-14    10.2433785814991      2.1993694661946       "PASS"  
+      "S2"       "ACC"     "Vehicle_2"    5.6843418860808e-14    1.96720063263222e-14    8.64427417898634     2.93804082229592       "PASS"  
+      "S2"       "ACC"     "Vehicle_3"    5.6843418860808e-14    1.94549608521382e-14    7.23952930986042      5.8001283934099       "PASS"  
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S2"      "CACC"     "Vehicle_0"    5.6843418860808e-14     1.9500634019284e-14                 NaN                  NaN       "PASS"  
+      "S2"      "CACC"     "Vehicle_1"    5.6843418860808e-14    1.90038127620205e-14    11.5080158609039    0.991465535031976       "PASS"  
+      "S2"      "CACC"     "Vehicle_2"    5.6843418860808e-14    1.91321960053576e-14    11.5844072548672    0.776367021774139       "PASS"  
+      "S2"      "CACC"     "Vehicle_3"    5.6843418860808e-14    1.98876348494984e-14    11.5969308044648    0.634960707510354       "PASS"  
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S4"       "ACC"     "Vehicle_0"    5.6843418860808e-14    2.42142089584235e-14                 NaN                  NaN       "PASS"  
+      "S4"       "ACC"     "Vehicle_1"    5.6843418860808e-14    2.07547041276823e-14    1.43687778382929     1.32970327137157       "PASS"  
+      "S4"       "ACC"     "Vehicle_2"    5.6843418860808e-14    2.07680312141686e-14    1.27489831308628     3.21597905948639       "PASS"  
+      "S4"       "ACC"     "Vehicle_3"    5.6843418860808e-14    2.58737281685381e-14    1.27232847729336     6.50213255122338       "PASS"  
+
+    Scenario    Control       Actor              Max_m                  RMS_m                MinGap_m        PeakSpacingError_m    Acceptance
+    ________    _______    ___________    ___________________    ____________________    ________________    __________________    __________
+
+      "S4"      "CACC"     "Vehicle_0"    5.6843418860808e-14    2.42142089584235e-14                 NaN                  NaN       "PASS"  
+      "S4"      "CACC"     "Vehicle_1"    5.6843418860808e-14    2.31138210214074e-14    1.95682471479751    0.662179673502283       "PASS"  
+      "S4"      "CACC"     "Vehicle_2"    5.6843418860808e-14    2.31867205061745e-14    2.08815665227361    0.578081489037888       "PASS"  
+      "S4"      "CACC"     "Vehicle_3"    5.6843418860808e-14    2.31166795307968e-14    2.04368483397096    0.579996387612908       "PASS"  
+
+       Run       Samples    Road_m        MinSpeed          SL_PeakError          SL_MinGap          RR_PeakError          RR_MinGap        DeltaSpeed          DeltaGap               DeltaError            ReplicaPeak        ReplicaMinGap      ReplicaPositionDelta        RawMinSpeed             RawPeak             RawMinGap    
+    _________    _______    ______    ________________    _________________    ________________    _________________    ________________    __________    ____________________    ____________________    _________________    ________________    ____________________    ___________________    _________________    _________________
+
+    "S2_ACC"      4001       910      11.6147113108312      5.8001283934099    7.23952930986042     5.80012839340993    7.23952930986047        0         1.13686837721616e-13    1.13686837721616e-13      5.8001283934099    7.23952930986042                      0        11.6147113108312      5.8001283934099     7.23952930986042
+    "S2_CACC"     4001       910      15.8723412001058    0.991465535031976    11.5080158609039    0.991465535031976    11.5080158609039        0         1.13686837721616e-13    1.13686837721616e-13    0.991465535031976    11.5080158609039                      0        15.8723412001058    0.991465535031976     11.5080158609039
+    "S4_ACC"      7001       910                     0     6.50213255122338    1.27232847729336     6.50213255122332    1.27232847729334        0         1.13686837721616e-13    1.13686837721616e-13     6.52566748622403    1.27233962696417     0.0944200866432539       -1.65638866354547     3.88251386103919    0.651944706961274
+    "S4_CACC"     7001       910                     0    0.662179673502283    1.95682471479751    0.662179673502283    1.95682471479745        0         1.13686837721616e-13    1.13686837721616e-13    0.662179673314572    1.95500115470327     0.0582564112162345     -0.0661225744626829    0.662176254754124     1.95682479172228
+
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a
+href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this message again.] 
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a
+href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this message again.] 
+S2_ACC.mp4 40.000 s 1280 x 826
+S2_CACC.mp4 40.000 s 1280 x 826
+S2_ACC_vs_CACC.mp4 40.000 s 1920 x 646
+S4_ACC.mp4 70.000 s 1280 x 826
+S4_CACC.mp4 70.000 s 1280 x 826
+S4_ACC_vs_CACC.mp4 70.000 s 1920 x 646

@@ -1,0 +1,8 @@
+R2026b
+Model 'ACC_konvoy' was created with a newer version (R2026b) of Simulink
+To disable this error message, use Simulink Settings.
+To create a model that is compatible with this version of Simulink, load the model in Simulink R2026b and select Save > Export Model to > Previous Version.
+R2026b
+Model 'CACC_konvoy' was created with a newer version (R2026b) of Simulink
+To disable this error message, use Simulink Settings.
+To create a model that is compatible with this version of Simulink, load the model in Simulink R2026b and select Save > Export Model to > Previous Version.

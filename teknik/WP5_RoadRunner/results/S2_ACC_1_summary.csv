@@ -1,0 +1,2 @@
+Scenario,Control,Actor,Max_m,RMS_m,MinGap_m,PeakSpacingError_m,Acceptance
+S2,ACC,Vehicle_0,0,0,NaN,NaN,PASS
