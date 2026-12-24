@@ -69,7 +69,8 @@ for k = 1:2
     o = konvoy_kostur(p, G.h, s3, struct('tauc', 0.1 + 0.2*(k == 2)), G.dt);
     rr = rms(o.v_log(o.tout > 30, :) - 20);  sabit(k) = rr(end)/rr(1);
 end
-durum = {1, 0.3, 'Short jumps: 1 s at 300 ms, 30% of the time'; 10, 0.1, 'Long jumps: 10 s at 300 ms, 10% of the time'};
+durum = {1, 0.3, '1 s jumps to 300 ms, %.0f%% of the time'; ...
+         10, 0.1, 'One 10 s jump to 300 ms, %.0f%% of the time'};
 f = figure('Name', 'Delay jumps', 'Color', 'w', 'Units', 'centimeters', 'Position', [2 2 18 12]);
 tl = tiledlayout(f, 2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 for c = 1:2
@@ -80,7 +81,8 @@ for c = 1:2
     ax = eksen(nexttile(tl, c));
     stairs(ax, tt, 1e3*tb, 'Color', G.kirmizi, 'LineWidth', 1.1);
     xlim(ax, [0 T]);  ylim(ax, [0 350]);  ylabel(ax, '\tau_c (ms)');
-    title(ax, sprintf('(%s) %s', char('a' + c - 1), durum{c, 3}), 'FontSize', 9);
+    pay = 100*mean(tb(1:round(T/G.tut)) > 0.2);     % bu koşuda gerçekten 300 ms'de geçen süre
+    title(ax, sprintf(['(%s) ' durum{c, 3}], char('a' + c - 1), pay), 'FontSize', 9);
     ax = eksen(nexttile(tl, c + 2));
     dv = abs(o.v_log - 20);  oran = movmax(dv(:, end), n)./movmax(dv(:, 1), n);
     yl = [0.4 1.8];

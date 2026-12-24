@@ -12,7 +12,7 @@ p = konvoy_parametreleri();                % CACC_yonetim.m ile aynı
 Kf_sec = p.ka;  Kf_karsi = 0.5;            % seçilen ve karşılaştırma feedforward kazancı
 h_op = 0.6;  tauc_op = 0.100;              % seçilen çalışma noktası
 h_iz    = 0.10:0.01:2.00;                  % (s)
-tauc_iz = 0:0.005:0.300;                   % (s)
+tauc_iz = 0:0.001:0.300;                   % (s); 1 ms, sınırın tepesi (~223 ms) düz kesilmesin
 w = logspace(-3, 2, 3000);
 
 sup_g = @(h, Kf, tauc) max(abs(gamma_homojen(setfield(p, 'ka', Kf), h, tauc, w))); %#ok<SFLD>
@@ -42,6 +42,6 @@ xlabel('V2V communication delay \tau_c (ms)'); ylabel('Time headway h (s)');
 legend([c1 c2 c3 c5 c4], {sprintf('CACC boundary, K_f = %.1f', Kf_sec), ...
     sprintf('CACC boundary, K_f = %.1f', Kf_karsi), ...
     sprintf('ACC boundary (K_f = 0), h = %.2f s', h_acc), 'Stage A constant delays', ...
-    'Operating point of Figure 1'}, ...
+    sprintf('Operating point (h = %.1f s, %d ms)', h_op, round(1e3*tauc_op))}, ...
     'Location', 'northwest');
 set(gca, 'FontName', 'Times New Roman', 'FontSize', 10, 'Layer', 'top');
